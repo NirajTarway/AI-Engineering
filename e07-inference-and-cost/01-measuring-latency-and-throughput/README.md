@@ -1,0 +1,75 @@
+# E07-01: Measuring latency and throughput
+
+> **Learning objectives.** After this lesson you can:
+> - Report latency as percentiles, not averages.
+> - Compute time to first token, tokens per second and request throughput.
+> - Check a service-level objective (SLO) against measurements.
+>
+> **Prerequisites:** [E01-04](../../e01-foundations/04-calling-models-well/README.md). · **Time:** about 45 minutes · **Tools:** Python 3.11+ and a terminal. No API key, no GPU, no money: the lab uses `fakellm`, a deterministic stand-in for a model.
+
+## Why it matters
+
+Users do not feel the average. They feel the slow one in twenty. A model that answers in 1 second on average and 12 seconds one time in twenty feels broken. Percentiles show the tail, and streaming makes the first token matter more than the last.
+
+## Intuition
+
+Lay 100 request times in order. The 50th is the median (typical). The 95th is the time that 95 of 100 requests beat. The slowest few set how the product feels on bad days. For text that streams, users start reading at the first token, so time to first token (TTFT) is the wait they notice; tokens per second sets how fast the rest arrives.
+
+## Concepts
+
+- **Percentile (nearest-rank):** with `n` sorted values, p percent is the value at rank `ceil(p/100 * n)` (counting from 1).
+- **p50, p95, p99:** median and tail percentiles.
+- **TTFT:** time from sending the request to the first token arriving.
+- **Decode speed:** `output_tokens / ((total_ms - ttft_ms) / 1000)` tokens per second.
+- **Request latency (simple model):** `ttft + tokens * per_token_ms`.
+- **Throughput:** requests per second the system completes.
+- **SLO:** a promise like 'p95 under 3,000 ms'. You meet it when the measured percentile is at or under the limit.
+
+## Walkthrough
+
+Ten measured latencies (ms): 900, 950, 1000, 1000, 1100, 1150, 1200, 1300, 1400, 9000.
+
+1. Mean = 1,900: looks fine.
+2. p50 (rank 5) = 1,100: typical.
+3. p95 (rank ceil(9.5) = 10) = 9,000: the tail.
+4. SLO 'p95 <= 3,000 ms' fails, though the mean says 1.9 s.
+5. A streamed answer with TTFT 400 ms and 200 tokens in 4,400 ms total decodes at `200 / 4.0 = 50` tokens per second.
+
+## Common mistakes
+
+- Reporting only the mean.
+- Measuring on a quiet laptop and promising the number to users.
+- Ignoring TTFT for streamed answers.
+- Too few samples for p99.
+- Mixing cached and uncached requests in one number.
+
+<details>
+<summary>Optional deep dive</summary>
+
+Tail latency comes from queues, cold starts, long outputs and retries. Look at percentiles per request type and per output length, since long answers are slow by design.
+
+</details>
+
+## Summary and key takeaways
+
+- Use percentiles, not means.
+- TTFT and decode speed describe streaming.
+- State an SLO as a percentile and a limit.
+- Separate cached from uncached traffic.
+
+## Try it
+
+- Lab: [lab/README.md](lab/README.md) (starter scores 0/8; your goal is 8/8)
+- Exercises: [exercises.md](exercises.md) · Answers: [solutions.md](solutions.md)
+
+## Further reading
+
+Checked on 2026-12-25 (links opened and returned a page; contents not re-read in full).
+
+- [Chip Huyen: AI Engineering (book page)](https://huyenchip.com/books/)
+- [The Tail at Scale (Dean and Barroso)](https://research.google/pubs/the-tail-at-scale/)
+
+See also: [AI Odyssey: deploying an LLM application](https://github.com/NirajTarway/ai-odyssey/tree/main/06-production/20-mlops/06-deploying-llm-application)
+
+---
+Previous: [E06-04 Annotation and agreement](../../e06-dataset-engineering/04-annotation-and-agreement/README.md) · Module: [E07 Inference and cost](../README.md) · Next: [E07-02 Optimisation ideas, with a simulator](../../e07-inference-and-cost/02-optimisation-ideas-with-a-simulator/README.md)
