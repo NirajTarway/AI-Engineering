@@ -69,4 +69,4 @@ Checked on 2026-12-25 (links opened and returned a page; contents not re-read in
 See also: [AI Odyssey: evaluating LLM applications](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/16-prompt-rag/07-evaluating-llm-applications)
 
 ---
-Previous: [E02-01 Why evaluation is the hard part](../../e02-evaluation/01-why-evaluation-is-the-hard-part/README.md) · Module: [E02 Evaluation](../README.md) · Next: [E02-03 AI as a judge](../../e02-evaluation/03-ai-as-a-judge/README.md)
+Previous: [E02-01 Why evaluation is the hard part](../01-why-evaluation-is-the-hard-part/README.md) · Module: [E02 Evaluation](../README.md) · Next: [E02-03 AI as a judge](../03-ai-as-a-judge/README.md)

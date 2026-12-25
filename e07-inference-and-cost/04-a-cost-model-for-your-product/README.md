@@ -72,4 +72,4 @@ Checked on 2026-12-25 (links opened and returned a page; contents not re-read in
 See also: [AI Odyssey: using hosted LLM APIs](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/15-nlp-llm/06-using-hosted-llm-apis) · [Agentic Engineering: M08-02 cost](https://github.com/NirajTarway/agentic-engineering/tree/main/m08-risk/02-cost)
 
 ---
-Previous: [E07-03 Caching: exact and semantic](../../e07-inference-and-cost/03-caching-exact-and-semantic/README.md) · Module: [E07 Inference and cost](../README.md) · Next: [E08-01 The gateway: guards, routing and fallback](../../e08-architecture-and-feedback/01-the-gateway/README.md)
+Previous: [E07-03 Caching: exact and semantic](../03-caching-exact-and-semantic/README.md) · Module: [E07 Inference and cost](../README.md) · Next: [E08-01 The gateway: guards, routing and fallback](../../e08-architecture-and-feedback/01-the-gateway/README.md)

@@ -68,4 +68,4 @@ Checked on 2026-12-25 (links opened and returned a page; contents not re-read in
 See also: [AI Odyssey: prompt engineering basics](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/16-prompt-rag/01-prompt-engineering-basics)
 
 ---
-Previous: [E02-05 Evaluating a whole application](../../e02-evaluation/05-evaluating-a-whole-application/README.md) · Module: [E03 Prompts and context](../README.md) · Next: [E03-02 Prompt patterns that matter](../../e03-prompts-and-context/02-prompt-patterns-that-matter/README.md)
+Previous: [E02-05 Evaluating a whole application](../../e02-evaluation/05-evaluating-a-whole-application/README.md) · Module: [E03 Prompts and context](../README.md) · Next: [E03-02 Prompt patterns that matter](../02-prompt-patterns-that-matter/README.md)

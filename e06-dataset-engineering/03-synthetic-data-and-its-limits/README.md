@@ -71,4 +71,4 @@ Checked on 2026-12-25 (links opened and returned a page; contents not re-read in
 See also: [AI Odyssey: data science](https://github.com/NirajTarway/ai-odyssey/tree/main/02-data-science)
 
 ---
-Previous: [E06-02 Curating and deduplicating](../../e06-dataset-engineering/02-curating-and-deduplicating/README.md) · Module: [E06 Dataset engineering](../README.md) · Next: [E06-04 Annotation and agreement](../../e06-dataset-engineering/04-annotation-and-agreement/README.md)
+Previous: [E06-02 Curating and deduplicating](../02-curating-and-deduplicating/README.md) · Module: [E06 Dataset engineering](../README.md) · Next: [E06-04 Annotation and agreement](../04-annotation-and-agreement/README.md)

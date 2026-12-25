@@ -74,4 +74,4 @@ Checked on 2026-12-25 (links opened and returned a page; contents not re-read in
 See also: [AI Odyssey: how LLMs work](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/15-nlp-llm/03-how-llms-work)
 
 ---
-Previous: this is the first lesson · Module: [E01 Foundations of AI products](../README.md) · Next: [E01-02 Foundation models for builders](../../e01-foundations/02-foundation-models-for-builders/README.md)
+Previous: this is the first lesson · Module: [E01 Foundations of AI products](../README.md) · Next: [E01-02 Foundation models for builders](../02-foundation-models-for-builders/README.md)

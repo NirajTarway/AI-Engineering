@@ -72,4 +72,4 @@ Checked on 2026-12-25 (links opened and returned a page; contents not re-read in
 See also: [AI Odyssey: deploying an LLM application](https://github.com/NirajTarway/ai-odyssey/tree/main/06-production/20-mlops/06-deploying-llm-application)
 
 ---
-Previous: [E06-04 Annotation and agreement](../../e06-dataset-engineering/04-annotation-and-agreement/README.md) · Module: [E07 Inference and cost](../README.md) · Next: [E07-02 Optimisation ideas, with a simulator](../../e07-inference-and-cost/02-optimisation-ideas-with-a-simulator/README.md)
+Previous: [E06-04 Annotation and agreement](../../e06-dataset-engineering/04-annotation-and-agreement/README.md) · Module: [E07 Inference and cost](../README.md) · Next: [E07-02 Optimisation ideas, with a simulator](../02-optimisation-ideas-with-a-simulator/README.md)

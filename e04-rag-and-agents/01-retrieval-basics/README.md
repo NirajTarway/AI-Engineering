@@ -69,4 +69,4 @@ Checked on 2026-12-25 (links opened and returned a page; contents not re-read in
 See also: [AI Odyssey: the RAG pipeline](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/16-prompt-rag/05-rag-pipeline) · [AI Odyssey: embeddings and semantic search](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/16-prompt-rag/03-embeddings-semantic-search)
 
 ---
-Previous: [E03-04 Building context](../../e03-prompts-and-context/04-building-context/README.md) · Module: [E04 RAG and agents as products](../README.md) · Next: [E04-02 Evaluating retrieval](../../e04-rag-and-agents/02-evaluating-retrieval/README.md)
+Previous: [E03-04 Building context](../../e03-prompts-and-context/04-building-context/README.md) · Module: [E04 RAG and agents as products](../README.md) · Next: [E04-02 Evaluating retrieval](../02-evaluating-retrieval/README.md)

@@ -73,4 +73,4 @@ Checked on 2026-12-25 (links opened and returned a page; contents not re-read in
 See also: [AI Odyssey: AI safety, guardrails and responsible AI](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/19-agents/07-ai-safety-guardrails-responsible) · [Agentic Engineering: M08-01 security and prompt injection](https://github.com/NirajTarway/agentic-engineering/tree/main/m08-risk/01-security-and-prompt-injection)
 
 ---
-Previous: [E03-02 Prompt patterns that matter](../../e03-prompts-and-context/02-prompt-patterns-that-matter/README.md) · Module: [E03 Prompts and context](../README.md) · Next: [E03-04 Building context](../../e03-prompts-and-context/04-building-context/README.md)
+Previous: [E03-02 Prompt patterns that matter](../02-prompt-patterns-that-matter/README.md) · Module: [E03 Prompts and context](../README.md) · Next: [E03-04 Building context](../04-building-context/README.md)

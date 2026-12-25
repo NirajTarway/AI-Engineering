@@ -70,4 +70,4 @@ Checked on 2026-12-25 (links opened and returned a page; contents not re-read in
 See also: [AI Odyssey: monitoring, data drift and retraining](https://github.com/NirajTarway/ai-odyssey/tree/main/06-production/20-mlops/05-monitoring-data-drift-retraining)
 
 ---
-Previous: [E08-01 The gateway: guards, routing and fallback](../../e08-architecture-and-feedback/01-the-gateway/README.md) · Module: [E08 Architecture and feedback](../README.md) · Next: [E08-03 User feedback as data](../../e08-architecture-and-feedback/03-user-feedback-as-data/README.md)
+Previous: [E08-01 The gateway: guards, routing and fallback](../01-the-gateway/README.md) · Module: [E08 Architecture and feedback](../README.md) · Next: [E08-03 User feedback as data](../03-user-feedback-as-data/README.md)

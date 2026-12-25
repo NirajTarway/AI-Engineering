@@ -75,4 +75,4 @@ Checked on 2026-12-25 (links opened and returned a page; contents not re-read in
 See also: [AI Odyssey: prompt vs RAG vs fine-tune](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/18-fine-tuning/01-prompt-vs-rag-vs-fine-tune)
 
 ---
-Previous: [E04-05 Evaluating and bounding agents](../../e04-rag-and-agents/05-evaluating-and-bounding-agents/README.md) · Module: [E05 Finetuning decisions](../README.md) · Next: [E05-02 What parameter-efficient finetuning costs and saves](../../e05-finetuning-decisions/02-what-finetuning-costs/README.md)
+Previous: [E04-05 Evaluating and bounding agents](../../e04-rag-and-agents/05-evaluating-and-bounding-agents/README.md) · Module: [E05 Finetuning decisions](../README.md) · Next: [E05-02 What parameter-efficient finetuning costs and saves](../02-what-finetuning-costs/README.md)

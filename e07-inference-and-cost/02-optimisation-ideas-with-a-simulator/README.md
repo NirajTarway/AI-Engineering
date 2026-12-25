@@ -69,4 +69,4 @@ Checked on 2026-12-25 (links opened and returned a page; contents not re-read in
 See also: [AI Odyssey: running LLMs locally](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/15-nlp-llm/05-running-llms-locally)
 
 ---
-Previous: [E07-01 Measuring latency and throughput](../../e07-inference-and-cost/01-measuring-latency-and-throughput/README.md) · Module: [E07 Inference and cost](../README.md) · Next: [E07-03 Caching: exact and semantic](../../e07-inference-and-cost/03-caching-exact-and-semantic/README.md)
+Previous: [E07-01 Measuring latency and throughput](../01-measuring-latency-and-throughput/README.md) · Module: [E07 Inference and cost](../README.md) · Next: [E07-03 Caching: exact and semantic](../03-caching-exact-and-semantic/README.md)

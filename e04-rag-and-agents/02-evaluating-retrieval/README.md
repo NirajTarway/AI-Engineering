@@ -70,4 +70,4 @@ Checked on 2026-12-25 (links opened and returned a page; contents not re-read in
 See also: [AI Odyssey: advanced RAG](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/16-prompt-rag/06-advanced-rag) · [AI Odyssey: evaluating LLM applications](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/16-prompt-rag/07-evaluating-llm-applications)
 
 ---
-Previous: [E04-01 Retrieval basics](../../e04-rag-and-agents/01-retrieval-basics/README.md) · Module: [E04 RAG and agents as products](../README.md) · Next: [E04-03 RAG in production](../../e04-rag-and-agents/03-rag-in-production/README.md)
+Previous: [E04-01 Retrieval basics](../01-retrieval-basics/README.md) · Module: [E04 RAG and agents as products](../README.md) · Next: [E04-03 RAG in production](../03-rag-in-production/README.md)

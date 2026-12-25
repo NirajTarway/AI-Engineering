@@ -72,4 +72,4 @@ Checked on 2026-12-25 (links opened and returned a page; contents not re-read in
 See also: [AI Odyssey: temperature, top-k, top-p](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/15-nlp-llm/04-temperature-top-k-top-p) · [AI Odyssey: subword tokenizers](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/15-nlp-llm/02-subword-tokenizers-bpe-wordpiece)
 
 ---
-Previous: [E01-01 From ML engineering to AI engineering](../../e01-foundations/01-from-ml-engineering-to-ai-engineering/README.md) · Module: [E01 Foundations of AI products](../README.md) · Next: [E01-03 Planning an AI product](../../e01-foundations/03-planning-an-ai-product/README.md)
+Previous: [E01-01 From ML engineering to AI engineering](../01-from-ml-engineering-to-ai-engineering/README.md) · Module: [E01 Foundations of AI products](../README.md) · Next: [E01-03 Planning an AI product](../03-planning-an-ai-product/README.md)

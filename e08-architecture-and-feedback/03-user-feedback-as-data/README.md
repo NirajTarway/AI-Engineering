@@ -72,4 +72,4 @@ Checked on 2026-12-25 (links opened and returned a page; contents not re-read in
 See also: [AI Odyssey: monitoring, data drift and retraining](https://github.com/NirajTarway/ai-odyssey/tree/main/06-production/20-mlops/05-monitoring-data-drift-retraining)
 
 ---
-Previous: [E08-02 Observability for LLM apps](../../e08-architecture-and-feedback/02-observability-for-llm-apps/README.md) · Module: [E08 Architecture and feedback](../README.md) · Next: [E08-04 The iteration loop](../../e08-architecture-and-feedback/04-the-iteration-loop/README.md)
+Previous: [E08-02 Observability for LLM apps](../02-observability-for-llm-apps/README.md) · Module: [E08 Architecture and feedback](../README.md) · Next: [E08-04 The iteration loop](../04-the-iteration-loop/README.md)

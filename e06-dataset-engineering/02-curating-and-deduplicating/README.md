@@ -71,4 +71,4 @@ Checked on 2026-12-25 (links opened and returned a page; contents not re-read in
 See also: [AI Odyssey: data science](https://github.com/NirajTarway/ai-odyssey/tree/main/02-data-science)
 
 ---
-Previous: [E06-01 Auditing a dataset](../../e06-dataset-engineering/01-auditing-a-dataset/README.md) · Module: [E06 Dataset engineering](../README.md) · Next: [E06-03 Synthetic data and its limits](../../e06-dataset-engineering/03-synthetic-data-and-its-limits/README.md)
+Previous: [E06-01 Auditing a dataset](../01-auditing-a-dataset/README.md) · Module: [E06 Dataset engineering](../README.md) · Next: [E06-03 Synthetic data and its limits](../03-synthetic-data-and-its-limits/README.md)

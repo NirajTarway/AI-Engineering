@@ -70,4 +70,4 @@ Checked on 2026-12-25 (links opened and returned a page; contents not re-read in
 See also: [AI Odyssey: prompt engineering basics](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/16-prompt-rag/01-prompt-engineering-basics) · [AI Odyssey: advanced prompting techniques](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/16-prompt-rag/02-advanced-prompting-techniques)
 
 ---
-Previous: [E03-01 Prompts as versioned artifacts](../../e03-prompts-and-context/01-prompts-as-versioned-artifacts/README.md) · Module: [E03 Prompts and context](../README.md) · Next: [E03-03 Defending your prompts](../../e03-prompts-and-context/03-defending-your-prompts/README.md)
+Previous: [E03-01 Prompts as versioned artifacts](../01-prompts-as-versioned-artifacts/README.md) · Module: [E03 Prompts and context](../README.md) · Next: [E03-03 Defending your prompts](../03-defending-your-prompts/README.md)

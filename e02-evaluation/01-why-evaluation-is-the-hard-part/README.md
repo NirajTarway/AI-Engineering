@@ -72,4 +72,4 @@ Checked on 2026-12-25 (links opened and returned a page; contents not re-read in
 See also: [AI Odyssey: evaluating LLM applications](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/16-prompt-rag/07-evaluating-llm-applications)
 
 ---
-Previous: [E01-04 Calling models well](../../e01-foundations/04-calling-models-well/README.md) · Module: [E02 Evaluation](../README.md) · Next: [E02-02 Exact and functional checks](../../e02-evaluation/02-exact-and-functional-checks/README.md)
+Previous: [E01-04 Calling models well](../../e01-foundations/04-calling-models-well/README.md) · Module: [E02 Evaluation](../README.md) · Next: [E02-02 Exact and functional checks](../02-exact-and-functional-checks/README.md)

@@ -71,4 +71,4 @@ Checked on 2026-12-25 (links opened and returned a page; contents not re-read in
 See also: [AI Odyssey: evaluating LLM applications](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/16-prompt-rag/07-evaluating-llm-applications) · [Agentic Engineering: M06-05 CI gates](https://github.com/NirajTarway/agentic-engineering/tree/main/m06-harnesses-loops/05-ci-gates)
 
 ---
-Previous: [E02-04 Golden sets and comparing models](../../e02-evaluation/04-golden-sets-and-comparing-models/README.md) · Module: [E02 Evaluation](../README.md) · Next: [E03-01 Prompts as versioned artifacts](../../e03-prompts-and-context/01-prompts-as-versioned-artifacts/README.md)
+Previous: [E02-04 Golden sets and comparing models](../04-golden-sets-and-comparing-models/README.md) · Module: [E02 Evaluation](../README.md) · Next: [E03-01 Prompts as versioned artifacts](../../e03-prompts-and-context/01-prompts-as-versioned-artifacts/README.md)

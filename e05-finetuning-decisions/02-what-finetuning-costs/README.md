@@ -77,4 +77,4 @@ Checked on 2026-12-25 (links opened and returned a page; contents not re-read in
 See also: [AI Odyssey: LoRA and QLoRA](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/18-fine-tuning/02-lora-and-qlora)
 
 ---
-Previous: [E05-01 Prompt, RAG or finetune?](../../e05-finetuning-decisions/01-prompt-rag-or-finetune/README.md) · Module: [E05 Finetuning decisions](../README.md) · Next: [E05-03 Preparing finetuning data](../../e05-finetuning-decisions/03-preparing-finetuning-data/README.md)
+Previous: [E05-01 Prompt, RAG or finetune?](../01-prompt-rag-or-finetune/README.md) · Module: [E05 Finetuning decisions](../README.md) · Next: [E05-03 Preparing finetuning data](../03-preparing-finetuning-data/README.md)

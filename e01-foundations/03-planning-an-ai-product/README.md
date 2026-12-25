@@ -72,4 +72,4 @@ Checked on 2026-12-25 (links opened and returned a page; contents not re-read in
 See also: [Agentic Engineering: M05-01 writing specs](https://github.com/NirajTarway/agentic-engineering/tree/main/m05-spec-context/01-writing-specs-and-acceptance-criteria)
 
 ---
-Previous: [E01-02 Foundation models for builders](../../e01-foundations/02-foundation-models-for-builders/README.md) · Module: [E01 Foundations of AI products](../README.md) · Next: [E01-04 Calling models well](../../e01-foundations/04-calling-models-well/README.md)
+Previous: [E01-02 Foundation models for builders](../02-foundation-models-for-builders/README.md) · Module: [E01 Foundations of AI products](../README.md) · Next: [E01-04 Calling models well](../04-calling-models-well/README.md)

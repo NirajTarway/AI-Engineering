@@ -71,4 +71,4 @@ Checked on 2026-12-25 (links opened and returned a page; contents not re-read in
 See also: [AI Odyssey: AI safety, guardrails and responsible AI](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/19-agents/07-ai-safety-guardrails-responsible) · [AI Odyssey: agent frameworks and MCP](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/19-agents/04-agent-frameworks-mcp)
 
 ---
-Previous: [E07-04 A cost model for your product](../../e07-inference-and-cost/04-a-cost-model-for-your-product/README.md) · Module: [E08 Architecture and feedback](../README.md) · Next: [E08-02 Observability for LLM apps](../../e08-architecture-and-feedback/02-observability-for-llm-apps/README.md)
+Previous: [E07-04 A cost model for your product](../../e07-inference-and-cost/04-a-cost-model-for-your-product/README.md) · Module: [E08 Architecture and feedback](../README.md) · Next: [E08-02 Observability for LLM apps](../02-observability-for-llm-apps/README.md)

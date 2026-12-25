@@ -71,4 +71,4 @@ Checked on 2026-12-25 (links opened and returned a page; contents not re-read in
 See also: [AI Odyssey: data science](https://github.com/NirajTarway/ai-odyssey/tree/main/02-data-science)
 
 ---
-Previous: [E05-04 Evaluating a finetuned model](../../e05-finetuning-decisions/04-evaluating-a-finetuned-model/README.md) · Module: [E06 Dataset engineering](../README.md) · Next: [E06-02 Curating and deduplicating](../../e06-dataset-engineering/02-curating-and-deduplicating/README.md)
+Previous: [E05-04 Evaluating a finetuned model](../../e05-finetuning-decisions/04-evaluating-a-finetuned-model/README.md) · Module: [E06 Dataset engineering](../README.md) · Next: [E06-02 Curating and deduplicating](../02-curating-and-deduplicating/README.md)

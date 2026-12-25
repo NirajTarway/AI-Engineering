@@ -13,4 +13,4 @@ A model call is one box in a larger system. You will build the gateway around it
 
 **Book companion:** [Chip Huyen, *AI Engineering*](https://huyenchip.com/books/) (reading companion; this course does not copy it). See also [REFERENCES.md](../REFERENCES.md).
 
-Next: the next module is not written yet
+Next: [next module](.././README.md)

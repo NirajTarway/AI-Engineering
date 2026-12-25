@@ -71,4 +71,4 @@ Checked on 2026-12-25 (links opened and returned a page; contents not re-read in
 See also: [AI Odyssey: the RAG pipeline](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/16-prompt-rag/05-rag-pipeline) · [Agentic Engineering: M05-04 context engineering](https://github.com/NirajTarway/agentic-engineering/tree/main/m05-spec-context/04-context-engineering)
 
 ---
-Previous: [E03-03 Defending your prompts](../../e03-prompts-and-context/03-defending-your-prompts/README.md) · Module: [E03 Prompts and context](../README.md) · Next: [E04-01 Retrieval basics](../../e04-rag-and-agents/01-retrieval-basics/README.md)
+Previous: [E03-03 Defending your prompts](../03-defending-your-prompts/README.md) · Module: [E03 Prompts and context](../README.md) · Next: [E04-01 Retrieval basics](../../e04-rag-and-agents/01-retrieval-basics/README.md)
