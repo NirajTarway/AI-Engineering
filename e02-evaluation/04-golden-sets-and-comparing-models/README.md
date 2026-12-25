@@ -1,0 +1,75 @@
+# E02-04: Golden sets and comparing models
+
+> **Learning objectives.** After this lesson you can:
+> - Build a clean, balanced golden set from raw cases.
+> - Compare two models on the same cases and test whether the difference is real.
+> - Avoid declaring a winner on a handful of cases.
+>
+> **Prerequisites:** [E02-03](../03-ai-as-a-judge/README.md). · **Time:** about 50 minutes · **Tools:** Python 3.11+ and a terminal. No API key, no GPU, no money: the lab uses `fakellm`, a deterministic stand-in for a model.
+
+## Why it matters
+
+Choosing between two prompts or models is the decision you make most often. A small, careful set of cases that you reuse every time is worth more than many casual spot checks. And with small sets, differences you see may be noise.
+
+## Intuition
+
+A golden set is your reusable exam: real inputs, each with an agreed good answer or a check, balanced across the kinds of input you care about. Comparing two models is a paired contest on the same exam. Only the questions where they **disagree** tell you anything, and with few disagreements even a '9 to 1' result can be a coin flip.
+
+## Concepts
+
+- **Golden set:** curated cases with trusted expectations. Small but clean.
+- **Duplicates:** the same question twice inflates the score for whatever the model memorised. Remove them after normalising.
+- **Stratified sample:** take up to N cases from each tag (topic, difficulty, language) so one big group does not dominate.
+- **Paired comparison:** run both models on the same cases and look at each case's outcome for both.
+- **Sign test:** among cases where exactly one model passes, if the models were equal each would win half. The two-sided p-value for `k` wins out of `n` decisive cases is `2 * P(X <= min(k, n-k))` for `X ~ Binomial(n, 0.5)`, capped at 1.
+- **p-value:** how surprising the result would be if the models were equal. Small (for example below 0.05) means the difference is probably real.
+
+## Walkthrough
+
+Model A passes 9 cases that model B fails; B passes 1 that A fails; both agree on the other 40.
+
+1. Decisive cases: 9 + 1 = 10.
+2. If equal, each would win about 5. The chance of a split at least as lopsided as 9-1 (either way) is `2 * (C(10,0)+C(10,1)) / 2^10 = 2 * 11 / 1024 = 0.0215`.
+3. p = 0.02 is below 0.05: A is **probably** better.
+4. Now suppose A wins 6 and B wins 4: p = 0.75. No claim possible; collect more cases.
+
+The lab builds each step.
+
+## Common mistakes
+
+- Declaring a winner from 3 cases.
+- Comparing models on different cases.
+- Counting agreement cases as evidence.
+- A golden set made only of easy cases.
+- Never refreshing the golden set when real inputs change.
+
+<details>
+<summary>Optional deep dive</summary>
+
+The sign test is simple and assumption-light but ignores how large each difference is. With real scores you can use a paired bootstrap or a paired t-test; the habit is the same: compare on the same cases and state how sure you are.
+
+</details>
+
+## Summary and key takeaways
+
+- Keep a small, clean, balanced golden set; dedupe it.
+- Compare models on identical cases.
+- Only disagreements count; test them with a sign test.
+- Small differences on small sets are noise.
+
+## Try it
+
+- Lab: [lab/README.md](lab/README.md) (starter scores 0/8; your goal is 8/8)
+- Exercises: [exercises.md](exercises.md) · Answers: [solutions.md](solutions.md)
+
+## Further reading
+
+Checked on 2026-12-25 (links opened and returned a page; contents not re-read in full).
+
+- [Sign test (Wikipedia)](https://en.wikipedia.org/wiki/Sign_test)
+- [Chip Huyen: AI Engineering (book page)](https://huyenchip.com/books/)
+
+See also: [AI Odyssey: evaluating LLM applications](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/16-prompt-rag/07-evaluating-llm-applications)
+
+---
+Previous: [E02-03 AI as a judge](../../e02-evaluation/03-ai-as-a-judge/README.md) · Module: [E02 Evaluation](../README.md) · Next: [E02-05 Evaluating a whole application](../../e02-evaluation/05-evaluating-a-whole-application/README.md)
