@@ -1,0 +1,74 @@
+# E06-04: Annotation and agreement
+
+> **Learning objectives.** After this lesson you can:
+> - Measure how much two annotators agree, beyond chance.
+> - Resolve several annotators' labels and send ties to review.
+> - Read a kappa value and say what to do about it.
+>
+> **Prerequisites:** [E06-01](../01-auditing-a-dataset/README.md). · **Time:** about 50 minutes · **Tools:** Python 3.11+ and a terminal. No API key, no GPU, no money: the lab uses `fakellm`, a deterministic stand-in for a model.
+
+## Why it matters
+
+Labels written by people disagree. If two careful annotators agree only 60% of the time, no model can score 95% against those labels, and a finetune on them learns the noise. Measuring agreement tells you whether the task is clear before you spend on more labels.
+
+## Intuition
+
+If you and a colleague label the same 100 messages and match on 80, is that good? If 70 messages are the same class, you would match 58% by chance alone. Cohen's kappa subtracts the agreement you would get by luck: it says how far above chance you are.
+
+## Concepts
+
+- **Agreement rate:** the share of items where two annotators gave the same label.
+- **Chance agreement:** the agreement expected if each annotator labelled at random with their own label frequencies: `pe = sum over labels of (share_a * share_b)`.
+- **Cohen's kappa:** `(po - pe) / (1 - pe)` where `po` is the observed agreement. 1 is perfect, 0 is chance level, below 0 is worse than chance. If `pe` is 1, define kappa as 1.0 when `po` is 1 and 0.0 otherwise.
+- **Bands (Landis and Koch, a common convention):** below 0 poor, 0 to 0.2 slight, 0.2 to 0.4 fair, 0.4 to 0.6 moderate, 0.6 to 0.8 substantial, above 0.8 almost perfect.
+- **Resolving:** the majority label among annotators; a tie goes to a person.
+- **Cause of low kappa:** usually unclear guidelines, not careless people.
+
+## Walkthrough
+
+Two annotators label four items: A = [1, 1, 0, 0], B = [1, 0, 0, 0].
+
+1. Observed agreement `po` = 3 of 4 = 0.75.
+2. A: half 1, half 0. B: a quarter 1, three quarters 0.
+3. Chance `pe = 0.5*0.25 + 0.5*0.75 = 0.5`.
+4. Kappa = `(0.75 - 0.5) / (1 - 0.5) = 0.5`: **moderate**.
+5. **You** read the one disagreement (item 2) and find the guideline did not cover that case. Fix the guideline, relabel, re-measure.
+
+## Common mistakes
+
+- Reporting raw agreement on an unbalanced label set.
+- Blaming annotators when the guideline is vague.
+- Using the majority of two annotators (a tie is possible).
+- Skipping a pilot round before labelling thousands.
+- Never measuring agreement again after the guideline changes.
+
+<details>
+<summary>Optional deep dive</summary>
+
+Kappa is for two annotators; other measures handle many. Also, a model used as an annotator can be compared with humans using the same measures (see E02-03).
+
+</details>
+
+## Summary and key takeaways
+
+- Measure agreement beyond chance with kappa.
+- Low kappa usually means the guideline needs work.
+- Resolve by majority; send ties to review.
+- Run a small pilot before the full labelling job.
+
+## Try it
+
+- Lab: [lab/README.md](lab/README.md) (starter scores 0/8; your goal is 8/8)
+- Exercises: [exercises.md](exercises.md) · Answers: [solutions.md](solutions.md)
+
+## Further reading
+
+Checked on 2026-12-25 (links opened and returned a page; contents not re-read in full).
+
+- [Cohen's kappa (Wikipedia)](https://en.wikipedia.org/wiki/Cohen%27s_kappa)
+- [Chip Huyen: AI Engineering (book page)](https://huyenchip.com/books/)
+
+See also: [AI Odyssey: data science](https://github.com/NirajTarway/ai-odyssey/tree/main/02-data-science)
+
+---
+Previous: [E06-03 Synthetic data and its limits](../../e06-dataset-engineering/03-synthetic-data-and-its-limits/README.md) · Module: [E06 Dataset engineering](../README.md) · Next: the next lesson is not written yet
