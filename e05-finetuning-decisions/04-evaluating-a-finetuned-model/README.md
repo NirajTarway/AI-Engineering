@@ -1,0 +1,73 @@
+# E05-04: Evaluating a finetuned model
+
+> **Learning objectives.** After this lesson you can:
+> - Compare a finetuned model with its baseline on the task and on general ability.
+> - Detect forgetting and overfitting from numbers.
+> - Compute whether the training cost pays back.
+>
+> **Prerequisites:** [E05-03](../03-preparing-finetuning-data/README.md), [E02-04](../../e02-evaluation/04-golden-sets-and-comparing-models/README.md). · **Time:** about 45 minutes · **Tools:** Python 3.11+ and a terminal. No API key, no GPU, no money: the lab uses `fakellm`, a deterministic stand-in for a model.
+
+## Why it matters
+
+A finetune that improves the task can quietly damage everything else, or just memorise its training set. Without a before-and-after comparison on held-out data you will adopt a model that looked good on a number you could not trust.
+
+## Intuition
+
+You sent the model on a training course. Judge it with an exam it has not seen (validation), on the skill you trained (the task), and on a general test to see whether it forgot other things (forgetting). Then check the invoice: does the saving cover the course fee?
+
+## Concepts
+
+- **Task gain:** tuned pass rate minus baseline pass rate on held-out task cases.
+- **Forgetting:** baseline general pass rate minus tuned general pass rate. Positive means it lost ability.
+- **Overfit gap:** training pass rate minus validation pass rate. A large gap means memorising.
+- **Verdict rule:** `adopt` if the gain reaches `min_gain` **and** forgetting stays within `max_forgetting`; `investigate` if the gain is there but forgetting is too high; otherwise `reject`.
+- **Break-even:** `ceil(training_cost / saving_per_request)` requests; none if there is no saving. Costs here are plain numbers you supply (no prices are quoted in this course).
+
+## Walkthrough
+
+Baseline: task 0.70, general 0.90. Tuned: task 0.85, general 0.86. Train 0.99, validation 0.85.
+
+1. Gain = 0.15 (>= 0.05).
+2. Forgetting = 0.90 - 0.86 = 0.04, above the 0.02 limit: verdict **investigate**.
+3. Overfit gap = 0.99 - 0.85 = 0.14: it is memorising a good deal.
+4. **You** try fewer training steps or more varied data and re-measure.
+5. Cost: training 400 units, saving 0.002 per request: break-even `ceil(400/0.002) = 200,000` requests. At 50,000 requests a month that is 4 months.
+
+## Common mistakes
+
+- Reporting the training-set score.
+- Testing only the trained task.
+- Comparing with a weak baseline (an unprompted model) instead of your best prompt.
+- Ignoring cost and maintenance.
+- Adopting after a gain smaller than the noise (use the sign test from E02-04).
+
+<details>
+<summary>Optional deep dive</summary>
+
+General ability is measured by a small, fixed set of unrelated tasks you care about (for example your other product features). Keep it stable between experiments so results are comparable.
+
+</details>
+
+## Summary and key takeaways
+
+- Compare with the best prompt baseline, on held-out data.
+- Check forgetting and overfitting.
+- Apply a pre-set verdict rule.
+- Compute break-even before committing.
+
+## Try it
+
+- Lab: [lab/README.md](lab/README.md) (starter scores 0/8; your goal is 8/8)
+- Exercises: [exercises.md](exercises.md) · Answers: [solutions.md](solutions.md)
+
+## Further reading
+
+Checked on 2026-12-25 (links opened and returned a page; contents not re-read in full).
+
+- [Chip Huyen: AI Engineering (book page)](https://huyenchip.com/books/)
+- [QLoRA: Efficient Finetuning of Quantized LLMs](https://arxiv.org/abs/2305.14314)
+
+See also: [AI Odyssey: evaluating fine-tuned models](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/18-fine-tuning/05-evaluating-fine-tuned-models)
+
+---
+Previous: [E05-03 Preparing finetuning data](../../e05-finetuning-decisions/03-preparing-finetuning-data/README.md) · Module: [E05 Finetuning decisions](../README.md) · Next: the next lesson is not written yet
