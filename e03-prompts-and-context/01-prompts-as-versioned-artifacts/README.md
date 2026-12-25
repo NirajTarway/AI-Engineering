@@ -1,0 +1,71 @@
+# E03-01: Prompts as versioned artifacts
+
+> **Learning objectives.** After this lesson you can:
+> - Store prompts as named, versioned templates instead of strings scattered through code.
+> - Fail loudly when a template is rendered with missing or unexpected variables.
+> - Detect that a prompt changed, using a fingerprint.
+>
+> **Prerequisites:** [E02-05](../../e02-evaluation/05-evaluating-a-whole-application/README.md). · **Time:** about 40 minutes · **Tools:** Python 3.11+ and a terminal. No API key, no GPU, no money: the lab uses `fakellm`, a deterministic stand-in for a model.
+
+## Why it matters
+
+A one-word edit to a prompt can change every answer your product gives. If prompts live as unnamed strings, nobody can say which version produced yesterday's bad answer, and your evaluation results cannot be tied to what was running.
+
+## Intuition
+
+Treat a prompt like a database migration or a config file: it has a name, a version, a reviewable text and a fingerprint. Then the sentence 'quality dropped after v3' means something, because you can compare v2 and v3 on the golden set from module E02.
+
+## Concepts
+
+- **Template:** prompt text with named holes, such as `{question}`.
+- **Version:** an integer that increases when the text changes. A published version is never edited; you add a new one.
+- **Strict rendering:** a missing variable is an error, and so is an unexpected one; a silent `{question}` left in the prompt is a bug that the model will politely work around.
+- **Fingerprint:** a short hash of the template text. Log it with every call so you can tell which text ran.
+- **Registry:** the one place that holds all templates and answers 'which is the latest?'.
+
+## Walkthrough
+
+1. **You** write `answer_v1`: `Answer using only the notes.\nNotes: {notes}\nQuestion: {question}`.
+2. Registry adds it as version 1 and gives the fingerprint, say `3f9a1c2e`.
+3. Someone edits the wording. The registry refuses to overwrite version 1 with different text: you must add version 2.
+4. Rendering with `question` only raises `KeyError: missing notes`. Rendering with an extra `tone=` raises `ValueError`.
+5. Every logged call carries `answer@2#c01d77aa`. When the metrics change, you know which prompt to compare with which.
+
+## Common mistakes
+
+- Building prompts with string concatenation in many places.
+- Editing a published prompt in place.
+- Letting an unfilled `{placeholder}` reach the model.
+- Not logging which prompt version ran.
+- Changing the prompt and the model in the same release, so no one can tell which mattered.
+
+<details>
+<summary>Optional deep dive</summary>
+
+Some teams keep prompts in files reviewed like code, others in a prompt-management service. Either works if you keep versions immutable, render strictly and log the fingerprint.
+
+</details>
+
+## Summary and key takeaways
+
+- Name and version every prompt; never edit a published version.
+- Render strictly: missing and unexpected variables are errors.
+- Log a fingerprint with every call.
+- One change at a time, so results are attributable.
+
+## Try it
+
+- Lab: [lab/README.md](lab/README.md) (starter scores 0/8; your goal is 8/8)
+- Exercises: [exercises.md](exercises.md) · Answers: [solutions.md](solutions.md)
+
+## Further reading
+
+Checked on 2026-12-25 (links opened and returned a page; contents not re-read in full).
+
+- [Chip Huyen: AI Engineering (book page)](https://huyenchip.com/books/)
+- [Semantic Versioning (a model for 'versions never change')](https://semver.org/)
+
+See also: [AI Odyssey: prompt engineering basics](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/16-prompt-rag/01-prompt-engineering-basics)
+
+---
+Previous: [E02-05 Evaluating a whole application](../../e02-evaluation/05-evaluating-a-whole-application/README.md) · Module: [E03 Prompts and context](../README.md) · Next: [E03-02 Prompt patterns that matter](../../e03-prompts-and-context/02-prompt-patterns-that-matter/README.md)
