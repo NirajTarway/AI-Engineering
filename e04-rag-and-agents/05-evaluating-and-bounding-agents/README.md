@@ -71,4 +71,4 @@ Checked on 2026-12-25 (links opened and returned a page; contents not re-read in
 See also: [AI Odyssey: agent loops](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/19-agents/02-agent-loops-react-planning) · [Agentic Engineering: M06-06 loops and stop conditions](https://github.com/NirajTarway/agentic-engineering/tree/main/m06-harnesses-loops/06-loops-and-stop-conditions)
 
 ---
-Previous: [E04-04 Agent patterns for products](../../e04-rag-and-agents/04-agent-patterns-for-products/README.md) · Module: [E04 RAG and agents as products](../README.md) · Next: the next lesson is not written yet
+Previous: [E04-04 Agent patterns for products](../../e04-rag-and-agents/04-agent-patterns-for-products/README.md) · Module: [E04 RAG and agents as products](../README.md) · Next: [E05-01 Prompt, RAG or finetune?](../../e05-finetuning-decisions/01-prompt-rag-or-finetune/README.md)

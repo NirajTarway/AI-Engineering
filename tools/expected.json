@@ -70,5 +70,21 @@
  "e04-rag-and-agents/05-evaluating-and-bounding-agents": [
   0,
   8
+ ],
+ "e05-finetuning-decisions/01-prompt-rag-or-finetune": [
+  0,
+  8
+ ],
+ "e05-finetuning-decisions/02-what-finetuning-costs": [
+  0,
+  8
+ ],
+ "e05-finetuning-decisions/03-preparing-finetuning-data": [
+  0,
+  8
+ ],
+ "e05-finetuning-decisions/04-evaluating-a-finetuned-model": [
+  0,
+  8
  ]
 }

@@ -33,7 +33,7 @@ Python 3.11 or newer; no packages to install.
 | [E02 Evaluation](e02-evaluation/README.md) | done, awaiting review (5 lessons) |
 | [E03 Prompts and context](e03-prompts-and-context/README.md) | done, awaiting review (4 lessons) |
 | [E04 RAG and agents as products](e04-rag-and-agents/README.md) | done, awaiting review (5 lessons) |
-| E05 Finetuning decisions | planned (4 lessons) |
+| [E05 Finetuning decisions](e05-finetuning-decisions/README.md) | done, awaiting review (4 lessons) |
 | E06 Dataset engineering | planned (4 lessons) |
 | E07 Inference and cost | planned (4 lessons) |
 | E08 Architecture and feedback | planned (4 lessons) |

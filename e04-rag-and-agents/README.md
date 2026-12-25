@@ -14,4 +14,4 @@ Retrieval-augmented generation and agents are the two main ways to give a model 
 
 **Book companion:** [Chip Huyen, *AI Engineering*](https://huyenchip.com/books/) (reading companion; this course does not copy it). See also [REFERENCES.md](../REFERENCES.md).
 
-Next: the next module is not written yet
+Next: [next module](../e05-finetuning-decisions/README.md)
