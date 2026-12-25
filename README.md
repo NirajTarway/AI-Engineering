@@ -41,6 +41,17 @@ Python 3.11 or newer; no packages to install.
 
 Planning and generation prompts live in the sibling `Agentic_Engineering` workspace (`Docs/ai-engineering/`).
 
+## Status and honest limits
+
+All 8 modules (34 lessons) and the capstone are written and pass the validator ("done, awaiting review"). What that does and does not mean:
+
+- **Tested on Windows only** (Python 3.14). Not yet run on Linux or macOS, and the standard-library-only labs have not been tried by a learner.
+- **The model is a fake.** `fakellm` shows engineering behaviour (retries, scoring, caching, cost) and says nothing about real model quality. The finetuning and inference-optimisation labs are arithmetic and data-preparation exercises with simplified formulas, not training runs or benchmarks.
+- **Time estimates** are the author's guesses.
+- **Further-reading links** returned a page on 2026-12-25; their contents were not re-read in full. No vendor documentation was used, and no prices are quoted.
+- **The reading companion** (Chip Huyen's book) was described from the author's page; its table of contents was not verified, so lessons are not mapped to its chapters.
+- Walkthrough numbers were recomputed against the lab checks, but the walkthroughs themselves are illustrative.
+
 ## Maintainers
 
 `python tools/validate_course.py` checks every lab: the starter must fail with the documented score, the reference solution must pass, relative links must resolve and no key-like string may be committed.
