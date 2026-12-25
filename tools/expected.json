@@ -118,5 +118,21 @@
  "e07-inference-and-cost/04-a-cost-model-for-your-product": [
   0,
   8
+ ],
+ "e08-architecture-and-feedback/01-the-gateway": [
+  0,
+  8
+ ],
+ "e08-architecture-and-feedback/02-observability-for-llm-apps": [
+  0,
+  8
+ ],
+ "e08-architecture-and-feedback/03-user-feedback-as-data": [
+  0,
+  8
+ ],
+ "e08-architecture-and-feedback/04-the-iteration-loop": [
+  0,
+  8
  ]
 }

@@ -1,0 +1,16 @@
+# E08: Architecture and feedback
+
+A model call is one box in a larger system. You will build the gateway around it (guards, routing, fallback), make it observable with traces that do not leak secrets, turn user feedback into evaluation cases, and close the loop from failures to the next release.
+
+| Lesson | Title | Time |
+|---|---|---|
+| [E08-01](01-the-gateway/README.md) | The gateway: guards, routing and fallback | 55 min |
+| [E08-02](02-observability-for-llm-apps/README.md) | Observability for LLM apps | 50 min |
+| [E08-03](03-user-feedback-as-data/README.md) | User feedback as data | 45 min |
+| [E08-04](04-the-iteration-loop/README.md) | The iteration loop | 50 min |
+
+**AI Odyssey overlap (linked, not repeated):** AI Odyssey covers [monitoring and drift](https://github.com/NirajTarway/ai-odyssey/tree/main/06-production/20-mlops/05-monitoring-data-drift-retraining) and [AI safety and guardrails](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/19-agents/07-ai-safety-guardrails-responsible). Here you build the product-side pieces.
+
+**Book companion:** [Chip Huyen, *AI Engineering*](https://huyenchip.com/books/) (reading companion; this course does not copy it). See also [REFERENCES.md](../REFERENCES.md).
+
+Next: the next module is not written yet

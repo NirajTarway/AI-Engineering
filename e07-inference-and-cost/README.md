@@ -13,4 +13,4 @@ Running a model costs time and money. You will learn to measure latency and thro
 
 **Book companion:** [Chip Huyen, *AI Engineering*](https://huyenchip.com/books/) (reading companion; this course does not copy it). See also [REFERENCES.md](../REFERENCES.md).
 
-Next: the next module is not written yet
+Next: [next module](../e08-architecture-and-feedback/README.md)
