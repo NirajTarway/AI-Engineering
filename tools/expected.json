@@ -34,5 +34,21 @@
  "e02-evaluation/05-evaluating-a-whole-application": [
   0,
   7
+ ],
+ "e03-prompts-and-context/01-prompts-as-versioned-artifacts": [
+  0,
+  8
+ ],
+ "e03-prompts-and-context/02-prompt-patterns-that-matter": [
+  0,
+  8
+ ],
+ "e03-prompts-and-context/03-defending-your-prompts": [
+  0,
+  8
+ ],
+ "e03-prompts-and-context/04-building-context": [
+  0,
+  8
  ]
 }

@@ -14,4 +14,4 @@ Evaluation is the hardest and most valuable part of AI engineering. You will lea
 
 **Book companion:** [Chip Huyen, *AI Engineering*](https://huyenchip.com/books/) (reading companion; this course does not copy it). See also [REFERENCES.md](../REFERENCES.md).
 
-Next: the next module is not written yet
+Next: [next module](../e03-prompts-and-context/README.md)
