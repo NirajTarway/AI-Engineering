@@ -1,0 +1,74 @@
+# E06-01: Auditing a dataset
+
+> **Learning objectives.** After this lesson you can:
+> - Run a first audit that finds empty rows, duplicates, label imbalance and length outliers.
+> - Turn findings into a short list of issues to fix before using the data.
+> - Explain why audits come before any training or evaluation.
+>
+> **Prerequisites:** [E05-03](../../e05-finetuning-decisions/03-preparing-finetuning-data/README.md). · **Time:** about 45 minutes · **Tools:** Python 3.11+ and a terminal. No API key, no GPU, no money: the lab uses `fakellm`, a deterministic stand-in for a model.
+
+## Why it matters
+
+Every later number (a pass rate, a finetune gain) is computed from a dataset. If 15% of it is duplicated and one label makes up 95% of it, the numbers look good and mean little. An audit takes minutes and prevents weeks of chasing phantom results.
+
+## Intuition
+
+Before cooking, you look in the fridge: is anything empty, spoiled or bought five times? A dataset audit is that look. It does not fix anything, it produces a short, honest list of what is wrong and how much.
+
+## Concepts
+
+- **Row:** `{"text": ..., "label": ...}` in this lesson.
+- **Empty row:** the text is empty or only whitespace.
+- **Duplicate:** a row whose text, normalised (lower-case, single spaces), already appeared. Count the **extra** copies.
+- **Label balance:** the share of each label. A label below 10% is rare enough to need attention.
+- **Length outlier:** a row whose character length is more than `z` standard deviations from the mean (population standard deviation). Outliers are often truncated, pasted or corrupted rows.
+- **Audit report:** counts and an ordered list of issues.
+
+## Walkthrough
+
+Ten rows: two are blank, one text appears three times, labels are `ok` x 9 and `bad` x 1.
+
+1. Empty rows: indices 3 and 7.
+2. Duplicates: the repeated text appears three times: 2 extra copies.
+3. Balance: `ok` 0.9, `bad` 0.1. The smallest share is exactly 0.1, which is not below 0.1, so it is not flagged. (A single extra `ok` row would make `bad` rare.)
+4. Length: one row has 2,000 characters among rows of about 40: outlier.
+5. Issues list: `empty rows`, `duplicates`, `length outliers`. **You** fix these before anything else.
+
+## Common mistakes
+
+- Starting to train or evaluate before looking at the data.
+- Counting only exact string matches as duplicates.
+- Ignoring a label that is only 2% of the data.
+- Treating outliers as errors automatically: some are the interesting cases.
+- Auditing once and never again as the data grows.
+
+<details>
+<summary>Optional deep dive</summary>
+
+Audits also check coverage: do the rows span the kinds of input users really send? That needs a human reading a sample, which no function replaces.
+
+</details>
+
+## Summary and key takeaways
+
+- Audit first: empty, duplicate, imbalance, outliers.
+- Report counts, then fix.
+- Rare labels and outliers need a human decision.
+- Repeat the audit when data changes.
+
+## Try it
+
+- Lab: [lab/README.md](lab/README.md) (starter scores 0/8; your goal is 8/8)
+- Exercises: [exercises.md](exercises.md) · Answers: [solutions.md](solutions.md)
+
+## Further reading
+
+Checked on 2026-12-25 (links opened and returned a page; contents not re-read in full).
+
+- [Chip Huyen: AI Engineering (book page)](https://huyenchip.com/books/)
+- [Data-Centric AI resource hub](https://datacentricai.org/)
+
+See also: [AI Odyssey: data science](https://github.com/NirajTarway/ai-odyssey/tree/main/02-data-science)
+
+---
+Previous: [E05-04 Evaluating a finetuned model](../../e05-finetuning-decisions/04-evaluating-a-finetuned-model/README.md) · Module: [E06 Dataset engineering](../README.md) · Next: [E06-02 Curating and deduplicating](../../e06-dataset-engineering/02-curating-and-deduplicating/README.md)
