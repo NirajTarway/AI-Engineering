@@ -86,5 +86,21 @@
  "e05-finetuning-decisions/04-evaluating-a-finetuned-model": [
   0,
   8
+ ],
+ "e06-dataset-engineering/01-auditing-a-dataset": [
+  0,
+  8
+ ],
+ "e06-dataset-engineering/02-curating-and-deduplicating": [
+  0,
+  8
+ ],
+ "e06-dataset-engineering/03-synthetic-data-and-its-limits": [
+  0,
+  8
+ ],
+ "e06-dataset-engineering/04-annotation-and-agreement": [
+  0,
+  8
  ]
 }

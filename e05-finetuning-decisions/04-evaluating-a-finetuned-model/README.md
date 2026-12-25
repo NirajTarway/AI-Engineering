@@ -70,4 +70,4 @@ Checked on 2026-12-25 (links opened and returned a page; contents not re-read in
 See also: [AI Odyssey: evaluating fine-tuned models](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/18-fine-tuning/05-evaluating-fine-tuned-models)
 
 ---
-Previous: [E05-03 Preparing finetuning data](../../e05-finetuning-decisions/03-preparing-finetuning-data/README.md) · Module: [E05 Finetuning decisions](../README.md) · Next: the next lesson is not written yet
+Previous: [E05-03 Preparing finetuning data](../../e05-finetuning-decisions/03-preparing-finetuning-data/README.md) · Module: [E05 Finetuning decisions](../README.md) · Next: [E06-01 Auditing a dataset](../../e06-dataset-engineering/01-auditing-a-dataset/README.md)

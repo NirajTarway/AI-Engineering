@@ -13,4 +13,4 @@ Finetuning is one tool among prompting, retrieval and training. This module is a
 
 **Book companion:** [Chip Huyen, *AI Engineering*](https://huyenchip.com/books/) (reading companion; this course does not copy it). See also [REFERENCES.md](../REFERENCES.md).
 
-Next: the next module is not written yet
+Next: [next module](../e06-dataset-engineering/README.md)
