@@ -5,7 +5,7 @@
 > - Build a semantic cache that reuses answers to similar questions, with a threshold.
 > - Name the risks of caching model answers.
 >
-> **Prerequisites:** [E07-01](../01-measuring-latency-and-throughput/README.md), [E04-01](../../e04-rag-and-agents/01-retrieval-basics/README.md). · **Time:** about 50 minutes · **Tools:** Python 3.11+ and a terminal. No API key, no GPU, no money: the lab uses `fakellm`, a deterministic stand-in for a model.
+> **Prerequisites:** [E07-01](../01-measuring-latency-and-throughput/README.md), [E04-01](../../e04-rag-and-agents/01-retrieval-basics/README.md) · **Time:** about 50 minutes · **Tools:** Python 3.11+ and a terminal. No API key, no GPU, no money: the lab uses `fakellm`, a deterministic stand-in for a model.
 
 ## Why it matters
 

@@ -5,7 +5,7 @@
 > - Split a task into a chain of smaller prompts.
 > - Use repeated sampling with a majority vote and know what it costs.
 >
-> **Prerequisites:** [E03-01](../01-prompts-as-versioned-artifacts/README.md). · **Time:** about 50 minutes · **Tools:** Python 3.11+ and a terminal. No API key, no GPU, no money: the lab uses `fakellm`, a deterministic stand-in for a model.
+> **Prerequisites:** [E03-01](../01-prompts-as-versioned-artifacts/README.md) · **Time:** about 50 minutes · **Tools:** Python 3.11+ and a terminal. No API key, no GPU, no money: the lab uses `fakellm`, a deterministic stand-in for a model.
 
 ## Why it matters
 

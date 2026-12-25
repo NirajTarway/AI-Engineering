@@ -5,7 +5,7 @@
 > - Project monthly cost with a cache and a router.
 > - Compute the cost per success and the break-even of an optimisation.
 >
-> **Prerequisites:** [E07-03](../03-caching-exact-and-semantic/README.md), [E01-03](../../e01-foundations/03-planning-an-ai-product/README.md). · **Time:** about 45 minutes · **Tools:** Python 3.11+ and a terminal. No API key, no GPU, no money: the lab uses `fakellm`, a deterministic stand-in for a model.
+> **Prerequisites:** [E07-03](../03-caching-exact-and-semantic/README.md), [E01-03](../../e01-foundations/03-planning-an-ai-product/README.md) · **Time:** about 45 minutes · **Tools:** Python 3.11+ and a terminal. No API key, no GPU, no money: the lab uses `fakellm`, a deterministic stand-in for a model.
 
 ## Why it matters
 

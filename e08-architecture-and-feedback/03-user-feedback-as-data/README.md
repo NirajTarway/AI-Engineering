@@ -5,7 +5,7 @@
 > - Convert negative feedback into candidate evaluation cases.
 > - Keep private data out of those cases.
 >
-> **Prerequisites:** [E08-02](../02-observability-for-llm-apps/README.md), [E02-04](../../e02-evaluation/04-golden-sets-and-comparing-models/README.md). · **Time:** about 45 minutes · **Tools:** Python 3.11+ and a terminal. No API key, no GPU, no money: the lab uses `fakellm`, a deterministic stand-in for a model.
+> **Prerequisites:** [E08-02](../02-observability-for-llm-apps/README.md), [E02-04](../../e02-evaluation/04-golden-sets-and-comparing-models/README.md) · **Time:** about 45 minutes · **Tools:** Python 3.11+ and a terminal. No API key, no GPU, no money: the lab uses `fakellm`, a deterministic stand-in for a model.
 
 ## Why it matters
 

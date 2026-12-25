@@ -5,7 +5,7 @@
 > - Turn findings into a short list of issues to fix before using the data.
 > - Explain why audits come before any training or evaluation.
 >
-> **Prerequisites:** [E05-03](../../e05-finetuning-decisions/03-preparing-finetuning-data/README.md). · **Time:** about 45 minutes · **Tools:** Python 3.11+ and a terminal. No API key, no GPU, no money: the lab uses `fakellm`, a deterministic stand-in for a model.
+> **Prerequisites:** [E05-03](../../e05-finetuning-decisions/03-preparing-finetuning-data/README.md) · **Time:** about 45 minutes · **Tools:** Python 3.11+ and a terminal. No API key, no GPU, no money: the lab uses `fakellm`, a deterministic stand-in for a model.
 
 ## Why it matters
 

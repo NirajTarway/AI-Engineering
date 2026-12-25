@@ -5,7 +5,7 @@
 > - Compute time to first token, tokens per second and request throughput.
 > - Check a service-level objective (SLO) against measurements.
 >
-> **Prerequisites:** [E01-04](../../e01-foundations/04-calling-models-well/README.md). · **Time:** about 45 minutes · **Tools:** Python 3.11+ and a terminal. No API key, no GPU, no money: the lab uses `fakellm`, a deterministic stand-in for a model.
+> **Prerequisites:** [E01-04](../../e01-foundations/04-calling-models-well/README.md) · **Time:** about 45 minutes · **Tools:** Python 3.11+ and a terminal. No API key, no GPU, no money: the lab uses `fakellm`, a deterministic stand-in for a model.
 
 ## Why it matters
 

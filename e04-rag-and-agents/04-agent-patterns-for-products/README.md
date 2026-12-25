@@ -5,7 +5,7 @@
 > - Turn tool errors into observations the model can react to.
 > - Keep a bounded memory of recent steps.
 >
-> **Prerequisites:** [E03-02](../../e03-prompts-and-context/02-prompt-patterns-that-matter/README.md). · **Time:** about 55 minutes · **Tools:** Python 3.11+ and a terminal. No API key, no GPU, no money: the lab uses `fakellm`, a deterministic stand-in for a model.
+> **Prerequisites:** [E03-02](../../e03-prompts-and-context/02-prompt-patterns-that-matter/README.md) · **Time:** about 55 minutes · **Tools:** Python 3.11+ and a terminal. No API key, no GPU, no money: the lab uses `fakellm`, a deterministic stand-in for a model.
 
 ## Why it matters
 

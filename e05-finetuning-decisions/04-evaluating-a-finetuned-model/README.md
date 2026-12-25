@@ -5,7 +5,7 @@
 > - Detect forgetting and overfitting from numbers.
 > - Compute whether the training cost pays back.
 >
-> **Prerequisites:** [E05-03](../03-preparing-finetuning-data/README.md), [E02-04](../../e02-evaluation/04-golden-sets-and-comparing-models/README.md). · **Time:** about 45 minutes · **Tools:** Python 3.11+ and a terminal. No API key, no GPU, no money: the lab uses `fakellm`, a deterministic stand-in for a model.
+> **Prerequisites:** [E05-03](../03-preparing-finetuning-data/README.md), [E02-04](../../e02-evaluation/04-golden-sets-and-comparing-models/README.md) · **Time:** about 45 minutes · **Tools:** Python 3.11+ and a terminal. No API key, no GPU, no money: the lab uses `fakellm`, a deterministic stand-in for a model.
 
 ## Why it matters
 

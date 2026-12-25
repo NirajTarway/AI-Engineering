@@ -5,7 +5,7 @@
 > - Drop stale sources before they reach the prompt.
 > - Catch citations that point to sources the model was never given.
 >
-> **Prerequisites:** [E04-02](../02-evaluating-retrieval/README.md). · **Time:** about 50 minutes · **Tools:** Python 3.11+ and a terminal. No API key, no GPU, no money: the lab uses `fakellm`, a deterministic stand-in for a model.
+> **Prerequisites:** [E04-02](../02-evaluating-retrieval/README.md) · **Time:** about 50 minutes · **Tools:** Python 3.11+ and a terminal. No API key, no GPU, no money: the lab uses `fakellm`, a deterministic stand-in for a model.
 
 ## Why it matters
 

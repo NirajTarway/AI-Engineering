@@ -5,7 +5,7 @@
 > - Resolve several annotators' labels and send ties to review.
 > - Read a kappa value and say what to do about it.
 >
-> **Prerequisites:** [E06-01](../01-auditing-a-dataset/README.md). · **Time:** about 50 minutes · **Tools:** Python 3.11+ and a terminal. No API key, no GPU, no money: the lab uses `fakellm`, a deterministic stand-in for a model.
+> **Prerequisites:** [E06-01](../01-auditing-a-dataset/README.md) · **Time:** about 50 minutes · **Tools:** Python 3.11+ and a terminal. No API key, no GPU, no money: the lab uses `fakellm`, a deterministic stand-in for a model.
 
 ## Why it matters
 

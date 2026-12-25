@@ -5,7 +5,7 @@
 > - Remove duplicates and order chunks so the important ones are not lost in the middle.
 > - Measure how much of the window your context really uses.
 >
-> **Prerequisites:** [E03-03](../03-defending-your-prompts/README.md), [E01-02](../../e01-foundations/02-foundation-models-for-builders/README.md). · **Time:** about 50 minutes · **Tools:** Python 3.11+ and a terminal. No API key, no GPU, no money: the lab uses `fakellm`, a deterministic stand-in for a model.
+> **Prerequisites:** [E03-03](../03-defending-your-prompts/README.md), [E01-02](../../e01-foundations/02-foundation-models-for-builders/README.md) · **Time:** about 50 minutes · **Tools:** Python 3.11+ and a terminal. No API key, no GPU, no money: the lab uses `fakellm`, a deterministic stand-in for a model.
 
 ## Why it matters
 

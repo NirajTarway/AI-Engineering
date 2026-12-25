@@ -5,7 +5,7 @@
 > - Measure diversity and check that synthetic data does not leak real evaluation items.
 > - State the risks of training on generated data.
 >
-> **Prerequisites:** [E06-02](../02-curating-and-deduplicating/README.md). · **Time:** about 45 minutes · **Tools:** Python 3.11+ and a terminal. No API key, no GPU, no money: the lab uses `fakellm`, a deterministic stand-in for a model.
+> **Prerequisites:** [E06-02](../02-curating-and-deduplicating/README.md) · **Time:** about 45 minutes · **Tools:** Python 3.11+ and a terminal. No API key, no GPU, no money: the lab uses `fakellm`, a deterministic stand-in for a model.
 
 ## Why it matters
 

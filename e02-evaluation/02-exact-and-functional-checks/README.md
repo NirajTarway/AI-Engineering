@@ -5,7 +5,7 @@
 > - Normalise text so formatting differences do not count as errors.
 > - Check structured output and numbers for validity, not just for looks.
 >
-> **Prerequisites:** [E02-01](../01-why-evaluation-is-the-hard-part/README.md). · **Time:** about 50 minutes · **Tools:** Python 3.11+ and a terminal. No API key, no GPU, no money: the lab uses `fakellm`, a deterministic stand-in for a model.
+> **Prerequisites:** [E02-01](../01-why-evaluation-is-the-hard-part/README.md) · **Time:** about 50 minutes · **Tools:** Python 3.11+ and a terminal. No API key, no GPU, no money: the lab uses `fakellm`, a deterministic stand-in for a model.
 
 ## Why it matters
 

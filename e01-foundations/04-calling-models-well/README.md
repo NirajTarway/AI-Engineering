@@ -5,7 +5,7 @@
 > - Ask for structured output and validate it instead of trusting it.
 > - Test your code against a fake model so tests are fast, free and repeatable.
 >
-> **Prerequisites:** [E01-02](../02-foundation-models-for-builders/README.md). · **Time:** about 50 minutes · **Tools:** Python 3.11+ and a terminal. No API key, no GPU, no money: the lab uses `fakellm`, a deterministic stand-in for a model.
+> **Prerequisites:** [E01-02](../02-foundation-models-for-builders/README.md) · **Time:** about 50 minutes · **Tools:** Python 3.11+ and a terminal. No API key, no GPU, no money: the lab uses `fakellm`, a deterministic stand-in for a model.
 
 ## Why it matters
 

@@ -5,7 +5,7 @@
 > - Compare two models on the same cases and test whether the difference is real.
 > - Avoid declaring a winner on a handful of cases.
 >
-> **Prerequisites:** [E02-03](../03-ai-as-a-judge/README.md). · **Time:** about 50 minutes · **Tools:** Python 3.11+ and a terminal. No API key, no GPU, no money: the lab uses `fakellm`, a deterministic stand-in for a model.
+> **Prerequisites:** [E02-03](../03-ai-as-a-judge/README.md) · **Time:** about 50 minutes · **Tools:** Python 3.11+ and a terminal. No API key, no GPU, no money: the lab uses `fakellm`, a deterministic stand-in for a model.
 
 ## Why it matters
 

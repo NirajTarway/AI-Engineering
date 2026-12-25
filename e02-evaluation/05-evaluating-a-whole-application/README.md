@@ -5,7 +5,7 @@
 > - Write a regression gate that blocks a release when quality drops.
 > - Flag slices with too few cases to trust.
 >
-> **Prerequisites:** [E02-04](../04-golden-sets-and-comparing-models/README.md). · **Time:** about 50 minutes · **Tools:** Python 3.11+ and a terminal. No API key, no GPU, no money: the lab uses `fakellm`, a deterministic stand-in for a model.
+> **Prerequisites:** [E02-04](../04-golden-sets-and-comparing-models/README.md) · **Time:** about 50 minutes · **Tools:** Python 3.11+ and a terminal. No API key, no GPU, no money: the lab uses `fakellm`, a deterministic stand-in for a model.
 
 ## Why it matters
 

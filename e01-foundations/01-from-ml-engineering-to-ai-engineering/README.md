@@ -5,7 +5,7 @@
 > - Always measure a simple baseline before reaching for a model.
 > - Decide, with numbers, whether a model earns its place in a product.
 >
-> **Prerequisites:** You can write small Python programs. · **Time:** about 40 minutes · **Tools:** Python 3.11+ and a terminal. No API key, no GPU, no money: the lab uses `fakellm`, a deterministic stand-in for a model.
+> **Prerequisites:** You can write small Python programs · **Time:** about 40 minutes · **Tools:** Python 3.11+ and a terminal. No API key, no GPU, no money: the lab uses `fakellm`, a deterministic stand-in for a model.
 
 ## Why it matters
 

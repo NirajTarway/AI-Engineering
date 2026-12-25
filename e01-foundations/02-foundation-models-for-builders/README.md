@@ -5,7 +5,7 @@
 > - Explain what temperature does to the model's choice of next token.
 > - Describe why post-training changes how a model behaves, without needing the maths.
 >
-> **Prerequisites:** [E01-01](../01-from-ml-engineering-to-ai-engineering/README.md). · **Time:** about 45 minutes · **Tools:** Python 3.11+ and a terminal. No API key, no GPU, no money: the lab uses `fakellm`, a deterministic stand-in for a model.
+> **Prerequisites:** [E01-01](../01-from-ml-engineering-to-ai-engineering/README.md) · **Time:** about 45 minutes · **Tools:** Python 3.11+ and a terminal. No API key, no GPU, no money: the lab uses `fakellm`, a deterministic stand-in for a model.
 
 ## Why it matters
 

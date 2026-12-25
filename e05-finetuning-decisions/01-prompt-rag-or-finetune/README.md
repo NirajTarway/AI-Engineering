@@ -5,7 +5,7 @@
 > - Apply an ordered set of rules to choose between them for a situation.
 > - Name the evidence you need before you finetune.
 >
-> **Prerequisites:** [E04-03](../../e04-rag-and-agents/03-rag-in-production/README.md). · **Time:** about 45 minutes · **Tools:** Python 3.11+ and a terminal. No API key, no GPU, no money: the lab uses `fakellm`, a deterministic stand-in for a model.
+> **Prerequisites:** [E04-03](../../e04-rag-and-agents/03-rag-in-production/README.md) · **Time:** about 45 minutes · **Tools:** Python 3.11+ and a terminal. No API key, no GPU, no money: the lab uses `fakellm`, a deterministic stand-in for a model.
 
 ## Why it matters
 

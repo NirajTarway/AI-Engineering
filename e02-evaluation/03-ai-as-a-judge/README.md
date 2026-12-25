@@ -5,7 +5,7 @@
 > - Detect and reduce position bias with a swap test.
 > - Measure how well a judge agrees with human scores before trusting it.
 >
-> **Prerequisites:** [E02-02](../02-exact-and-functional-checks/README.md). · **Time:** about 55 minutes · **Tools:** Python 3.11+ and a terminal. No API key, no GPU, no money: the lab uses `fakellm`, a deterministic stand-in for a model.
+> **Prerequisites:** [E02-02](../02-exact-and-functional-checks/README.md) · **Time:** about 55 minutes · **Tools:** Python 3.11+ and a terminal. No API key, no GPU, no money: the lab uses `fakellm`, a deterministic stand-in for a model.
 
 ## Why it matters
 

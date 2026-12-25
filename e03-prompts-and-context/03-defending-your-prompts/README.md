@@ -5,7 +5,7 @@
 > - Fence off untrusted text, redact secrets and guard the output.
 > - State honestly what these defences do not stop.
 >
-> **Prerequisites:** [E03-02](../02-prompt-patterns-that-matter/README.md). · **Time:** about 50 minutes · **Tools:** Python 3.11+ and a terminal. No API key, no GPU, no money: the lab uses `fakellm`, a deterministic stand-in for a model.
+> **Prerequisites:** [E03-02](../02-prompt-patterns-that-matter/README.md) · **Time:** about 50 minutes · **Tools:** Python 3.11+ and a terminal. No API key, no GPU, no money: the lab uses `fakellm`, a deterministic stand-in for a model.
 
 ## Why it matters
 

@@ -5,7 +5,7 @@
 > - Compute how much memory a conversation's key-value cache needs.
 > - Explain batching and speculative decoding with simple numerical models.
 >
-> **Prerequisites:** [E07-01](../01-measuring-latency-and-throughput/README.md), [E05-02](../../e05-finetuning-decisions/02-what-finetuning-costs/README.md). · **Time:** about 50 minutes · **Tools:** Python 3.11+ and a terminal. No API key, no GPU, no money: the lab uses `fakellm`, a deterministic stand-in for a model.
+> **Prerequisites:** [E07-01](../01-measuring-latency-and-throughput/README.md), [E05-02](../../e05-finetuning-decisions/02-what-finetuning-costs/README.md) · **Time:** about 50 minutes · **Tools:** Python 3.11+ and a terminal. No API key, no GPU, no money: the lab uses `fakellm`, a deterministic stand-in for a model.
 
 ## Why it matters
 

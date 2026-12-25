@@ -5,7 +5,7 @@
 > - Evaluate it with a golden set and decide go or no-go with a gate.
 > - Write the product brief, architecture note, cost model and evaluation plan that a reviewer would ask for.
 >
-> **Prerequisites:** All modules E01 to E08 (you can use any of their lab solutions as a reference). · **Time:** about 240 minutes · **Tools:** Python 3.11+ and a terminal. No API key, no GPU, no money: the lab uses `fakellm`, a deterministic stand-in for a model.
+> **Prerequisites:** All modules E01 to E08 (you can use any of their lab solutions as a reference) · **Time:** about 240 minutes · **Tools:** Python 3.11+ and a terminal. No API key, no GPU, no money: the lab uses `fakellm`, a deterministic stand-in for a model.
 
 ## Why it matters
 

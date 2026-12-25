@@ -5,7 +5,7 @@
 > - Redact secrets and personal data before anything is logged.
 > - Summarise many traces into error rate, tail latency and token use.
 >
-> **Prerequisites:** [E08-01](../01-the-gateway/README.md), [E07-01](../../e07-inference-and-cost/01-measuring-latency-and-throughput/README.md). · **Time:** about 50 minutes · **Tools:** Python 3.11+ and a terminal. No API key, no GPU, no money: the lab uses `fakellm`, a deterministic stand-in for a model.
+> **Prerequisites:** [E08-01](../01-the-gateway/README.md), [E07-01](../../e07-inference-and-cost/01-measuring-latency-and-throughput/README.md) · **Time:** about 50 minutes · **Tools:** Python 3.11+ and a terminal. No API key, no GPU, no money: the lab uses `fakellm`, a deterministic stand-in for a model.
 
 ## Why it matters
 

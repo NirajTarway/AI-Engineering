@@ -5,7 +5,7 @@
 > - Route requests between a small and a large model by simple rules.
 > - Fall back to another model when one fails, and fail politely when both do.
 >
-> **Prerequisites:** [E03-03](../../e03-prompts-and-context/03-defending-your-prompts/README.md), [E07-04](../../e07-inference-and-cost/04-a-cost-model-for-your-product/README.md). · **Time:** about 55 minutes · **Tools:** Python 3.11+ and a terminal. No API key, no GPU, no money: the lab uses `fakellm`, a deterministic stand-in for a model.
+> **Prerequisites:** [E03-03](../../e03-prompts-and-context/03-defending-your-prompts/README.md), [E07-04](../../e07-inference-and-cost/04-a-cost-model-for-your-product/README.md) · **Time:** about 55 minutes · **Tools:** Python 3.11+ and a terminal. No API key, no GPU, no money: the lab uses `fakellm`, a deterministic stand-in for a model.
 
 ## Why it matters
 

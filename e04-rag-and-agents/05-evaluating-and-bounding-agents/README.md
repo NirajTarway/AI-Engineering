@@ -5,7 +5,7 @@
 > - Detect a stuck agent from its trace.
 > - Summarise many runs into numbers a release gate can use.
 >
-> **Prerequisites:** [E04-04](../04-agent-patterns-for-products/README.md), [E02-05](../../e02-evaluation/05-evaluating-a-whole-application/README.md). · **Time:** about 45 minutes · **Tools:** Python 3.11+ and a terminal. No API key, no GPU, no money: the lab uses `fakellm`, a deterministic stand-in for a model.
+> **Prerequisites:** [E04-04](../04-agent-patterns-for-products/README.md), [E02-05](../../e02-evaluation/05-evaluating-a-whole-application/README.md) · **Time:** about 45 minutes · **Tools:** Python 3.11+ and a terminal. No API key, no GPU, no money: the lab uses `fakellm`, a deterministic stand-in for a model.
 
 ## Why it matters
 

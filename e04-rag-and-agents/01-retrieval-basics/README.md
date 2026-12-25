@@ -5,7 +5,7 @@
 > - Score chunks by keyword overlap and by (toy) vector similarity, and combine the two.
 > - Explain when keyword search beats vector search, and the reverse.
 >
-> **Prerequisites:** [E03-04](../../e03-prompts-and-context/04-building-context/README.md). · **Time:** about 50 minutes · **Tools:** Python 3.11+ and a terminal. No API key, no GPU, no money: the lab uses `fakellm`, a deterministic stand-in for a model.
+> **Prerequisites:** [E03-04](../../e03-prompts-and-context/04-building-context/README.md) · **Time:** about 50 minutes · **Tools:** Python 3.11+ and a terminal. No API key, no GPU, no money: the lab uses `fakellm`, a deterministic stand-in for a model.
 
 ## Why it matters
 

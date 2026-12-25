@@ -5,7 +5,7 @@
 > - Evaluate a retriever on a labelled set and list its failures.
 > - Use retrieval metrics to decide between settings before touching the prompt.
 >
-> **Prerequisites:** [E04-01](../01-retrieval-basics/README.md), [E02-04](../../e02-evaluation/04-golden-sets-and-comparing-models/README.md). · **Time:** about 45 minutes · **Tools:** Python 3.11+ and a terminal. No API key, no GPU, no money: the lab uses `fakellm`, a deterministic stand-in for a model.
+> **Prerequisites:** [E04-01](../01-retrieval-basics/README.md), [E02-04](../../e02-evaluation/04-golden-sets-and-comparing-models/README.md) · **Time:** about 45 minutes · **Tools:** Python 3.11+ and a terminal. No API key, no GPU, no money: the lab uses `fakellm`, a deterministic stand-in for a model.
 
 ## Why it matters
 
