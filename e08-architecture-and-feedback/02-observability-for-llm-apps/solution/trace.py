@@ -1,0 +1,57 @@
+"""Traces, redaction and summaries."""
+import json
+import math
+import re
+
+SENSITIVE = ("key", "secret", "token", "password")
+
+
+def make_span(name, start, end, **attrs):
+    return {"name": name, "start": start, "end": end, "attrs": attrs}
+
+
+def _clean(value):
+    if isinstance(value, str):
+        value = re.sub(r"sk-[A-Za-z0-9-]{8,}", "[REDACTED]", value)
+        return re.sub(r"\S+@\S+", "[email]", value)
+    return value
+
+
+def redact(attrs):
+    out = {}
+    for k, v in attrs.items():
+        out[k] = "[REDACTED]" if any(s in k.lower() for s in SENSITIVE) else _clean(v)
+    return out
+
+
+class Trace:
+    def __init__(self):
+        self.spans = []
+
+    def add(self, span):
+        self.spans.append(span)
+
+    def total_ms(self):
+        if not self.spans:
+            return 0
+        return max(s["end"] for s in self.spans) - min(s["start"] for s in self.spans)
+
+    def slowest(self):
+        if not self.spans:
+            return None
+        return max(self.spans, key=lambda s: s["end"] - s["start"])["name"]
+
+    def to_json_line(self):
+        spans = [dict(s, attrs=redact(s["attrs"])) for s in self.spans]
+        return json.dumps({"spans": spans}, sort_keys=True)
+
+
+def summarize_traces(traces):
+    n = len(traces)
+    if n == 0:
+        return {"count": 0, "error_rate": 0.0, "p95_ms": 0, "mean_tokens": 0.0}
+    errors = sum(any(s["attrs"].get("error") for s in t.spans) for t in traces)
+    totals = sorted(t.total_ms() for t in traces)
+    p95 = totals[math.ceil(0.95 * n) - 1]
+    tokens = sum(s["attrs"].get("tokens", 0) for t in traces for s in t.spans)
+    return {"count": n, "error_rate": errors / n, "p95_ms": p95, "mean_tokens": tokens / n}
