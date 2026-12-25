@@ -38,7 +38,7 @@ def load(name):
 
 L = load("latency")
 MS = [900, 950, 1000, 1000, 1100, 1150, 1200, 1300, 1400, 9000]
-check("percentile uses nearest rank", lambda: L.percentile(MS, 50) == 1100 and L.percentile(MS, 95) == 9000 and L.percentile(MS, 10) == 900 and L.percentile([5, 1, 3], 100) == 5, "rank = ceil(p/100 * n)")
+check("percentile uses nearest rank", lambda: L.percentile(MS, 50) == 1100 and L.percentile(MS, 95) == 9000 and L.percentile(MS, 10) == 900 and L.percentile([5, 1, 3], 100) == 5 and L.percentile(list(range(1, 101)), 55) == 55, "rank = ceil(p * n / 100); multiply first, because 55 / 100 * 100 is 55.00000000000001 in Python")
 def _bad(*a):
     try:
         L.percentile(*a)

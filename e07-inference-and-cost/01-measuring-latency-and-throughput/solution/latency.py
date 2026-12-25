@@ -6,7 +6,7 @@ def percentile(values, p):
     if not values or not 0 < p <= 100:
         raise ValueError("need values and 0 < p <= 100")
     ordered = sorted(values)
-    rank = math.ceil(p / 100 * len(ordered))
+    rank = math.ceil(p * len(ordered) / 100)  # p / 100 * n can round up: 0.55 * 100 is 55.00000000000001
     return ordered[rank - 1]
 
 

@@ -22,7 +22,7 @@ A golden set is your reusable exam: real inputs, each with an agreed good answer
 - **Stratified sample:** take up to N cases from each tag (topic, difficulty, language) so one big group does not dominate.
 - **Paired comparison:** run both models on the same cases and look at each case's outcome for both.
 - **Sign test:** among cases where exactly one model passes, if the models were equal each would win half. The two-sided p-value for `k` wins out of `n` decisive cases is `2 * P(X <= min(k, n-k))` for `X ~ Binomial(n, 0.5)`, capped at 1.
-- **p-value:** how surprising the result would be if the models were equal. Small (for example below 0.05) means the difference is probably real.
+- **p-value:** how surprising the result would be if the models were equal. Small (for example below 0.05) means luck alone would rarely produce such a gap. It is **not** the chance that the difference is real, and it says nothing about how big or useful the difference is.
 
 ## Walkthrough
 

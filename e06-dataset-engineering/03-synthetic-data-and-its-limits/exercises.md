@@ -8,7 +8,7 @@ Each exercise says what **evidence** to produce. Work in your own copy of the la
 
 ### Exercise 2
 
-**Easy.** Show how the distinct ratio changes if you add a duplicate template. Evidence: two numbers.
+**Easy.** Show how the distinct ratio changes if you add a template that differs from another only in capital letters or punctuation. Evidence: two numbers.
 
 ### Exercise 3
 

@@ -40,7 +40,7 @@ def self_consistency(model, prompt, n, temperature=0.7):
 
 - **Exercise 1.** Keep each example short and different from the others.
 - **Exercise 2.** An edge-case example usually fixes the failures that look like it, and can hurt the others: measure.
-- **Exercise 3.** More samples make the majority more reliable but with diminishing returns; expect big gains from 1 to 5, small from 5 to 15.
+- **Exercise 3.** It depends on how often one sample is right. If wrong answers all agree with each other (the hardest case), the majority of 1, 5 and 15 samples is right about 60%, 68% and 79% of the time when one sample is right 60% of the time, and 80%, 94% and 99.6% when it is right 80% of the time. The gain **per extra call** shrinks. Voting helps only when the right answer is the most common one; below that it makes the model wrong more consistently. Twenty repeats are few, so your numbers will wander.
 - **Exercise 4.** A chain is useful when each step has its own correct answer you can check.
 - **Exercise 5.** Cost multiplier = 1 + 5 + 1 = 7 calls versus 3 for the plain chain, about 2.3 times; worth it only if that step is the weak link.
 

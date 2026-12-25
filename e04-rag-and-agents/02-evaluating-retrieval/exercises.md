@@ -20,7 +20,7 @@ Each exercise says what **evidence** to produce. Work in your own copy of the la
 
 ### Exercise 5
 
-**Hard.** Explain why raising k always raises recall but can lower the answer quality. Evidence: a paragraph.
+**Hard.** Explain why raising k never lowers recall but can lower the answer quality. Evidence: a paragraph.
 
 ## Challenge
 

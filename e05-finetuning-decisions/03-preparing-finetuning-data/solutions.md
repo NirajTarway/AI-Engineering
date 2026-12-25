@@ -70,7 +70,7 @@ def to_jsonl(recs):
 - **Exercise 1.** A good record has no problems; an empty answer is flagged.
 - **Exercise 2.** Two copies of one question can land on different sides of a random split, inflating the score.
 - **Exercise 3.** Append `answer too long` when `len(content) > 500`.
-- **Exercise 4.** Split each tag separately with the same function and join.
+- **Exercise 4.** Calling `split_train_val` on each tag does **not** help: each row's hash is the same as before, so you get the same split. Instead sort each tag's rows by their hash and send the first `round(len(rows) * val_frac)` to validation. That is stable for the same data and gives each tag its share; a tag with very few rows can still get none, so print the counts.
 - **Exercise 5.** The checklist covers correct and consistent answers, the desired tone, no personal data or secrets, and coverage of the hard cases.
 
 **Challenge.** A good answer reports counts at each stage (loaded, invalid, duplicate, train, validation) and names records that show a labelling disagreement.

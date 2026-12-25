@@ -33,7 +33,7 @@ TTL 100, clock at 0.
 2. At time 50: hit. Hit rate 1 of 2 = 0.5.
 3. At time 150: the entry expired: miss; the model is called again.
 
-Semantic: stored `what is the refund policy`. Lookup `refund policy what is`: same words, similarity 1.0: hit. Lookup `how do I reset my password`: low similarity: miss. **You** pick the threshold by looking at real pairs.
+Semantic: stored `what is the refund policy`. Lookup `refund policy what is the`: same words in another order, similarity 1.0: hit. Leave out `the` and it is 0.89: a miss at a threshold of 0.9. Lookup `how do I reset my password`: low similarity: miss. **You** pick the threshold by looking at real pairs.
 
 ## In practice: the cache that answered the opposite question
 

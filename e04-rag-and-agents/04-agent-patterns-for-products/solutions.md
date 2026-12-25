@@ -27,7 +27,7 @@ class Memory:
 
     def add(self, item):
         self._items.append(item)
-        self._items = self._items[-self.max_items:]
+        self._items = self._items[max(0, len(self._items) - self.max_items):]
 
     def items(self):
         return list(self._items)

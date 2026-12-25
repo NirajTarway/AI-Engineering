@@ -9,7 +9,7 @@ A support agent asks a question about refund rules and gets the policy paragraph
 - p95_latency_ms: 95th percentile response time, at most 3000
 
 ## Failure budget
-Answers go to staff, not customers, so up to 1 wrong answer in 10 is tolerable at launch. A wrong refund amount must never be shown without a source.
+Answers go to staff, not customers, so up to about 1 wrong answer in 7 (the 0.85 threshold) is tolerable at launch. A wrong refund amount must never be shown without a source.
 
 ## Human fallback
 If no policy section is found, the tool says so and the agent asks a teammate.

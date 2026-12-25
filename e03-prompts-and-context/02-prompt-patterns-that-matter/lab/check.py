@@ -53,8 +53,9 @@ def _feeds():
     return m.calls[1] == "Advice for Lisbon"
 check("run_chain feeds the previous reply into the next step", _feeds, "{input} becomes the previous reply")
 class Seq:
-    def __init__(self, xs): self.xs, self.i = xs, 0
+    def __init__(self, xs): self.xs, self.i, self.temps = xs, 0, set()
     def complete(self, p, temperature=0.0, **k):
+        self.temps.add(temperature)
         t = self.xs[self.i % len(self.xs)]; self.i += 1
         return Response(t, 1, 1, 1)
 check("self_consistency takes the majority after normalising", lambda: S.self_consistency(Seq(["Lisbon", "lisbon ", "Porto", "LISBON", "Porto"]), "q", 5) == "lisbon", "3 of 5 say lisbon")
@@ -62,8 +63,9 @@ check("self_consistency breaks ties by first seen", lambda: S.self_consistency(S
 def _calls():
     m = FakeModel(default="x")
     S.self_consistency(m, "q", 7)
-    return len(m.calls) == 7
-check("self_consistency makes exactly n calls", _calls, "n calls, n times the cost")
+    s = Seq(["x"]); S.self_consistency(s, "q", 2); d = Seq(["x"]); S.self_consistency(d, "q", 2, temperature=0.3)
+    return len(m.calls) == 7 and s.temps == {0.7} and d.temps == {0.3}
+check("self_consistency makes exactly n calls at the given temperature", _calls, "n calls, n times the cost; pass temperature= to every call")
 
 passed, total = sum(RESULTS), len(RESULTS)
 print(f"\nScore: {passed}/{total}")

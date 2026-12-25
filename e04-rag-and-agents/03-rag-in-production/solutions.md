@@ -45,7 +45,7 @@ def answer_with_citations(model, question, chunks, min_score=0.5):
 - **Exercise 2.** Raising `min_score` above every chunk score gives abstention.
 - **Exercise 3.** Count results per flag and divide by the total.
 - **Exercise 4.** Pass the message as a parameter with a default.
-- **Exercise 5.** Ask the judge `Does the passage support the claim?` with the passage and the sentence, score 1-5, and flag low scores.
+- **Exercise 5.** Ask the judge `Does the passage support the claim?` with the passage and the sentence, ask for one critique and a yes or no (E02-06), and flag every no. Test the judge first on sentences you have labelled yourself.
 
 **Challenge.** Good answers include out-of-scope questions, questions about newer information than the index holds, and questions where sources conflict.
 

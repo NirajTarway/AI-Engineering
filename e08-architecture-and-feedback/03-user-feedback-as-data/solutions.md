@@ -55,7 +55,7 @@ def needs_privacy_review(case):
 - **Exercise 2.** Lowering the weight of `regenerate` makes marginal answers disappear from the candidates.
 - **Exercise 3.** Reuse the patterns from `needs_privacy_review` in `re.sub`.
 - **Exercise 4.** Pick every k-th unreviewed answer, or use a hash of the id.
-- **Exercise 5.** If only angry users vote, or a UI change hides the vote button, the rate moves without any change in quality.
+- **Exercise 5.** Suppose answers get worse and disappointed users stop using the product. The voters who remain are the ones it still serves well, so 60 up and 40 down (0.60) becomes 45 up and 15 down (0.75) while quality fell. Watch the number of voters and a random sample as well as the rate.
 
 **Challenge.** A good loop keeps a held-out evaluation set that feedback never touches, so improvements are measured honestly.
 

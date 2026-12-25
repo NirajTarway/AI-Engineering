@@ -15,7 +15,7 @@ Nothing to install (`requirements.txt` is empty on purpose). `fakellm.py` is the
 
 1. **Run** `python check.py` (Score: 0/8).
 2. **You** open `latency.py`.
-3. **You** implement `percentile(values, p)`: nearest-rank percentile (see the lesson); raise `ValueError` for no values or `p` outside `(0, 100]`.
+3. **You** implement `percentile(values, p)`: nearest-rank percentile (see the lesson; compute `p * n / 100`, multiplying first, because `55 / 100 * 100` is slightly more than 55 in Python); raise `ValueError` for no values or `p` outside `(0, 100]`.
 4. **You** implement `summarize_latencies(ms)`: a dict with `p50`, `p95`, `p99`, `mean` and `max`.
 5. **You** implement `tokens_per_second(output_tokens, total_ms, ttft_ms=0)`; raise `ValueError` if `total_ms <= ttft_ms`.
 6. **You** implement `request_latency(ttft_ms, tokens, per_token_ms)`.

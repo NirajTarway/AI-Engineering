@@ -54,7 +54,7 @@ def summarize(trajs, expected):
 - **Exercise 2.** A run can succeed with 6 steps against a budget of 5.
 - **Exercise 3.** Compare the set of tools in the trace with the allowed set.
 - **Exercise 4.** For example `success_rate >= 0.9 and loop_rate == 0`.
-- **Exercise 5.** Check windows of the trace for repeating pairs, for example `trace[i:i+2] == trace[i+2:i+4]`.
+- **Exercise 5.** Check windows of the trace for repeating pairs, comparing only what the agent *did*: with `steps = [(s["tool"], s["arg"]) for s in trace]`, test `steps[i:i+2] == steps[i+2:i+4]`. Comparing whole trace entries would miss a cycle whose observations differ. If you also require `steps[i] != steps[i+1]`, plain repeats are not reported twice.
 
 **Challenge.** Good plans check outcomes in the world (a file exists, a record changed) rather than the agent's own claim.
 

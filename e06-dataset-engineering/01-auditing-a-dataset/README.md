@@ -47,7 +47,7 @@ flowchart LR
 
 **A failure worth knowing (illustrative).** An audit is clean: no blanks, no duplicates, balanced labels. The model still confuses `billing` and `refund`. Reading 50 rows takes twenty minutes and shows why: until March, one team filed refunds under `billing`. No statistic in this lab can see that. **Counting finds broken rows; reading finds broken meaning.** Do both.
 
-**A blind spot in the outlier rule.** With `n` rows, no value can lie more than `(n - 1) / sqrt(n)` population standard deviations from the mean. For 5 rows that is 1.79, so a limit of `z = 2` can *never* flag anything, however absurd the row. For 10 rows it is 2.85. One enormous row also inflates the standard deviation and can hide a second one. On small or skewed data, sort by length and look at both ends.
+**A blind spot in the outlier rule.** With `n` rows, no value can lie more than `sqrt(n - 1)` population standard deviations from the mean. For 5 rows that is exactly 2, so a limit of `z = 2` can *never* flag anything, however absurd the row. For 10 rows it is 3. One enormous row also inflates the standard deviation and can hide a second one. On small or skewed data, sort by length and look at both ends.
 
 **Ask who is missing.** Balance over labels says nothing about balance over people. Count rows by language, region, device and date. A dataset collected in one week in December is a dataset about December.
 

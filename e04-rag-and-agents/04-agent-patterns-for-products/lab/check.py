@@ -48,8 +48,9 @@ def _bad():
 check("parse_action rejects free text", _bad, "ValueError")
 def _mem():
     m = A.Memory(2); [m.add(x) for x in "abc"]
-    return m.items() == ["b", "c"] and m.text() == "b\nc"
-check("Memory keeps only the last items", _mem, "bounded history")
+    z = A.Memory(0); z.add("a")
+    return m.items() == ["b", "c"] and m.text() == "b\nc" and z.items() == []
+check("Memory keeps only the last items", _mem, "bounded history; Memory(0) keeps nothing (careful: items[-0:] is the whole list)")
 class Script:
     def __init__(self, replies): self.r, self.i, self.prompts = replies, 0, []
     def complete(self, prompt, **k):

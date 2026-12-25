@@ -53,7 +53,7 @@ def check_synthetic(synthetic, real_eval, min_distinct=0.9):
 ## Exercise notes
 
 - **Exercise 1.** Keep templates realistic: copy phrases from real logs.
-- **Exercise 2.** Two exact duplicate templates leave the distinct ratio below 1.
+- **Exercise 2.** With the walkthrough's two templates and three items, adding `where is my {item}` next to `Where is my {item}?` gives 9 texts of which 6 are distinct: the ratio falls from 1.0 to 0.67. An *exact* copy of a template changes nothing, because `generate` removes exact repeats.
 - **Exercise 3.** Repeat common values proportionally, then dedupe rows only if you want one of each.
 - **Exercise 4.** Call `drop_near_duplicates` and compare the counts.
 - **Exercise 5.** Sample by slot value and template, read 50 to 100 rows, estimate the error rate and decide whether to regenerate.

@@ -9,7 +9,7 @@ A support agent asks Docsy a question about policies, shipping, accounts or open
 - p95 latency: 95th percentile response time, at most 3000 ms
 
 ## Failure budget
-Answers are shown to staff, not customers, so about 1 wrong answer in 10 is tolerable at launch. Inventing an answer to an unanswerable question is not tolerable; that is why the abstain threshold is stricter.
+Answers are shown to staff, not customers, so about 1 wrong answer in 7 (the 0.85 threshold) is tolerable at launch. Inventing an answer to an unanswerable question is not tolerable; that is why the abstain threshold is stricter.
 
 ## Fallback
 When Docsy abstains, the tool says so and the agent asks a teammate. When the model fails twice, Docsy shows a polite error and the question is logged.

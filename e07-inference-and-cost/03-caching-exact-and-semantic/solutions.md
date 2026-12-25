@@ -68,7 +68,7 @@ def cached_call(cache, key, call):
 ## Exercise notes
 
 - **Exercise 1.** A hit before the TTL, a miss after it.
-- **Exercise 2.** Paraphrases with shared words score above 0.5 with the toy embedding; real embeddings behave differently, so measure with yours.
+- **Exercise 2.** Against `what is the refund policy`, `tell me the refund policy` scores 0.6 and `can I get my money back` scores 0, although all three ask the same thing. `can I cancel after dispatch` and `can I cancel before dispatch` score 0.8 and must **not** share an answer. So with the toy embedding no threshold is both useful and safe here; real embeddings behave differently, so measure with yours.
 - **Exercise 3.** Add the version string to the tuple.
 - **Exercise 4.** Either skip caching personalised answers or put the user id in the key.
 - **Exercise 5.** Two different questions whose embeddings are close (for example differing by a negation) collide; add a second check or a higher threshold for sensitive topics.

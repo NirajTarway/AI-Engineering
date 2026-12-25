@@ -28,7 +28,7 @@ Treat a prompt like a database migration or a config file: it has a name, a vers
 1. **You** write `answer_v1`: `Answer using only the notes.\nNotes: {notes}\nQuestion: {question}`.
 2. Registry adds it as version 1 and gives the fingerprint, say `3f9a1c2e`.
 3. Someone edits the wording. The registry refuses to overwrite version 1 with different text: you must add version 2.
-4. Rendering with `question` only raises `KeyError: missing notes`. Rendering with an extra `tone=` raises `ValueError`.
+4. Rendering with `question` only raises a `KeyError` that names the missing value, `notes`. Rendering with an extra `tone=` raises `ValueError`.
 5. Every logged call carries `answer@2#c01d77aa`. When the metrics change, you know which prompt to compare with which.
 
 ## In practice: the note that rewrote the prompt

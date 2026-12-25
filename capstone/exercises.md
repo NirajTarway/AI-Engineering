@@ -8,7 +8,7 @@ Each exercise says what **evidence** to produce. Work in your own copy of the la
 
 ### Exercise 2
 
-**Easy.** Lower `min_score` to 0.3 and find which unanswerable case now gets an answer. Evidence: the failing question.
+**Easy.** Raise `min_score` to 0.6 and find which answerable questions are now refused. Then write one unanswerable question that Docsy answers anyway at the original 0.5. Evidence: the failing questions and the wrong answer.
 
 ### Exercise 3
 

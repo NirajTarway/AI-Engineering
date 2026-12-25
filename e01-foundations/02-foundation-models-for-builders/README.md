@@ -48,7 +48,7 @@ flowchart LR
 
 **A failure worth knowing (illustrative).** A summariser works in testing and returns half a sentence in production. The long documents left only 40 tokens for the answer, so generation hit the limit and stopped. The text looked plausible, so nothing raised an error. Most chat APIs report *why* generation ended (often a `finish_reason` field, with a value such as `length`). Treat "stopped because of length" as a failure and never show it as a finished answer.
 
-**Sampling has more than one knob.** Temperature reshapes the whole distribution. **Top-k** keeps only the k likeliest tokens; **top-p** keeps the smallest set whose probabilities add up to p. With the probabilities 0.67, 0.24 and 0.09 from the walkthrough, top-p 0.9 keeps the first two (0.67 + 0.24 = 0.91) and the third can never be chosen. Change one knob at a time, or you cannot say which one helped.
+**Sampling has more than one knob.** Temperature reshapes the whole distribution. **Top-k** keeps only the k likeliest tokens; **top-p** keeps the smallest set of likeliest tokens whose probabilities add up to at least p. With the probabilities 0.67, 0.24 and 0.09 from the walkthrough, top-p 0.9 keeps the first two (0.67 + 0.24 = 0.91) and the third can never be chosen. Change one knob at a time, or you cannot say which one helped.
 
 **Languages do not cost the same.** Real tokenizers split some languages and code into many more tokens than English. Measure your own traffic with your provider's tokenizer before you promise a limit or a cost.
 

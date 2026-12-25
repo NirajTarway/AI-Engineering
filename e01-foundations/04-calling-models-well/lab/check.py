@@ -71,7 +71,7 @@ def _rejects(txt):
     except ValueError:
         return True
     return False
-check("parse_label rejects bad replies", lambda: all(_rejects(t) for t in ["not json", '{"label": "angry", "confidence": 0.5}', '{"label": "neutral", "confidence": 2}', '{"label": "neutral"}']), "invalid JSON, unknown label, confidence out of range, missing confidence")
+check("parse_label rejects bad replies", lambda: all(_rejects(t) for t in ["not json", '{"label": "angry", "confidence": 0.5}', '{"label": "neutral", "confidence": 2}', '{"label": "neutral"}', '{"label": ["neutral"], "confidence": 0.5}', '["neutral"]']), "invalid JSON, not an object, unknown label, a label that is a list (check its type first), confidence out of range, missing confidence")
 check("classify returns the parsed answer", lambda: C.classify(FakeModel(default=OK, fail_first=1), "late again", A, sleep=lambda s: None)["label"] == "negative", "retry then parse")
 def _repair():
     replies = iter(["oops", OK])

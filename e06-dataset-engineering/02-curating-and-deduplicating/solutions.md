@@ -62,7 +62,7 @@ def quality_filter(rows, min_words=3, max_words=200, banned=()):
 ## Exercise notes
 
 - **Exercise 1.** Include a pair of rows that differ only in punctuation.
-- **Exercise 2.** Pairs of paraphrases tend to fall around 0.2 to 0.5, copies above 0.8; inspect the middle.
+- **Exercise 2.** Copies with small edits score high. Paraphrases can score anywhere down to 0, because shingles compare wording, not meaning, so this method will not find them. Read the pairs just above and just below your threshold.
 - **Exercise 3.** Compute shingles once for the evaluation set and compare each training row to them.
 - **Exercise 4.** A smaller `n` makes texts look more alike; a larger `n` less alike.
 - **Exercise 5.** MinHash keeps a small signature per text such that the chance two signatures agree at a position equals their Jaccard similarity; bucket by signature parts to find candidates only.

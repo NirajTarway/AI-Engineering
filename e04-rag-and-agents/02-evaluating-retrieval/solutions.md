@@ -51,10 +51,10 @@ def failures(retrieve, cases, k):
 ## Exercise notes
 
 - **Exercise 1.** Recall never decreases as k grows.
-- **Exercise 2.** One relevant chunk at rank 1 among many relevant ones gives precision 1.0 and recall low.
+- **Exercise 2.** Let 20 chunks be relevant and all of the top 3 be among them: precision@3 is 1.0 and recall@3 is 3/20 = 0.15.
 - **Exercise 3.** Use the keyword, vector and hybrid scoring from the previous lesson to build `retrieve`.
 - **Exercise 4.** Hit rate is the share of cases with recall greater than 0.
-- **Exercise 5.** More chunks add noise and cost, and may push the key fact into the middle of the context.
+- **Exercise 5.** Raising k keeps every chunk already found, so recall can only rise or stay the same. But more chunks add noise and cost, and may push the key fact into the middle of the context.
 
 **Challenge.** Good answers pair the two settings case by case and count the questions where exactly one of them succeeds.
 

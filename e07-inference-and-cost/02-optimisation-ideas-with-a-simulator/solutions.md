@@ -42,7 +42,7 @@ def best_batch(single_tps, base_ms, max_latency_ms, candidates, efficiency=0.7, 
 ## Exercise notes
 
 - **Exercise 1.** 13e9 at 16, 8, 4 bits is 26, 13 and 6.5 GB.
-- **Exercise 2.** Doubling the context doubles the cache: about 0.54, 2.1 and 8.6 GB.
+- **Exercise 2.** The cache grows in proportion to the context: about 0.27, 1.07 and 4.29 GB (2,048, 8,192 and 32,768 tokens, batch 1).
 - **Exercise 3.** 24e9 / 536,870,912 is about 44.7, so batch 45 exceeds 24 GB at 4k each.
 - **Exercise 4.** Throughput keeps rising with batch; latency rises linearly: choose where latency meets the SLO.
 - **Exercise 5.** With `a = 0` each step yields one token (no gain); a slow draft adds time per step that the formula ignores.

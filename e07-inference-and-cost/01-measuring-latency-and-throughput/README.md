@@ -17,7 +17,7 @@ Lay 100 request times in order. The 50th is the median (typical). The 95th is th
 
 ## Concepts
 
-- **Percentile (nearest-rank):** with `n` sorted values, p percent is the value at rank `ceil(p/100 * n)` (counting from 1).
+- **Percentile (nearest-rank):** with `n` sorted values, p percent is the value at rank `ceil(p * n / 100)` (counting from 1).
 - **p50, p95, p99:** median and tail percentiles.
 - **TTFT:** time from sending the request to the first token arriving.
 - **Decode speed:** `output_tokens / ((total_ms - ttft_ms) / 1000)` tokens per second.

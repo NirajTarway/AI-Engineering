@@ -117,7 +117,7 @@ A support agent asks Docsy a question about policies, shipping, accounts or open
 - p95 latency: 95th percentile response time, at most 3000 ms
 
 ## Failure budget
-Answers are shown to staff, not customers, so about 1 wrong answer in 10 is tolerable at launch. Inventing an answer to an unanswerable question is not tolerable; that is why the abstain threshold is stricter.
+Answers are shown to staff, not customers, so about 1 wrong answer in 7 (the 0.85 threshold) is tolerable at launch. Inventing an answer to an unanswerable question is not tolerable; that is why the abstain threshold is stricter.
 
 ## Fallback
 When Docsy abstains, the tool says so and the agent asks a teammate. When the model fails twice, Docsy shows a polite error and the question is logged.
@@ -130,6 +130,8 @@ Build: the notes are ours and change often, and no ready product cites our own n
 
 ```markdown
 # Docsy architecture note
+
+Built in docsy.py: retrieval, the abstain check, the prompt with sources and the model call. The guards, the retry, the trace and the feedback steps below are the design around it (E08-01 to E08-03) and are not built yet.
 
 ## Request flow
 Question, input guard (empty, too long, suspicious), retrieval (score and top 2 notes), abstain check, prompt with sourced lines, model call, output guard, answer with note ids, trace.
@@ -152,11 +154,13 @@ Thumbs-down and regenerate clicks are scored per answer. Answers at or below -1.
 ## Assumptions
 Made-up example numbers, dated 2026-12-25 and to be replaced with the provider's current prices: 800 input tokens and 120 output tokens per request, price 3 per million input tokens and 15 per million output tokens, traffic 50,000 requests a month at launch.
 
+Measured on the golden set with the fake model: 30 to 39 input tokens and 12 to 20 output tokens per answered question, and no tokens at all for the 2 of 8 that abstain. The estimate assumes far more because real notes are longer and real models say more; measure again with both.
+
 ## Monthly estimate
 Per request: (800 x 3 + 120 x 15) / 1e6 = 0.0042. At 50,000 requests a month: 210. At 10,000: 42. At 200,000: 840. A 30% cache hit rate would lower the 50,000 case to 147.
 
 ## First optimisation
-An exact cache. If it costs 0.0005 per request to run, it pays for itself at a hit rate of 0.0005 / 0.0042 = 12%; we expect about 30% from repeated questions, so it is worth trying first.
+An exact cache. If it costs 0.0005 per request to run, it pays for itself at a hit rate of 0.0005 / 0.0042 = 12%; we assume 30% from repeated questions (check it in the logs), so it is worth trying first.
 ```
 
 **`EVAL.md`** (also in [solution/EVAL.md](solution/EVAL.md))
@@ -168,19 +172,19 @@ An exact cache. If it costs 0.0005 per request to run, it pays for itself at a h
 Eight cases written from real support questions: six answerable, two not. New cases come from reviewed feedback (redacted). Duplicates are removed and the held-out set is never used for tuning.
 
 ## Metrics and gate
-pass_rate at least 0.85 and abstain_rate at least 0.9; any miss is a no-go unless the product owner waives it in writing in the change record.
+pass_rate at least 0.85 and abstain_rate at least 0.9; any miss is a no-go unless the product owner waives it in writing in the change record. The brief's p95 latency limit (3000 ms) cannot be measured with the fake model: it joins the gate in the first run with a real one, and until then it counts as not measured.
 
 ## Slices
 Score the answerable and unanswerable cases separately (answerable_rate and abstain_rate), because an average would hide a product that never abstains.
 
 ## Release decision
-Current version: pass_rate 1.0 and abstain_rate 1.0 on the fake model, so the gate says go. This proves the engineering, not model quality: the same suite must be re-run with the real model before launch.
+Current version: pass_rate 1.0 and abstain_rate 1.0 on the fake model, so the gate says go for a trial with the real model, not for launch. This proves the engineering, not model quality: the same suite must be re-run with the real model before launch.
 ```
 
 ## Exercise notes
 
 - **Exercise 1.** Keep the new case wording close to the note's words, or it will not retrieve.
-- **Exercise 2.** A lower `min_score` lets weak matches through; the unanswerable case with a stray shared word is the first to fail.
+- **Exercise 2.** At 0.6 both refund questions are refused (each scores exactly 0.5) and `pass_rate` falls to 0.75. In the other direction, "Is the warranty transferable?" also scores 0.5, because one of its two content words is in the warranty note, so Docsy answers a question the notes do not cover. No single threshold fixes both: that is the limit of matching words.
 - **Exercise 3.** Call the gateway's `handle` with a lambda adapter; blocked requests make no model call.
 - **Exercise 4.** Redact before dumping: see E08-02.
 - **Exercise 5.** Compare per-question outcomes for both retrievers and apply `sign_test_p`.

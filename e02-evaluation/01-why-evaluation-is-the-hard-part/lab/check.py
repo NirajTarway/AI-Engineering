@@ -41,8 +41,9 @@ E = load("evalrun")
 class Scripted:
     """Answers cycle through a script, per prompt."""
     def __init__(self, script):
-        self.script, self.n = script, {}
+        self.script, self.n, self.temps = script, {}, set()
     def complete(self, prompt, temperature=0.0, **k):
+        self.temps.add(temperature)
         i = self.n.get(prompt, 0)
         self.n[prompt] = i + 1
         s = self.script[prompt]
@@ -56,7 +57,7 @@ check("pass_rate counts runs", lambda: abs(E.pass_rate(R) - 6 / 12) < 1e-9, "6 p
 check("consistent_pass counts cases that pass every run", lambda: abs(E.consistent_pass(R) - 1 / 3) < 1e-9, "only case A always passes")
 check("flaky_cases lists only mixed cases", lambda: E.flaky_cases(R) == ["B"], "C never passes; A always does")
 check("empty input gives zeros", lambda: E.pass_rate([]) == 0.0 and E.consistent_pass([]) == 0.0, "avoid dividing by zero")
-check("works with FakeModel and passes the temperature through", lambda: E.pass_rate(E.run_cases(FakeModel([("capital of france", "Paris")]), [{"prompt": "capital of France?", "expect": "paris"}])) == 1.0, "call model.complete(prompt, temperature=...)")
+check("works with FakeModel and passes the temperature through", lambda: E.pass_rate(E.run_cases(FakeModel([("capital of france", "Paris")]), [{"prompt": "capital of France?", "expect": "paris"}])) == 1.0 and M.temps == {0.7}, "call model.complete(prompt, temperature=...)")
 
 passed, total = sum(RESULTS), len(RESULTS)
 print(f"\nScore: {passed}/{total}")

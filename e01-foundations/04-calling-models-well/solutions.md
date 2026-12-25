@@ -31,7 +31,8 @@ def parse_label(text, allowed):
         data = json.loads(text)
     except json.JSONDecodeError as e:
         raise ValueError(f"not valid JSON: {e}") from e
-    if not isinstance(data, dict) or data.get("label") not in allowed:
+    label = data.get("label") if isinstance(data, dict) else None
+    if not isinstance(label, str) or label not in allowed:  # a list would crash the "in" test
         raise ValueError(f"label must be one of {sorted(allowed)}")
     conf = data.get("confidence")
     if isinstance(conf, bool) or not isinstance(conf, (int, float)) or not 0 <= conf <= 1:

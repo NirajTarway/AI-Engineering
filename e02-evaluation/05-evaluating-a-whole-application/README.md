@@ -28,7 +28,7 @@ A regression gate is a smoke alarm for quality. Every release candidate is run o
 Baseline overall is 0.90; the candidate is 0.89. Overall drop 0.01 is under the 0.02 limit.
 
 1. But slice `refunds` went from 0.95 to 0.80: a drop of 0.15 against a limit of 0.05.
-2. The gate fails with the reason `slice refunds dropped 0.15 (limit 0.05)`.
+2. The gate fails with the reason `slice refunds dropped 0.15`.
 3. The slice `legal` has only 3 cases: it is flagged as thin, so you do not conclude much from it either way.
 4. **You** read the reasons, decide whether to fix or to waive in writing.
 

@@ -67,7 +67,7 @@ def compare_models(model_a, model_b, cases, alpha=0.05):
 
 - **Exercise 1.** Expect about 0.75, 0.109 and 0.002.
 - **Exercise 2.** Normalise before comparing and keep the first occurrence.
-- **Exercise 3.** With 80% wins, n=10 gives 8-2 (p about 0.11), n=20 gives 16-4 (p about 0.012): you need around 15 to 20 decisive cases.
+- **Exercise 3.** With 80% wins, n=10 gives 8-2 (p about 0.11), n=15 gives 12-3 (p about 0.035) and n=20 gives 16-4 (p about 0.012): you need about 15 decisive cases.
 - **Exercise 4.** Agreeing cases are neither a_only nor b_only, so they do not enter the test.
 - **Exercise 5.** Resample indices with replacement 1,000 times, take the 2.5th and 97.5th percentiles of the differences.
 

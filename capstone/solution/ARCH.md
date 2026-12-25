@@ -1,5 +1,7 @@
 # Docsy architecture note
 
+Built in docsy.py: retrieval, the abstain check, the prompt with sources and the model call. The guards, the retry, the trace and the feedback steps below are the design around it (E08-01 to E08-03) and are not built yet.
+
 ## Request flow
 Question, input guard (empty, too long, suspicious), retrieval (score and top 2 notes), abstain check, prompt with sourced lines, model call, output guard, answer with note ids, trace.
 

@@ -40,6 +40,18 @@ def check_lesson(les):
     if not (les / "solution").is_dir():
         fail(f"{rel}: missing solution/")
         return
+    # every score written in the lesson must match the real number of checks
+    total = (EXPECTED.get(rel) or [0, 0])[1]
+    for md in (les / "README.md", les / "lab" / "README.md", les / "solutions.md"):
+        text = md.read_text(encoding="utf-8")
+        for a, b in re.findall(r"(?:Score:|until|passes with)\W*(\d+)/(\d+)", text):
+            if a in ("0", b) and int(b) != total:  # 4/5 can be an example of a judge's reply
+                fail(f"{rel}: {md.name} says {a}/{b}, but the lab has {total} checks")
+    # solutions.md repeats the reference files: the two copies must be the same
+    notes = (les / "solutions.md").read_text(encoding="utf-8")
+    for src in sorted((les / "solution").iterdir()):
+        if src.is_file() and src.read_text(encoding="utf-8").strip() not in notes:
+            fail(f"{rel}: solutions.md does not contain the current solution/{src.name}")
     tmp = pathlib.Path(tempfile.mkdtemp(prefix="vc_"))
     try:
         lab = tmp / "lab"
