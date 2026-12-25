@@ -194,3 +194,18 @@ Current version: pass_rate 1.0 and abstain_rate 1.0 on the fake model, so the ga
 3. An average can hide a product that never abstains.
 4. Whether your reasoning and assumptions are sound.
 5. The fake model proves the engineering, not the model's quality.
+
+## Review rubric (self-assessment or a reviewer)
+
+The checker cannot judge sense. Score each row 0 (missing), 1 (present but weak) or 2 (a reviewer would sign off). Fewer than 12 of 16, or any 0 in the first three rows, means revise before calling it done.
+
+| # | Criterion | A reviewer signs off when |
+|---|---|---|
+| 1 | Thresholds set before results | BRIEF.md thresholds are numbers you could defend without having seen the scores, and EVAL.md uses the same ones |
+| 2 | Failure budget is honest | It says which failure is intolerable (inventing an answer) and why abstention is judged more strictly |
+| 3 | Abstention is real | `answer` does not call the model when evidence is weak, and a test or run shows it |
+| 4 | Retrieval is inspected | You looked at the scores for at least three questions and can say why the right note won |
+| 5 | Cost assumptions are labelled | COST.md states each number as an assumption with a date, shows the arithmetic and uses prices you supplied |
+| 6 | Architecture names mechanisms | ARCH.md says what is guarded, what falls back, what is redacted and what is never logged |
+| 7 | Feedback is handled safely | Candidate cases are reviewed and redacted, and the held-out set is not tuned on |
+| 8 | Honest limits | EVAL.md or the brief says the fake model proves engineering, not model quality, and what you would re-run with a real model |
