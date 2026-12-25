@@ -37,7 +37,7 @@ Python 3.11 or newer; no packages to install.
 | [E06 Dataset engineering](e06-dataset-engineering/README.md) | done, awaiting review (4 lessons) |
 | [E07 Inference and cost](e07-inference-and-cost/README.md) | done, awaiting review (4 lessons) |
 | [E08 Architecture and feedback](e08-architecture-and-feedback/README.md) | done, awaiting review (4 lessons) |
-| Capstone: a document Q&A product, from brief to release gate | planned |
+| [Capstone: a document Q&A product, from brief to release gate](capstone/README.md) | done, awaiting review |
 
 Planning and generation prompts live in the sibling `Agentic_Engineering` workspace (`Docs/ai-engineering/`).
 

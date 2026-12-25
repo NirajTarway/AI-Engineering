@@ -25,7 +25,7 @@ def run_check(d):
     return r.returncode, (tuple(map(int, m[-1])) if m else None)
 
 
-lessons = sorted(p.parent.parent for p in ROOT.glob("e0*/*/lab/check.py")) + sorted(p.parent for p in ROOT.glob("capstone/lab/check.py"))
+lessons = sorted(p.parent.parent for p in ROOT.glob("e0*/*/lab/check.py")) + sorted(p.parent.parent for p in ROOT.glob("capstone/lab/check.py"))
 found = {str(p.relative_to(ROOT)).replace("\\", "/") for p in lessons}
 if found != set(EXPECTED):
     fail(f"lessons on disk differ from tools/expected.json: {sorted(found ^ set(EXPECTED))}")
