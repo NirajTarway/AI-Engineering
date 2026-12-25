@@ -5,7 +5,7 @@ For every lesson: required files exist; the STARTER fails check.py with the docu
 full score; relative Markdown links resolve; no key-like strings are committed.
 Standard library only. Pass --links to also open external URLs (needs network).
 """
-import json, pathlib, re, shutil, subprocess, sys, tempfile
+import concurrent.futures, json, os, pathlib, re, shutil, subprocess, sys, tempfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 EXPECTED = json.loads((ROOT / "tools" / "expected.json").read_text(encoding="utf-8"))
@@ -29,7 +29,9 @@ lessons = sorted(p.parent.parent for p in ROOT.glob("e0*/*/lab/check.py")) + sor
 found = {str(p.relative_to(ROOT)).replace("\\", "/") for p in lessons}
 if found != set(EXPECTED):
     fail(f"lessons on disk differ from tools/expected.json: {sorted(found ^ set(EXPECTED))}")
-for les in lessons:
+
+
+def check_lesson(les):
     rel = str(les.relative_to(ROOT)).replace("\\", "/")
     req = REQUIRED if rel != "capstone" else ["README.md", "lab/README.md", "lab/check.py", "lab/fakellm.py", "solutions.md"]
     for f in req:
@@ -37,7 +39,7 @@ for les in lessons:
             fail(f"{rel}: missing {f}")
     if not (les / "solution").is_dir():
         fail(f"{rel}: missing solution/")
-        continue
+        return
     tmp = pathlib.Path(tempfile.mkdtemp(prefix="vc_"))
     try:
         lab = tmp / "lab"
@@ -56,6 +58,10 @@ for les in lessons:
             bad.append(rel + " reference")
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
+
+
+with concurrent.futures.ThreadPoolExecutor(max_workers=min(4, os.cpu_count() or 1)) as pool:
+    list(pool.map(check_lesson, lessons))
 
 link = re.compile(r"\[[^\]]*\]\(([^)#\s]+)(#[^)]*)?\)")
 for md in ROOT.rglob("*.md"):
