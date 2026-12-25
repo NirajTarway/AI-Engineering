@@ -20,6 +20,14 @@ def check(name, fn, hint=""):
     print(("  \u2714 " if ok else "  \u2718 ") + name + ("" if ok else f"\n      hint: {hint}{why}"))
 
 
+def safe(fn, default=None):
+    """Run fn; on any error return default (so one crash cannot hide the other checks)."""
+    try:
+        return fn()
+    except Exception:
+        return default
+
+
 def load(name):
     try:
         return importlib.import_module(name)

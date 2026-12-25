@@ -30,7 +30,7 @@ Python 3.11 or newer; no packages to install.
 | Module | Status |
 |---|---|
 | [E01 Foundations of AI products](e01-foundations/README.md) | done, awaiting review (4 lessons) |
-| E02 Evaluation | planned (5 lessons) |
+| [E02 Evaluation](e02-evaluation/README.md) | done, awaiting review (5 lessons) |
 | E03 Prompts and context | planned (4 lessons) |
 | E04 RAG and agents as products | planned (5 lessons) |
 | E05 Finetuning decisions | planned (4 lessons) |

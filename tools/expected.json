@@ -14,5 +14,25 @@
  "e01-foundations/04-calling-models-well": [
   0,
   8
+ ],
+ "e02-evaluation/01-why-evaluation-is-the-hard-part": [
+  0,
+  7
+ ],
+ "e02-evaluation/02-exact-and-functional-checks": [
+  0,
+  8
+ ],
+ "e02-evaluation/03-ai-as-a-judge": [
+  0,
+  8
+ ],
+ "e02-evaluation/04-golden-sets-and-comparing-models": [
+  0,
+  8
+ ],
+ "e02-evaluation/05-evaluating-a-whole-application": [
+  0,
+  7
  ]
 }

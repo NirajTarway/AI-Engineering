@@ -13,4 +13,4 @@ What changes when you build on a foundation model instead of training your own m
 
 **Book companion:** [Chip Huyen, *AI Engineering*](https://huyenchip.com/books/) (reading companion; this course does not copy it). See also [REFERENCES.md](../REFERENCES.md).
 
-Next: the next module is not written yet
+Next: [next module](../e02-evaluation/README.md)
