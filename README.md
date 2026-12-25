@@ -35,7 +35,7 @@ Python 3.11 or newer; no packages to install.
 | [E04 RAG and agents as products](e04-rag-and-agents/README.md) | done, awaiting review (5 lessons) |
 | [E05 Finetuning decisions](e05-finetuning-decisions/README.md) | done, awaiting review (4 lessons) |
 | [E06 Dataset engineering](e06-dataset-engineering/README.md) | done, awaiting review (4 lessons) |
-| E07 Inference and cost | planned (4 lessons) |
+| [E07 Inference and cost](e07-inference-and-cost/README.md) | done, awaiting review (4 lessons) |
 | E08 Architecture and feedback | planned (4 lessons) |
 | Capstone: a document Q&A product, from brief to release gate | planned |
 

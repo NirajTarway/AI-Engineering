@@ -102,5 +102,21 @@
  "e06-dataset-engineering/04-annotation-and-agreement": [
   0,
   8
+ ],
+ "e07-inference-and-cost/01-measuring-latency-and-throughput": [
+  0,
+  8
+ ],
+ "e07-inference-and-cost/02-optimisation-ideas-with-a-simulator": [
+  0,
+  8
+ ],
+ "e07-inference-and-cost/03-caching-exact-and-semantic": [
+  0,
+  7
+ ],
+ "e07-inference-and-cost/04-a-cost-model-for-your-product": [
+  0,
+  8
  ]
 }

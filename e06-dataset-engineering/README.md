@@ -13,4 +13,4 @@ Models are only as good as the examples you evaluate and adapt them with. This m
 
 **Book companion:** [Chip Huyen, *AI Engineering*](https://huyenchip.com/books/) (reading companion; this course does not copy it). See also [REFERENCES.md](../REFERENCES.md).
 
-Next: the next module is not written yet
+Next: [next module](../e07-inference-and-cost/README.md)
