@@ -13,4 +13,4 @@ Prompts are code, and the context you put around them decides what the model can
 
 **Book companion:** [Chip Huyen, *AI Engineering*](https://huyenchip.com/books/) (reading companion; this course does not copy it). See also [REFERENCES.md](../REFERENCES.md).
 
-Next: the next module is not written yet
+Next: [next module](../e04-rag-and-agents/README.md)

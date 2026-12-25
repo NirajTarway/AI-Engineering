@@ -50,5 +50,25 @@
  "e03-prompts-and-context/04-building-context": [
   0,
   8
+ ],
+ "e04-rag-and-agents/01-retrieval-basics": [
+  0,
+  8
+ ],
+ "e04-rag-and-agents/02-evaluating-retrieval": [
+  0,
+  7
+ ],
+ "e04-rag-and-agents/03-rag-in-production": [
+  0,
+  8
+ ],
+ "e04-rag-and-agents/04-agent-patterns-for-products": [
+  0,
+  8
+ ],
+ "e04-rag-and-agents/05-evaluating-and-bounding-agents": [
+  0,
+  8
  ]
 }

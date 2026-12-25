@@ -1,0 +1,17 @@
+# E04: RAG and agents as products
+
+Retrieval-augmented generation and agents are the two main ways to give a model knowledge and abilities it was not trained with. In this module you build the product-engineering side: retrieval you can measure, answers that cite their sources or abstain, agents with budgets and allowlists, and ways to evaluate both.
+
+| Lesson | Title | Time |
+|---|---|---|
+| [E04-01](01-retrieval-basics/README.md) | Retrieval basics | 50 min |
+| [E04-02](02-evaluating-retrieval/README.md) | Evaluating retrieval | 45 min |
+| [E04-03](03-rag-in-production/README.md) | RAG in production | 50 min |
+| [E04-04](04-agent-patterns-for-products/README.md) | Agent patterns for products | 55 min |
+| [E04-05](05-evaluating-and-bounding-agents/README.md) | Evaluating and bounding agents | 45 min |
+
+**AI Odyssey overlap (linked, not repeated):** AI Odyssey [16-prompt-rag](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/16-prompt-rag) (embeddings, vector databases, the RAG pipeline) and [19-agents](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/19-agents) (tool use, agent loops, frameworks) teach how these work. Here you evaluate and operate them.
+
+**Book companion:** [Chip Huyen, *AI Engineering*](https://huyenchip.com/books/) (reading companion; this course does not copy it). See also [REFERENCES.md](../REFERENCES.md).
+
+Next: the next module is not written yet

@@ -61,7 +61,8 @@ link = re.compile(r"\[[^\]]*\]\(([^)#\s]+)(#[^)]*)?\)")
 for md in ROOT.rglob("*.md"):
     if ".git" in md.parts:
         continue
-    for t, _ in link.findall(md.read_text(encoding="utf-8", errors="replace")):
+    body = re.sub(r"```.*?```", "", md.read_text(encoding="utf-8", errors="replace"), flags=re.S)  # code is not links
+    for t, _ in link.findall(body):
         if re.match(r"[a-z]+:", t):
             continue
         if not (md.parent / t).exists():
