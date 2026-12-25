@@ -1,0 +1,75 @@
+# E02-01: Why evaluation is the hard part
+
+> **Learning objectives.** After this lesson you can:
+> - Explain why scoring model output is harder than testing ordinary code.
+> - Measure the same prompt several times and find the flaky cases.
+> - Separate 'passes once' from 'passes every time'.
+>
+> **Prerequisites:** [E01-04](../../e01-foundations/04-calling-models-well/README.md). · **Time:** about 45 minutes · **Tools:** Python 3.11+ and a terminal. No API key, no GPU, no money: the lab uses `fakellm`, a deterministic stand-in for a model.
+
+## Why it matters
+
+Ordinary code returns the same output for the same input, so one test is enough. A model can answer the same question differently each time, there are many correct phrasings, and the cost of checking grows with the number of cases. Teams that skip evaluation ship on vibes, then cannot tell whether a change made things better.
+
+## Intuition
+
+Imagine marking exams where students may answer in any words, sometimes change their answer, and you must mark thousands of papers every time you change the syllabus. Evaluation is the marking scheme plus the habit of marking *the same way each time*. Without it, you only have anecdotes.
+
+## Concepts
+
+- **Test case:** an input and what a good answer must contain or satisfy.
+- **Pass rate:** the fraction of runs that pass. With randomness, count *runs*, not just cases.
+- **Flaky case:** a case that passes on some runs and fails on others. It signals instability you must measure, not hide.
+- **Consistent pass:** a case that passes on **every** run. For a product users rely on, this is usually the number that matters.
+- **Open-ended output:** many different answers are right, so 'equal to the reference' is too strict. Later lessons add looser checks.
+- **Evaluation set vs. training/prompt-tuning set:** keep cases you do not tune against, or you are marking your own homework.
+
+## Walkthrough
+
+You have 3 test cases and run each 4 times at temperature 0.7.
+
+1. Case A passes 4 of 4, case B passes 2 of 4, case C passes 0 of 4.
+2. **Pass rate** over all 12 runs = 6/12 = 0.50.
+3. **Consistent pass** = cases that passed every run = 1 of 3 = 0.33.
+4. **Flaky** = case B only. Case C is simply broken.
+
+A single run could have reported anything from 0.33 to 0.67. That spread is why you repeat runs before you believe a number.
+
+## Common mistakes
+
+- Judging on one run of one prompt.
+- Reporting the pass rate and hiding the flaky cases.
+- Tuning the prompt against the same cases you report.
+- Using only cases where the model already does well.
+- Treating 'looks fine to me' as a test.
+
+<details>
+<summary>Optional deep dive</summary>
+
+If the model were deterministic, repeating runs would add nothing, and for temperature 0 it often looks that way. Still repeat at least a few runs, because providers can change models behind a name and results can drift (model drift is covered in module E08).
+
+</details>
+
+## Summary and key takeaways
+
+- Model output is variable, open-ended and costly to check.
+- Run each case several times and report both pass rate and consistent pass.
+- List flaky cases explicitly.
+- Keep evaluation cases separate from the cases you tune on.
+
+## Try it
+
+- Lab: [lab/README.md](lab/README.md) (starter scores 0/7; your goal is 7/7)
+- Exercises: [exercises.md](exercises.md) · Answers: [solutions.md](solutions.md)
+
+## Further reading
+
+Checked on 2026-12-25 (links opened and returned a page; contents not re-read in full).
+
+- [Chip Huyen: AI Engineering (book page)](https://huyenchip.com/books/)
+- [Holistic Evaluation of Language Models (HELM)](https://arxiv.org/abs/2211.09110)
+
+See also: [AI Odyssey: evaluating LLM applications](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/16-prompt-rag/07-evaluating-llm-applications)
+
+---
+Previous: [E01-04 Calling models well](../../e01-foundations/04-calling-models-well/README.md) · Module: [E02 Evaluation](../README.md) · Next: [E02-02 Exact and functional checks](../../e02-evaluation/02-exact-and-functional-checks/README.md)
