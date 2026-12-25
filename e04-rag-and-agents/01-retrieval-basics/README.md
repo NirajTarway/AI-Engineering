@@ -32,6 +32,33 @@ Query: `refund damaged item`. Chunks: (0) `refund policy for damaged items`, (1)
 3. Hybrid with `alpha=0.5` averages the two; chunk 0 still ranks first.
 4. Notice the weakness: keyword search missed `items` vs `item`. A real system would stem words or use real embeddings. That is exactly why you measure retrieval (next lesson).
 
+## In practice: the policy cut in half
+
+```mermaid
+flowchart LR
+  subgraph I["Offline: indexing"]
+    D["Documents"] --> C["Clean and chunk"] --> E["Embed and store with metadata"]
+  end
+  subgraph Q["Online: answering"]
+    U["Question"] --> K["Keyword search"] & V["Vector search"]
+    K & V --> H["Blend"] --> T["Top k"] --> M["Prompt and model"]
+  end
+  E --> K
+  E --> V
+```
+
+**A failure worth knowing (illustrative).** A policy says: "Refunds are available within 30 days. **This does not apply to sale items.**" The chunker cuts between the sentences. Retrieval finds the first half, and the bot promises refunds on sale items. The model did nothing wrong, and no prompt could have fixed it.
+
+**Chunk along the document's own lines.** Split at headings, paragraphs and list items first, and by length only when a piece is still too long. Put the document title and section heading at the top of every chunk, so that "This does not apply to sale items" still says which policy it belongs to. Tables need care: a row without its header means nothing.
+
+**Look before you tune.** Print the top 5 chunks for 20 real questions and read them. This hour usually finds more than a week of changing settings: menus indexed as content, the same footer on every page, two versions of one policy.
+
+**Blending scores needs a common scale.** Cosine similarity and BM25 use different ranges, so `0.5 * a + 0.5 * b` can let one side dominate. Rescale them first, or combine the *ranks* instead, which [E04-06](../06-better-retrieval/README.md) builds.
+
+**Permissions belong here.** Filter by what the user may see **before** ranking. A document that never enters the prompt cannot leak.
+
+**Before you ship, ask:** Have we read the retrieved chunks for real questions? Does each chunk make sense alone? Where is access control enforced?
+
 ## Common mistakes
 
 - Chunks so large they match everything, or so small they lose context.

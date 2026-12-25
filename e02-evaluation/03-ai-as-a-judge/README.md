@@ -32,8 +32,30 @@ Two answers: A is short and right, B is long and padded. A biased judge always s
 1. Ask with (A, B): the judge says `A`.
 2. Swap and ask with (B, A): the judge says `A` again, which is now the padded answer.
 3. The two verdicts name different underlying answers, so they **disagree**: result `tie`. A judge that is fair would say `A` then `B`, and both agree on the short right answer.
-4. Over 20 pairs, count how often the judge picks the first slot both times: that is its **position bias**.
+4. Over 20 pairs, count how often the judge picks the same slot both times: that is its **position bias**.
 5. On 10 answers you scored yourself, compare the judge's scores: 8 of 10 within 1 point is an agreement of 0.8.
+
+## In practice: the judge that always voted A
+
+```mermaid
+flowchart LR
+  Q["Question, answers x and y"] --> O1["Ask: A = x, B = y"]
+  Q --> O2["Ask again: A = y, B = x"]
+  O1 --> C{"Same underlying winner?"}
+  O2 --> C
+  C -->|yes| W["Accept the winner"]
+  C -->|no| T["Tie: send to a person or count as no evidence"]
+```
+
+**A failure worth knowing (this one was in this lesson).** The first version of this lab's reference solution read the *first letter* of the reply. A judge that wrote `Answer B is better` was recorded as a vote for **A**, because "Answer" starts with A. Every check passed, since the fake judge only ever replied with a single letter. The lab now accepts `B`, `B.` or `Answer B`, and raises an error for anything else. Two lessons: a parser that guesses is worse than one that fails, and a test double hides whatever it is too tidy to do.
+
+**The same trap in scores.** `parse_score` takes the first digit from 1 to 5, so `On a scale of 1 to 5, I give 4` scores **1**. Ask for a fixed format (`SCORE: 4`), and in real work match exactly that.
+
+**Prefer pass or fail to 1 to 5.** People and models disagree about whether an answer is a 3 or a 4, and drift to the middle. A yes-or-no question with a written definition ("does the answer state the refund window from the policy?") is easier to agree on and to act on. If you need more detail, ask several yes-or-no questions.
+
+**Agreement can flatter a useless judge.** If 90% of answers are good, a judge that always says "good" agrees with people 90% of the time. Measure how often it catches the bad ones; [E02-06](../06-error-analysis/README.md) shows how.
+
+**Before you ship, ask:** What does the parser do with a reply it does not expect? How many bad answers did the judge miss? When the judge model is upgraded, who re-checks it?
 
 ## Common mistakes
 

@@ -9,6 +9,8 @@ Retrieval-augmented generation and agents are the two main ways to give a model 
 | [E04-03](03-rag-in-production/README.md) | RAG in production | 50 min |
 | [E04-04](04-agent-patterns-for-products/README.md) | Agent patterns for products | 55 min |
 | [E04-05](05-evaluating-and-bounding-agents/README.md) | Evaluating and bounding agents | 45 min |
+| [E04-06](06-better-retrieval/README.md) | Better retrieval: rewrite, fuse, re-rank | 60 min |
+| [E04-07](07-tools-that-are-hard-to-misuse/README.md) | Tools that are hard to misuse | 65 min |
 
 **AI Odyssey overlap (linked, not repeated):** AI Odyssey [16-prompt-rag](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/16-prompt-rag) (embeddings, vector databases, the RAG pipeline) and [19-agents](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/19-agents) (tool use, agent loops, frameworks) teach how these work. Here you evaluate and operate them.
 

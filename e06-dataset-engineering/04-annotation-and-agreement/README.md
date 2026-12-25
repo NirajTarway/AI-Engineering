@@ -34,6 +34,29 @@ Two annotators label four items: A = [1, 1, 0, 0], B = [1, 0, 0, 0].
 4. Kappa = `(0.75 - 0.5) / (1 - 0.5) = 0.5`: **moderate**.
 5. **You** read the one disagreement (item 2) and find the guideline did not cover that case. Fix the guideline, relabel, re-measure.
 
+## In practice: the guideline that lived in one person's head
+
+```mermaid
+flowchart LR
+  G["Guideline v1"] --> P["Pilot: 2 people, the same 50 items"]
+  P --> K{"Kappa high enough?"}
+  K -->|no| D["Discuss each disagreement"]
+  D --> U["Add a rule and an example"]
+  U --> P
+  K -->|yes| S["Label the rest"]
+  S --> C["Double-label 10% to catch drift"]
+```
+
+**A failure worth knowing (illustrative).** Two annotators reach a kappa of 0.41 on "is this reply polite?". Both are careful. One marks short replies as rude; the other does not. Twenty minutes over the disagreements produces a rule, "brief is not rude; rude needs an insult or a refusal to help", and the next round reaches 0.78. The money went into the guideline, not into more labels.
+
+**Kappa can mislead on rare labels.** Suppose two people label 100 messages and agree on 95: 94 `safe` and 1 `unsafe`. The other 5 are split 3 and 2. Raw agreement is 0.95, but chance agreement is already about 0.93, so kappa is only about 0.26. Neither number alone tells the story. For rare labels, look directly at the items that *either* person marked `unsafe`, and see how often the other agreed.
+
+**A good guideline has four parts.** A one-sentence definition of each label, two clear examples, two *borderline* examples with the decision, and what to do when unsure. "Unsure" should be a real option, because forced guesses look like knowledge.
+
+**Disagreement can be the finding.** On questions of taste or harm, thoughtful people differ. A single majority label deletes that. Keep the individual votes; items with split votes make poor test cases and excellent discussion.
+
+**Before you ship, ask:** What did annotators disagree about, and is it written down now? Is there an "unsure" option? What score would a second *person* get on this test?
+
 ## Common mistakes
 
 - Reporting raw agreement on an unbalanced label set.

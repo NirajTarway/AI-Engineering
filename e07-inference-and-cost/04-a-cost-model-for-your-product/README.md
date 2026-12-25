@@ -35,6 +35,27 @@ Made-up prices: input 3, output 15 per million tokens. A request has 1,000 input
 4. A router sends 60% of requests to a model costing 0.002 and 40% to one costing 0.0105: average = `0.6*0.002 + 0.4*0.0105 = 0.0054`; saving versus all-large: `(0.0105 - 0.0054)/0.0105 = 48.6%`.
 5. A cache that costs 0.001 per request to run needs a hit rate of at least `0.001/0.0105 = 9.5%`.
 
+## In practice: the cheap model that cost more
+
+```mermaid
+flowchart LR
+  T["Tokens per call"] --> C["Cost per call"]
+  C --> R["times calls per request: steps, retries, judge"]
+  R --> S["divided by success rate"]
+  S --> H["plus the cost of fixing failures"]
+  H --> V["Cost per solved problem"]
+```
+
+**A failure worth knowing (illustrative, made-up numbers).** A team moves to a model that costs 0.002 per request instead of 0.010. Success falls from 90% to 70%. Cost per success still looks better: `0.002 / 0.7 = 0.0029` against `0.010 / 0.9 = 0.0111`. But each failure goes to a person at a cost of 2.00. The real totals per request are `0.002 + 0.3 * 2 = 0.602` against `0.010 + 0.1 * 2 = 0.210`. The "cheap" model is almost three times as expensive. **Put the price of a failure in the formula.**
+
+**One request is many calls.** An agent sends its whole history again at every step. If each step adds 500 tokens to a 1,000-token start, five steps read `1,000 + 1,500 + 2,000 + 2,500 + 3,000 = 10,000` input tokens, not 5,000. Long conversations grow the same way.
+
+**Averages hide the heavy users.** Look at cost by customer and by feature. Often a small share of requests carries much of the cost, and one limit or one fix pays for the project.
+
+**Put a limit in the code.** A monthly report finds a runaway loop after 30 days. A budget per request, per user and per day stops it in minutes. Decide in advance what happens at the limit: a smaller model, a shorter answer or a polite stop.
+
+**Before you ship, ask:** What does one *failure* cost us? How many model calls does one request make at the 95th percentile? What stops a loop at 3 a.m.?
+
 ## Common mistakes
 
 - Quoting a price from memory in a plan.

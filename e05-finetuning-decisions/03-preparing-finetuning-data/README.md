@@ -34,6 +34,30 @@ Raw examples: 6 pairs, two of them the same question with different capitalisati
 4. Split at 25% validation using a hash of the question: 3 train, 1 validation, the same on every run.
 5. Leakage check: no user message in both sets. Write `train.jsonl` and `val.jsonl` with sorted keys so file diffs are stable.
 
+## In practice: the validation set that already knew the answers
+
+```mermaid
+flowchart LR
+  R["Raw examples"] --> C["Convert"] --> V["Validate"] --> D["Remove duplicates and near-duplicates"]
+  D --> G["Group related rows"]
+  G --> S["Split by group"]
+  S --> T["Train"]
+  S --> H["Validation"]
+  T & H --> L["Leakage check"]
+```
+
+**A failure worth knowing (illustrative).** The validation score is 0.96 and production is 0.71. The data came from support conversations, and each conversation produced about ten examples. The split was by *example*, so nine turns of a conversation were in training and the tenth in validation. No text was repeated, so the leakage check stayed silent. **Split by group**: keep everything from one conversation, customer or document on the same side.
+
+**Exact matching is a weak leak detector.** The lab compares normalised text. `Reset my password` and `how do I reset my password` pass as different. Run the near-duplicate check from [E06-02](../../e06-dataset-engineering/02-curating-and-deduplicating/README.md) **across** the two sets as well.
+
+**Conflicts teach confusion.** The lab keeps the first answer when a question repeats. If the copies had *different* answers, that is worth more attention than the duplicate itself: people disagree about the right behaviour, and the model will learn both. List conflicts and settle them before training.
+
+**Time is a group too.** If the product will face next month's questions, train on older data and validate on the newest. A random split asks an easier question than reality does.
+
+**Hash splits are approximate.** With few rows, a 20% hash split may give 10% or 30%. That is the price of a split that stays stable as data grows; check the actual sizes.
+
+**Before you ship, ask:** What links rows together, and did we split on it? How many questions have conflicting answers? Is there anything here we may not upload?
+
 ## Common mistakes
 
 - Splitting before deduplicating, so duplicates land on both sides.

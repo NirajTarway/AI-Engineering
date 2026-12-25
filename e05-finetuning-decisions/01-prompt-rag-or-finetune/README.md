@@ -38,6 +38,29 @@ Situation 2: a classifier must return a strict JSON format; prompting reaches 0.
 
 Situation 3: a prompt already scores 0.93 against a 0.9 target: **keep the prompt**.
 
+## In practice: the finetune that memorised last year's prices
+
+```mermaid
+flowchart TD
+  A["Quality below target"] --> B{"Read 30 failures: what is wrong?"}
+  B -->|"unclear instructions"| P["Improve the prompt"]
+  B -->|"missing or old facts"| R["Add retrieval"]
+  B -->|"right facts, wrong form or tone"| E["Add examples"]
+  E --> F{"Still short, with enough clean data?"}
+  F -->|yes| T["Finetune, then compare with the best prompt"]
+  F -->|no| P
+```
+
+**A failure worth knowing (illustrative).** A shop finetunes a model on its catalogue so that it "knows the products". Two weeks later prices change. The model keeps quoting the old ones, fluently and without a source, and the only repair is another training run. With retrieval, the fix would have been one database row.
+
+**Diagnose before you choose.** The decision rarely comes from a debate about techniques. It comes from reading failures. If the answer is *wrong because it lacked a fact*, that is an information problem, so think retrieval. If the fact was present and the answer has the wrong *shape, tone or length*, that is a behaviour problem, so think examples first and finetuning later.
+
+**Count the whole bill.** A finetuned model is something you own. You maintain its dataset, re-run its evaluation, and repeat the work when the base model is retired or a better one appears. Sometimes a newer general model with a good prompt beats last year's finetune on the day it is released, so keep your best prompt as a living competitor.
+
+**Where finetuning does pay.** A narrow, stable, high-volume task; a strict output format; or **distillation**, where a small model learns from a larger model's checked answers so that each call becomes cheaper and faster. Check that the larger model's terms allow it.
+
+**Before you ship, ask:** What did the failures have in common? Who retrains this in six months? Did we compare with our best prompt, or with a lazy one?
+
 ## Common mistakes
 
 - Finetuning to add facts that change.
@@ -75,4 +98,4 @@ Checked on 2026-12-25 (links opened and returned a page; contents not re-read in
 See also: [AI Odyssey: prompt vs RAG vs fine-tune](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/18-fine-tuning/01-prompt-vs-rag-vs-fine-tune)
 
 ---
-Previous: [E04-05 Evaluating and bounding agents](../../e04-rag-and-agents/05-evaluating-and-bounding-agents/README.md) · Module: [E05 Finetuning decisions](../README.md) · Next: [E05-02 What parameter-efficient finetuning costs and saves](../02-what-finetuning-costs/README.md)
+Previous: [E04-07 Tools that are hard to misuse](../../e04-rag-and-agents/07-tools-that-are-hard-to-misuse/README.md) · Module: [E05 Finetuning decisions](../README.md) · Next: [E05-02 What parameter-efficient finetuning costs and saves](../02-what-finetuning-costs/README.md)

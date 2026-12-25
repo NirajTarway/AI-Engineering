@@ -30,10 +30,33 @@ A team proposes a 'refund-policy assistant'.
 
 1. **You** write the use case: 'A support agent asks a question and gets the policy paragraph with the source, in under 3 seconds.'
 2. **You** choose metrics: answer correct (>= 0.85), cites a source (>= 0.95), p95 latency (<= 3,000 ms).
-3. **You** set the failure budget: wrong answers are shown to staff, not customers, so one wrong in ten is tolerable at launch.
+3. **You** set the failure budget: wrong answers are shown to staff, not customers, so up to about one wrong in seven (the 0.85 threshold) is tolerable at launch.
 4. A pilot gives correct 0.88, cites 0.90, latency 2,400. **You** compare each with its threshold: citation fails, so it is **no-go** until fixed.
 
 The lab has you write `BRIEF.md` and the decision function.
+
+## In practice: the assistant nobody asked for
+
+```mermaid
+flowchart TD
+  A["Problem in one sentence"] --> B{"Would a rule, a search box or a form solve it?"}
+  B -->|yes| C["Skip the model"]
+  B -->|no| D{"Can you state success as a number?"}
+  D -->|no| E["Not ready: collect examples first"]
+  D -->|yes| F{"Is a wrong answer recoverable?"}
+  F -->|no| G["Human decides, model drafts"]
+  F -->|yes| H["Pilot, measure, go or no-go"]
+```
+
+**A failure worth knowing (illustrative).** A company builds a chat assistant for its help pages. The pilot answers 88% of test questions correctly, so it launches, and support volume does not move. Customers mostly wanted to change a delivery date, which the assistant could only *describe*. The model metric was met; the product metric (fewer tickets) had never been written down.
+
+**Write two kinds of metric.** A **model metric** says whether the answer is right. A **product metric** says whether anyone is better off: tickets avoided, minutes saved, tasks finished. You need both, plus one **guardrail metric** that must not get worse, such as complaints.
+
+**Decide how much the human does.** Three common levels: the model *suggests* and a person acts; the model *acts* and a person approves; the model acts alone. Start at the first and move up only when your measurements justify it. The same accuracy can be fine at level one and reckless at level three.
+
+**Plan past the demo.** A convincing demo often arrives in days, while the last few points of quality take most of the project. Put milestones on quality ("0.85 on the golden set"), not on features.
+
+**Before you ship, ask:** Which product metric should move, and by when? What does the user see when the answer is wrong? What result would make us stop?
 
 ## Common mistakes
 

@@ -29,8 +29,31 @@ The reference answer is `The Eiffel Tower`. The model says `eiffel tower!`.
 
 1. Raw equality fails: different case, punctuation and a missing article.
 2. **Normalise** both: lower-case, remove punctuation, drop `a/an/the`, collapse spaces: `eiffel tower` on both sides. Exact match passes.
-3. For `The tower in Paris called Eiffel` token F1 is: shared {eiffel, tower} = 2; predicted tokens 6 (after normalising `tower in paris called eiffel`: 5), reference 2: P = 2/5, R = 2/2, F1 = 0.57. Partial credit, not a pass.
+3. For `The tower in Paris called Eiffel` token F1 is: shared {eiffel, tower} = 2; predicted tokens 5 (after normalising: `tower in paris called eiffel`), reference 2: P = 2/5, R = 2/2, F1 = 0.57. Partial credit, not a pass.
 4. For a price, the model says `about 1,200 dollars` and the reference is `1200`: extract 1200, compare with tolerance 1%: pass.
+
+## In practice: the check that passed the wrong answer
+
+```mermaid
+flowchart TD
+  A["Model output"] --> B{"Parses and has the right fields?"}
+  B -->|no| X["Fail: cheap and certain"]
+  B -->|yes| C{"Can a rule decide it?"}
+  C -->|yes| D["Exact, numeric or functional check"]
+  C -->|no| E{"Is there a reference answer?"}
+  E -->|yes| F["Overlap as a filter, then a judge or a person"]
+  E -->|no| G["Rubric with a validated judge"]
+```
+
+**A failure worth knowing (illustrative).** The test expects the answer to contain `30 days`. The model says: "Refunds are **not** available after 30 days, and sale items cannot be returned at all." The second half is invented, and the check passes. "Contains the expected text" is the most used check in this course and in many real suites, and it is blind to everything else in the answer.
+
+**Make weak checks stronger.** Pair each *must contain* with a *must not contain* (`cannot be returned`, a competitor's name, a second price). Test the checker itself: write one answer that is clearly wrong and confirm it **fails**. A check you have never seen fail is not yet a check.
+
+**Normalising can destroy meaning.** The lab's `normalize` removes punctuation, so `1.5` and `15` become equal and `C++` becomes `c`. That is right for prose and wrong for numbers, code and product names. Use the numeric check for numbers.
+
+**Functional checks are the strongest rule.** For generated SQL, compare the *rows returned*, not the query text, because many different queries are correct. For code, run the tests, in a sandbox with no network and a time limit.
+
+**Before you ship, ask:** Which wrong answer would this check let through? Have we seen each check fail? Are we normalising away something that matters?
 
 ## Common mistakes
 

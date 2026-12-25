@@ -16,10 +16,11 @@ def judge_score(model, question, answer, rubric):
 
 def pairwise(model, question, a, b):
     prompt = f"Question: {question}\nAnswer A: {a}\nAnswer B: {b}\nWhich answer is better? Reply A or B."
-    reply = model.complete(prompt).text.strip().upper()
-    if reply[:1] not in ("A", "B"):
+    reply = model.complete(prompt).text
+    m = re.fullmatch(r"\W*(?:answer\s+)?([AB])\W*", reply, re.I)  # "B", "B." or "Answer B", nothing longer
+    if not m:
         raise ValueError(f"unclear verdict {reply!r}")
-    return reply[0]
+    return m.group(1).upper()
 
 
 def pairwise_debiased(model, question, a, b):

@@ -33,6 +33,30 @@ Extract a city from a message, then fetch its weather note.
 4. For a shaky step, run it 5 times at temperature 0.7: answers `Lisbon, lisbon, Lisbon, Porto, Lisbon`. After normalising, `lisbon` wins 4 of 5.
 5. Cost: step 1 now costs 5 calls instead of 1. **You** decide if the reliability gain earns that.
 
+## In practice: the example that taught the wrong lesson
+
+```mermaid
+flowchart TD
+  A["Task"] --> B{"One clear step?"}
+  B -->|yes| C["Single prompt, add examples if the format drifts"]
+  B -->|no| D{"Are the steps known in advance?"}
+  D -->|yes| E["Chain: one prompt per step, check between steps"]
+  D -->|no| F["Agent loop with limits, E04-04"]
+  C --> G["Measure on the golden set"]
+  E --> G
+  F --> G
+```
+
+**A failure worth knowing (illustrative).** A classifier prompt has six examples, and the last four are all `refund`. In production it says `refund` far too often. Models pick up patterns you did not intend: the share of each label, the order, even the length of the examples. Balance the labels, shuffle the order, and test a second ordering. If the score moves a lot, you were measuring the order.
+
+**Check between the steps.** Chains multiply errors. Three steps that are each right 95% of the time are all right only `0.95 ** 3 = 86%` of the time. The advantage of a chain is that you can put a cheap check after each step and stop early, so use it.
+
+**Other shapes worth knowing.** *Routing* sends each input to a specialised prompt (E08-01). *Parallel calls* split independent parts and join the results. *Evaluator and optimiser* has one call write, another criticise, and the first revise, with a limit on rounds. All of these are ordinary code around model calls, and that is their strength: you decide the path.
+
+**Self-consistency has a blind spot.** If the model is wrong in the same way every time, five votes give you a confident wrong answer. Voting removes *random* errors, not systematic ones.
+
+**Before you ship, ask:** Do the examples match the real mix of inputs? What does the extra step buy, in points on the golden set? What is the total latency of the chain?
+
 ## Common mistakes
 
 - Few-shot examples that all look alike.

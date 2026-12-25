@@ -34,6 +34,30 @@ Rows: (1) `how do I reset my password`, (2) `How do I reset my password?`, (3) `
 4. Row 4 shares nothing. Result: rows 1, 3, 4 stay.
 5. At a threshold of 0.25 rows 1 and 3 would merge: the threshold is a choice, so inspect pairs near it.
 
+## In practice: the duplicate that wore different words
+
+```mermaid
+flowchart LR
+  A["Rows"] --> B["Normalise"]
+  B --> C["Exact match: hash"]
+  C --> D["Near match: shingles and Jaccard"]
+  D --> E["Same meaning: embeddings"]
+  E --> F["Review pairs near the threshold"]
+  F --> G["Keep one per cluster"]
+```
+
+**A failure worth knowing (illustrative).** After near-duplicate removal a team still finds dozens of ways to ask for a password reset. Try the lesson's opening pair: `reset my password` has one 3-word shingle, `how do I reset my password` has four, and they share one, so the Jaccard similarity is 1/4 = 0.25. No sensible threshold catches that. Shingles find *copied text*, not *repeated meaning*. For meaning, compare embeddings, and expect to review more pairs by hand.
+
+**Short texts need gentler settings.** Changing one word in the middle of a 10-word sentence destroys 3 of its 8 shingles. The two versions then share 5 of 11, a similarity of 0.45. For short messages use smaller shingles (`n = 2` or characters) and a lower threshold.
+
+**Repetition is also information.** If 400 people ask the same question, that is your most important question. For *training and testing*, keep one copy so that it does not dominate. For *deciding what to build*, keep the count. Store it as a weight before you delete the rows.
+
+**Which copy survives?** The lab keeps the first. Often you want the newest, the longest or the one a person has reviewed. Sort by that preference before removing duplicates.
+
+**Filters have side effects.** "At least 3 words" removes `Cancel order`, a perfectly good request. Look at a sample of what each filter **deletes**, not only at what it keeps.
+
+**Before you ship, ask:** What did we delete, and did anyone look? Did we compare with the evaluation set? Did we save the counts?
+
 ## Common mistakes
 
 - Only exact matching.

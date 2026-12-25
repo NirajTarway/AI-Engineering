@@ -33,6 +33,33 @@ Baseline: task 0.70, general 0.90. Tuned: task 0.85, general 0.86. Train 0.99, v
 4. **You** try fewer training steps or more varied data and re-measure.
 5. Cost: training 400 units, saving 0.002 per request: break-even `ceil(400/0.002) = 200,000` requests. At 50,000 requests a month that is 4 months.
 
+## In practice: the specialist that forgot how to refuse
+
+```mermaid
+flowchart TD
+  B["Best prompt on the base model"] --> C["Same held-out cases"]
+  T["Tuned model"] --> C
+  C --> G{"Task gain real?"}
+  G -->|no| R["Reject"]
+  G -->|yes| F{"General and safety scores held?"}
+  F -->|no| I["Investigate"]
+  F -->|yes| E{"Break-even acceptable?"}
+  E -->|no| R
+  E -->|yes| A["Adopt, keep the old model ready"]
+```
+
+**A failure worth knowing (illustrative).** A model tuned on 3,000 cheerful sales replies gains 12 points on its task. In production it also answers a medical question cheerfully, where the base model used to decline. None of the training examples showed a refusal, so tuning wore the habit away. Add a **safety and refusal set** to the general test, and include some "decline politely" examples in the training data.
+
+**Is the gain bigger than the noise?** Going from 0.70 to 0.85 on 40 cases is 28 against 34 passes. Whether that is convincing depends on the cases where the two models *disagree*, so run the sign test from [E02-04](../../e02-evaluation/04-golden-sets-and-comparing-models/README.md) before you celebrate.
+
+**Watch training while it runs.** Training loss almost always falls. Validation loss falls, flattens and then rises as the model starts to memorise. Keep the checkpoint from the lowest point, not the last one.
+
+**Break-even moves.** The walkthrough's 200,000 requests assume the saving never changes. If the base model gets cheaper next quarter, the saving shrinks and the break-even point moves away. Add the hours people spend on data and evaluation; they are often the larger cost.
+
+**Release it like any other change.** Send a small share of traffic to the tuned model first, compare live signals, and keep the old one ready to take over.
+
+**Before you ship, ask:** What did the model lose? Is the gain significant on decisive cases? How do we switch back in five minutes?
+
 ## Common mistakes
 
 - Reporting the training-set score.

@@ -33,6 +33,30 @@ Question: `What is the refund window?` Retrieved: `[policy-4] Refunds within 30 
 4. Another question retrieves nothing above 0.5: the product answers `I don't know based on the documents.` without calling the model.
 5. A reply citing `[policy-9]` is flagged: that id was never sent.
 
+## In practice: the citation that did not say so
+
+```mermaid
+flowchart TD
+  Q["Question"] --> F["Drop stale and forbidden sources"]
+  F --> S{"Evidence strong enough?"}
+  S -->|no| A["Abstain and offer a next step"]
+  S -->|yes| M["Answer with ids"]
+  M --> C{"Every cited id was sent?"}
+  C -->|no| X["Reject or retry once"]
+  C -->|yes| J{"Does the passage support the claim?"}
+  J -->|sampled check| O["Show with links"]
+```
+
+**A failure worth knowing (illustrative).** An answer says "Refunds take 5 days [policy-4]". The id is real, it was in the prompt, and every check in this lab passes. Policy 4 says the refund *window* is 30 days and mentions no processing time. The citation is genuine and the claim is invented. Measure this separately: split a sample of answers into claims and have a person, or a judge you have validated, mark each claim as *supported* or *not supported* by the cited passage. The share supported is often called **faithfulness** or groundedness.
+
+**Abstaining is a trade.** Raise the minimum score and wrong answers fall while "I don't know" rises, including on questions you could have answered. Plot both on the golden set and choose the point on purpose. A product that abstains on 60% of questions is safe and useless.
+
+**Make "I don't know" helpful.** Say what was searched, link the closest page and offer a person. Log every abstention too: a cluster of them is a list of documents you should write.
+
+**Freshness is a pipeline.** A policy changes at 9:00. When does the index know? Track the delay between an edit and its appearance, and make sure that **deleted** documents leave the index.
+
+**Before you ship, ask:** What share of claims do the sources support? What does the user see when we abstain? How long after an edit is the old answer still served?
+
 ## Common mistakes
 
 - Always answering, even with no evidence.

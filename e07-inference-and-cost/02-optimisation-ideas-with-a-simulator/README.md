@@ -32,6 +32,29 @@ A 7-billion-parameter model.
 3. Batching: single request 40 tokens/s, efficiency 0.7. Batch 4 gives `40 * (1 + 3*0.7) = 124` tokens/s total. If a request's base latency is 1,000 ms and the slowdown is 5% per extra item, batch 4 makes each request `1000 * (1 + 0.05*3) = 1,150` ms.
 4. Speculation: `a = 0.8, k = 4`: `(1 - 0.8^5) / 0.2 = 3.36` tokens per step.
 
+## In practice: the speed-up nobody could feel
+
+```mermaid
+flowchart TD
+  S["What hurts?"] --> M["Does not fit in memory"]
+  S --> T["Too few requests per second"]
+  S --> L["Each answer too slow"]
+  M --> Q["Quantise, shorten context"]
+  T --> B["Batch, share prompt prefixes"]
+  L --> O["Shorter output, smaller model, speculative decoding"]
+  Q & B & O --> E["Re-run the golden set and the latency test"]
+```
+
+**A failure worth knowing (illustrative).** A team triples throughput by raising the batch size from 1 to 8, and users report that the product got slower. Both are true: the server finishes more requests per second while each request waits longer. **Throughput is the owner's metric; latency is the user's.** Choose the largest batch that still meets the latency promise, which is what `best_batch` does.
+
+**Two phases, two bottlenecks.** Reading the prompt (*prefill*) processes many tokens at once and is mostly limited by computing power. Writing the answer (*decode*) goes one token at a time and is mostly limited by how fast weights can be read from memory. So a long prompt hurts the time to first token, while a long answer hurts the total time, and different tricks help each one.
+
+**A quick upper bound.** In the simplest picture, each new token reads all the weights once. A 14 GB model on hardware that reads 100 GB per second cannot exceed about 7 tokens per second for one request; at 4 bits (3.5 GB) the ceiling is about 28. Real numbers are lower. This is why quantising often speeds a model up as well as shrinking it.
+
+**Fewer bits, new mistakes.** Damage from quantising is uneven. Average scores may hold while arithmetic, rare languages or strict formats slip, so compare slice by slice (E02-05).
+
+**Before you ship, ask:** Which phase is slow? Did we measure on our own prompts and lengths? Which slice lost quality?
+
 ## Common mistakes
 
 - Treating the toy numbers as benchmarks.

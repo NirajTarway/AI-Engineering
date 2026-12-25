@@ -34,6 +34,27 @@ Three runs of the task `6*7`.
 4. Summary: success 2/3; mean steps 3; loop rate 1/3; mean tool-error rate (0 + 0.33 + 0)/3 = 0.11.
 5. A gate rule such as `success >= 0.9 and loop rate == 0` blocks this release.
 
+## In practice: the agent that said it was finished
+
+```mermaid
+flowchart LR
+  T["Fixed task set"] --> R["Run each task several times"]
+  R --> J["Trajectories"]
+  J --> A["Outcome: did the world change correctly?"]
+  J --> B["Path: steps, errors, loops, cost"]
+  A & B --> G{"Release gate"}
+```
+
+**A failure worth knowing (illustrative).** An agent reports "I have cancelled the order." The text matches, so the run counts as a success. The cancel tool had returned an error two steps earlier. Check the **state**, not the sentence: after the run, look the order up and see whether it is cancelled. For each test task, write down the end state you expect and compare it with a database, a file or a fake service that you reset before every run.
+
+**Loops can wear a disguise.** The lab spots the same call repeated in a row. Real agents also alternate, A, B, A, B, or change one word of a search each time. A simple addition is to count how often any single `(tool, argument)` pair appears in the whole run, plus a limit on cost and time whatever the pattern.
+
+**Judge the path as well.** Two runs can reach the right answer while one of them read a file it had no business opening. List actions that must *never* appear in a trace, and fail the run if one does.
+
+**Run enough times.** Agents vary more than single prompts. Three good runs out of three are still consistent with a true success rate of 50% (`0.5 ** 3` is 12.5%, about one chance in eight).
+
+**Before you ship, ask:** How do we verify the end state? Which actions must never appear? What does the most expensive 5% of runs cost?
+
 ## Common mistakes
 
 - Reporting success only.
@@ -71,4 +92,4 @@ Checked on 2026-12-25 (links opened and returned a page; contents not re-read in
 See also: [AI Odyssey: agent loops](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/19-agents/02-agent-loops-react-planning) · [Agentic Engineering: M06-06 loops and stop conditions](https://github.com/NirajTarway/agentic-engineering/tree/main/m06-harnesses-loops/06-loops-and-stop-conditions)
 
 ---
-Previous: [E04-04 Agent patterns for products](../04-agent-patterns-for-products/README.md) · Module: [E04 RAG and agents as products](../README.md) · Next: [E05-01 Prompt, RAG or finetune?](../../e05-finetuning-decisions/01-prompt-rag-or-finetune/README.md)
+Previous: [E04-04 Agent patterns for products](../04-agent-patterns-for-products/README.md) · Module: [E04 RAG and agents as products](../README.md) · Next: [E04-06 Better retrieval: rewrite, fuse, re-rank](../06-better-retrieval/README.md)

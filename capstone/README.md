@@ -1,4 +1,4 @@
-# Capstone: Capstone: a document Q&A product, from brief to release gate
+# Capstone: a document Q&A product, from brief to release gate
 
 > **Learning objectives.** After this lesson you can:
 > - Build a small question-answering product over a set of notes: retrieve, answer with sources, or abstain.
@@ -32,6 +32,28 @@ Docsy answers questions about a small set of notes. It must answer only from the
 4. **You** implement `run_eval` and read its failures when a check says a metric is off.
 5. **You** implement `release_decision` and `monthly_cost`, then write ARCH, COST and EVAL using real numbers from your own runs.
 6. **You** run `python check.py` to 100%, then read your documents once as a sceptical reviewer and fix what a reviewer would catch.
+
+## In practice: the capstone that passed and did not work
+
+```mermaid
+flowchart LR
+  B["BRIEF.md: thresholds first"] --> C["docsy.py"]
+  C --> E["run_eval on the golden set"]
+  E --> G{"release_decision"}
+  G -->|no-go| C
+  G -->|go| D["ARCH, COST, EVAL with real numbers"]
+  D --> R["Reviewer with the rubric"]
+  R -->|questions| B
+  R -->|sign-off| S["Release"]
+```
+
+**A failure worth knowing (try it yourself).** The reference Docsy passes all eight golden cases. Ask it "Can I send this back for my money?" and it answers "I don't know based on the notes", because retrieval matches words and that question shares none with the refund policy. The golden set was written by someone who had read the notes. Add five questions in the words of a customer who has not, and watch `answerable_rate` fall. That gap, not the 15/15, is the honest state of the product.
+
+**What a strong submission shows.** Thresholds dated before the results. At least one *no-go*, with what you changed because of it. Costs from your own token counts, including the abstentions that cost nothing. One known weakness, stated plainly, with how you would find out when it starts to matter.
+
+**Take it further with a real model.** The [live labs](../live/README.md) run your Docsy against a model on your own computer or an API. Expect new failures: answers without ids, extra advice that is not in the notes, and polite answers to questions that should be refused.
+
+**Before you ship, ask:** Which user question would embarrass this product today? Would a stranger reach the same go or no-go from these documents? What will you look at in the first week?
 
 ## Common mistakes
 

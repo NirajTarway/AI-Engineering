@@ -33,6 +33,32 @@ Failures: `format` x3 (impact 2 each), `refund` x2 (impact 5 each), `tone` x1 (i
 3. Gate: correct 0.86 against min 0.85 passes; p95 3,400 ms against max 3,000 fails. A **waiver** for `p95_ms` lets the release go, recorded as `waived: p95_ms`.
 4. Weekly scores 0.90, 0.90, 0.89, 0.82, 0.83, 0.82: last three mean 0.823, earlier three 0.897: dropped 0.073 > 0.05: **drift alert**.
 
+## In practice: the drift that was not the model
+
+```mermaid
+flowchart LR
+  O["Observe: traces, feedback"] --> E["Error analysis"]
+  E --> P["Pick the costliest theme"]
+  P --> C["Change ONE thing"]
+  C --> G{"Gate"}
+  G -->|fail| P
+  G -->|pass| R["Release to a small share"]
+  R --> W["Watch, then widen or roll back"]
+  W --> O
+```
+
+**A failure worth knowing (illustrative).** The weekly score falls from 0.90 to 0.82 and the drift alarm fires. The team blames the provider and spends a week testing other models. The real cause is a marketing campaign that brought a new kind of customer with new questions. To tell the cases apart, run **two** scores. A *fixed* golden set that drops means the system changed (model, index, code). A *live sample* that drops while the fixed set holds means the world changed (users, documents).
+
+**Noise looks like drift.** A weekly score from 50 cases moves by several points on its own (E02-01). Before you set `drop=0.05`, look at how much the score wandered during quiet weeks.
+
+**Release in stages.** *Shadow*: the new version answers in the background and nobody sees it. *Canary*: 5% of users get it. Then everyone. Each stage catches what the one before cannot, and each needs a written rule for going back.
+
+**Impact needs a price.** The lab adds up scores from 1 to 5. In real triage, also ask how hard the fix is. A medium problem you can fix today often beats a large one that needs a month, as long as you decide it openly.
+
+**Close the loop.** Every fixed failure becomes a permanent test case. That is how a product improves for good: the golden set grows exactly where the product once broke.
+
+**Before you ship, ask:** If the score drops, how do we tell whether *we* changed or the *users* did? What is the rollback rule for the canary? Did last month's fixes become test cases?
+
 ## Common mistakes
 
 - Fixing the most recent complaint, not the most costly theme.

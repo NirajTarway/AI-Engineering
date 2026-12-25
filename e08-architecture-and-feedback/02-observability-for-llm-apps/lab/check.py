@@ -44,7 +44,7 @@ def mk():
         t.add(s)
     return t
 check("make_span builds the record", lambda: T.make_span("a", 1, 2, tokens=5) == {"name": "a", "start": 1, "end": 2, "attrs": {"tokens": 5}}, "name, start, end, attrs")
-check("redact hides sensitive keys in any case", lambda: T.redact({"api_key": "x", "Password": "y", "model": "m", "n": 3}) == {"api_key": "[REDACTED]", "Password": "[REDACTED]", "model": "m", "n": 3}, "key, secret, token, password")
+check("redact hides sensitive keys in any case", lambda: T.redact({"api_key": "x", "Password": "y", "model": "m", "n": 3}) == {"api_key": "[REDACTED]", "Password": "[REDACTED]", "model": "m", "n": 3} and T.redact({"tokens": 300, "access_token": "t"}) == {"tokens": 300, "access_token": "[REDACTED]"}, "key, secret, token, password; but token COUNTS must stay readable")
 check("redact cleans key-like strings and emails in text", lambda: T.redact({"text": "mail a@b.example key sk-FAKE-abc12345 ok"}) == {"text": "mail [email] key [REDACTED] ok"}, "mask inside values too")
 check("total_ms and slowest", lambda: mk().total_ms() == 945 and mk().slowest() == "model" and T.Trace().total_ms() == 0 and T.Trace().slowest() is None, "945 ms; model is slowest")
 def _line():

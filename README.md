@@ -16,7 +16,9 @@ You have programmed in Python. You know roughly what an LLM, a token, an embeddi
 
 ## How a lesson works
 
-Each lesson has a `README.md` (the idea), a `lab/` (a small Python project with a `check.py` scorecard that starts red on purpose), `exercises.md`, `solutions.md` and a `solution/` folder with the reference solution of the lab. **The labs run offline**: `lab/fakellm.py` is a deterministic stand-in for a model. It shows engineering behaviour (retries, scoring, caching, cost), **not real model quality**. Each lab ends with an optional, unchecked "try it live" step.
+Each lesson has a `README.md` (the idea, a diagram, a worked example and an "In practice" story about what goes wrong in real products), a `lab/` (a small Python project with a `check.py` scorecard that starts red on purpose), `exercises.md`, `solutions.md` and a `solution/` folder with the reference solution of the lab. **The labs run offline**: `lab/fakellm.py` is a deterministic stand-in for a model. It shows engineering behaviour (retries, scoring, caching, cost), **not real model quality**. When you want a real model, do the four optional [live labs](live/README.md): the same code against a model on your own computer or an API.
+
+Teaching or revising? Every module has a [slide deck](slides/README.md) with speaker notes, built from the lessons.
 
 ```bash
 cd e01-foundations/01-from-ml-engineering-to-ai-engineering/lab
@@ -30,9 +32,9 @@ Python 3.11 or newer; no packages to install.
 | Module | Status |
 |---|---|
 | [E01 Foundations of AI products](e01-foundations/README.md) | done, awaiting review (4 lessons) |
-| [E02 Evaluation](e02-evaluation/README.md) | done, awaiting review (5 lessons) |
+| [E02 Evaluation](e02-evaluation/README.md) | done, awaiting review (6 lessons) |
 | [E03 Prompts and context](e03-prompts-and-context/README.md) | done, awaiting review (4 lessons) |
-| [E04 RAG and agents as products](e04-rag-and-agents/README.md) | done, awaiting review (5 lessons) |
+| [E04 RAG and agents as products](e04-rag-and-agents/README.md) | done, awaiting review (7 lessons) |
 | [E05 Finetuning decisions](e05-finetuning-decisions/README.md) | done, awaiting review (4 lessons) |
 | [E06 Dataset engineering](e06-dataset-engineering/README.md) | done, awaiting review (4 lessons) |
 | [E07 Inference and cost](e07-inference-and-cost/README.md) | done, awaiting review (4 lessons) |
@@ -43,18 +45,20 @@ Planning and generation prompts live in the sibling `Agentic_Engineering` worksp
 
 ## Status and honest limits
 
-All 8 modules (34 lessons) and the capstone are written and pass the validator ("done, awaiting review"). What that does and does not mean:
+All 8 modules (37 lessons) and the capstone are written and pass the validator ("done, awaiting review"). What that does and does not mean:
 
-- **Tested on Windows only** (Python 3.14). Not yet run on Linux or macOS, and the standard-library-only labs have not been tried by a learner.
+- **Tested by machine, not by learners.** Every push runs all labs on Linux and Windows with Python 3.11 and 3.14 (see the Actions tab). Not run on macOS. No learner has tried the course yet.
 - **The model is a fake.** `fakellm` shows engineering behaviour (retries, scoring, caching, cost) and says nothing about real model quality. The finetuning and inference-optimisation labs are arithmetic and data-preparation exercises with simplified formulas, not training runs or benchmarks.
+- **The live labs were tested against a stand-in server**, not against a real model.
+- **Stories and labels are teaching examples.** The "In practice" stories are invented to show a kind of failure; they are not reports of real incidents.
 - **Time estimates** are the author's guesses.
 - **Further-reading links** returned a page on 2026-12-25; their contents were not re-read in full. No vendor documentation was used, and no prices are quoted.
-- **The reading companion** (Chip Huyen's book) was described from the author's page; its table of contents was not verified, so lessons are not mapped to its chapters.
+- **The reading companion** (Chip Huyen's book) is matched to modules by its public table of contents; its text was not read for this course. See [REFERENCES.md](REFERENCES.md).
 - Walkthrough numbers were recomputed against the lab checks, but the walkthroughs themselves are illustrative.
 
 ## Maintainers
 
-`python tools/validate_course.py` checks every lab: the starter must fail with the documented score, the reference solution must pass, relative links must resolve and no key-like string may be committed.
+`python tools/validate_course.py` checks every lab: the starter must fail with the documented score, the reference solution must pass, relative links must resolve and no key-like string may be committed. Add `--links` to open the external links too. `python live/test_live.py` tests the live labs without a model. After changing a lesson, run `python tools/build_slides.py`; CI fails if a deck is out of date.
 
 ## Licence
 

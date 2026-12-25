@@ -35,6 +35,31 @@ Events for answer a1: down, regenerate. For a2: up, copy. For a3: edit.
 3. Its prompt contains `mail me at jo@x.example`: flagged for privacy review; **you** redact it before it joins the golden set.
 4. Satisfaction over explicit votes: 1 up, 1 down: 0.5. With only 2 votes that number means very little.
 
+## In practice: the copy button that lied
+
+```mermaid
+flowchart LR
+  U["User reactions"] --> E["Explicit: thumbs"]
+  U --> I["Implicit: copy, edit, retry, leave"]
+  E & I --> S["Score per answer"]
+  S --> R["Review the worst AND a random sample"]
+  R --> P["Remove personal data"]
+  P --> G["Golden set, tuning half"]
+  P --> H["Golden set, held-out half"]
+```
+
+**A failure worth knowing (illustrative).** "Copy" counts as praise, and the copy rate doubles after a release. The new answers contained broken code, and users were copying it into a search engine to find out what was wrong. **An implicit signal is a guess about intent.** Test the guess: take 30 copied answers and 30 that were not copied, read them, and see whether copied ones really are better.
+
+**Edits are the best gift.** When a user corrects a draft before sending it, you receive the wrong answer and the right one together. The *size* of the edit is a useful score. With permission, such pairs become test cases and later training examples.
+
+**Silence is not approval.** If 1% of users vote, 99% said nothing, and people who are annoyed or delighted vote more. That is why the random sample in the diagram matters: it is the only part that can estimate overall quality.
+
+**Do not train on applause.** Users like answers that are confident, long and agreeable. A product tuned only for thumbs-up can learn to flatter. Keep correctness checks that no user can vote on.
+
+**Ask better questions.** A thumbs-down with three quick reasons (wrong, incomplete, not what I asked) is worth far more than one without. Ask right after the answer, make it one tap, and show users that something changed because of it.
+
+**Before you ship, ask:** Have we checked what each signal really means? Do we read random answers as well as complaints? Did users agree to this use of their text?
+
 ## Common mistakes
 
 - Treating the vote rate as the quality rate.

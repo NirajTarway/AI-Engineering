@@ -39,7 +39,7 @@ def load(name):
 P = load("prompts")
 T = lambda v=1, t="Notes: {notes}\nQ: {question}": P.PromptTemplate("answer", v, t)
 check("variables finds the holes", lambda: T().variables() == {"notes", "question"}, "regex for {name}")
-check("render fills in values", lambda: T().render(notes="n", question="q") == "Notes: n\nQ: q", "replace each {name}")
+check("render fills in values, and never inside a value", lambda: T().render(notes="n", question="q") == "Notes: n\nQ: q" and T().render(notes="see {question}", question="q") == "Notes: see {question}\nQ: q", "replace each {name} in ONE pass over the template")
 def _raises(exc, fn):
     try:
         fn()

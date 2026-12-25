@@ -31,6 +31,28 @@ Treat a prompt like a database migration or a config file: it has a name, a vers
 4. Rendering with `question` only raises `KeyError: missing notes`. Rendering with an extra `tone=` raises `ValueError`.
 5. Every logged call carries `answer@2#c01d77aa`. When the metrics change, you know which prompt to compare with which.
 
+## In practice: the note that rewrote the prompt
+
+```mermaid
+flowchart LR
+  T["Template v2 with holes"] --> R["Strict render, one pass"]
+  V["Values"] --> R
+  R -->|missing or extra| E["Error"]
+  R -->|ok| P["Prompt text"]
+  P --> M["Model"]
+  T --> F["Fingerprint"]
+  F --> L["Log line for this call"]
+  M --> L
+```
+
+**A failure worth knowing (this one was in this lesson).** The first version of this lab's reference solution filled the holes one after another with `replace`. If a *note* happened to contain the text `{question}`, the user's question was pasted into the middle of the note as well. With several values, one user's text could pull in another value it should never see. The fix is to fill every hole in a **single pass** over the template, so inserted text is never scanned again. The lab now checks for this. It is the same mistake as SQL injection: treating data as a template.
+
+**What belongs to a version.** The text is only part of it. The model name, temperature, token limit, tool list and output schema change behaviour just as much. Version them together as one configuration, or "prompt v7" will mean two different things on two days.
+
+**Roll back is a feature.** Because versions never change, undoing a bad prompt is one setting: point back to the previous number. Practise it once before you need it.
+
+**Before you ship, ask:** Can we tell which exact text produced a given answer last Tuesday? How long does a rollback take? What happens when user text contains curly braces?
+
 ## Common mistakes
 
 - Building prompts with string concatenation in many places.
@@ -68,4 +90,4 @@ Checked on 2026-12-25 (links opened and returned a page; contents not re-read in
 See also: [AI Odyssey: prompt engineering basics](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/16-prompt-rag/01-prompt-engineering-basics)
 
 ---
-Previous: [E02-05 Evaluating a whole application](../../e02-evaluation/05-evaluating-a-whole-application/README.md) · Module: [E03 Prompts and context](../README.md) · Next: [E03-02 Prompt patterns that matter](../02-prompt-patterns-that-matter/README.md)
+Previous: [E02-06 Error analysis and validating a judge](../../e02-evaluation/06-error-analysis/README.md) · Module: [E03 Prompts and context](../README.md) · Next: [E03-02 Prompt patterns that matter](../02-prompt-patterns-that-matter/README.md)

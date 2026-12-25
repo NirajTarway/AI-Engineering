@@ -33,6 +33,27 @@ Ranked ids for a query: `[c7, c2, c9, c1]`; relevant: `{c2, c1}`.
 4. Over three questions with RR 0.5, 1.0 and 0: MRR = 0.5.
 5. The question with RR 0 is a failure: **You** open it and find the passage was split across two chunks. Fix chunking, re-measure.
 
+## In practice: the perfect score on easy questions
+
+```mermaid
+flowchart TD
+  W["Wrong answer"] --> R{"Was the right chunk in the top k?"}
+  R -->|no| I{"Is it in the index at all?"}
+  I -->|no| A["Ingestion or chunking problem"]
+  I -->|yes| B["Ranking problem: query, blend, re-rank"]
+  R -->|yes| G["Generation problem: prompt, order, model"]
+```
+
+**A failure worth knowing (illustrative).** A team writes test questions by reading each document and asking about it. Recall@5 is 0.97. Real users score 0.61. The test questions reused the documents' own words, while users say "money back" where the policy says "refund". Take questions from real logs, or have someone write them who has **not** seen the documents.
+
+**The diagram is the most useful tool in this module.** Take 20 wrong answers and sort each into one of the three boxes. The biggest box tells you what to work on. Teams that skip this step usually rewrite the prompt for a ranking problem.
+
+**Recall has a hidden assumption.** It treats every relevant chunk as equally needed. A question such as "compare the two plans" needs *both* chunks, so recall of 0.5 means failure. "What are your hours?" may be answered by any of three chunks, so 0.33 is a success. For the second kind, count "at least one relevant chunk in the top k" (the **hit rate**) instead.
+
+**Unlabelled is not the same as irrelevant.** If your system finds a good chunk that nobody labelled, precision drops unfairly. Review the top results that count as wrong now and then, and extend the labels.
+
+**Before you ship, ask:** Where did the test questions come from? Which box do most failures fall in? Does this question need all the chunks, or any one of them?
+
 ## Common mistakes
 
 - Judging retrieval only by the final answer.

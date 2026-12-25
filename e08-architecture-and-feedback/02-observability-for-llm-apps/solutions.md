@@ -13,6 +13,7 @@ import math
 import re
 
 SENSITIVE = ("key", "secret", "token", "password")
+SAFE = {"tokens", "input_tokens", "output_tokens"}  # counts we need, although "token" is in the name
 
 
 def make_span(name, start, end, **attrs):
@@ -29,7 +30,8 @@ def _clean(value):
 def redact(attrs):
     out = {}
     for k, v in attrs.items():
-        out[k] = "[REDACTED]" if any(s in k.lower() for s in SENSITIVE) else _clean(v)
+        hide = k.lower() not in SAFE and any(s in k.lower() for s in SENSITIVE)
+        out[k] = "[REDACTED]" if hide else _clean(v)
     return out
 
 

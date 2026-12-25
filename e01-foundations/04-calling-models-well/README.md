@@ -36,6 +36,35 @@ The model overloads twice, then answers.
 
 In the lab, waiting is recorded in a list instead of really sleeping, so the check runs instantly.
 
+## In practice: the retry storm
+
+```mermaid
+sequenceDiagram
+  participant App
+  participant Model
+  App->>Model: request
+  Model-->>App: overloaded
+  Note over App: wait 1 s plus a random bit
+  App->>Model: retry 1
+  Model-->>App: overloaded
+  Note over App: wait 2 s plus a random bit
+  App->>Model: retry 2
+  Model-->>App: malformed JSON
+  App->>Model: one repair call with the error
+  Model-->>App: valid JSON
+  Note over App: validate, then use
+```
+
+**A failure worth knowing (illustrative).** A provider has a ten-second hiccup. Two thousand clients fail together, all wait exactly one second, and all retry together. The provider falls over again. The fix is **jitter**: add a random part to each wait so the retries spread out. The lab leaves jitter out to stay repeatable; production code should not.
+
+**Count the worst case.** Retries multiply. With 3 retries on the first call and 3 more on the repair call, one user request can become 8 model calls. Set a **deadline** for the whole request as well as a retry limit, or a user waits a minute for an answer they gave up on.
+
+**Timeouts can hide success.** If a call times out, the work may still have been done. Repeating a question is harmless; repeating "send the refund" is not. Anything with a side effect needs an idempotency key (lesson [E04-07](../../e04-rag-and-agents/07-tools-that-are-hard-to-misuse/README.md)).
+
+**Valid is not the same as true.** `{"label": "negative", "confidence": 0.9}` passes every check in the lab, yet the 0.9 is only text the model wrote. Do not treat a self-reported confidence as a probability until you have compared it with real accuracy.
+
+**Before you ship, ask:** What is the largest number of calls one request can cause? Is there a total deadline? Which errors do we never retry?
+
 ## Common mistakes
 
 - Retrying forever.

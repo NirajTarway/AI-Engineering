@@ -40,6 +40,30 @@ A 7-billion-parameter model in 16-bit: `7e9 * 2 / 1e9 = 14` GB of weights.
 
 This is why a single machine can adapt a model it could never fully train. (Numbers here are teaching estimates, not measurements.)
 
+## In practice: the training run that died at step one
+
+```mermaid
+flowchart LR
+  subgraph Full["Full finetuning"]
+    W1["Weights 14 GB"] --> S1["Gradients and optimiser 84 GB"]
+  end
+  subgraph LoRA["Low-rank adapter"]
+    W2["Frozen weights 14 GB"] --> S2["Adapter training state 0.05 GB"]
+  end
+  S1 --> X["plus activations"]
+  S2 --> X
+```
+
+**A failure worth knowing (illustrative).** The estimate says 14.05 GB, the card has 16 GB, and training runs out of memory on the first step. The estimate left out **activations**: intermediate results kept for the backward pass. They grow with batch size and sequence length, not with the number of trainable parameters, so an adapter does not remove them. If you are close to the limit, shorten sequences or shrink the batch first.
+
+**Where "12 bytes" comes from.** One common set-up keeps, for each trainable parameter, a 4-byte gradient and two 4-byte running averages for the Adam optimiser: `4 + 4 + 4 = 12`. Other set-ups differ, which is why the lab takes it as an argument.
+
+**One adapter per task.** The base model stays unchanged, so you can keep one copy in memory and many small adapters beside it, one per customer or task. A rank-8 adapter for the walkthrough's matrix is 65,536 numbers, about 131 kB at 2 bytes each, against 34 MB for the matrix.
+
+**Rank is an experiment.** Try a small rank, double it, and stop when the validation score stops improving. More rank also gives the model more room to memorise a small dataset.
+
+**Before you ship, ask:** Did we leave room for activations? What sequence length did we assume? Is the adapter stored with the exact name and version of its base model?
+
 ## Common mistakes
 
 - Believing an adapter teaches the model new facts reliably.

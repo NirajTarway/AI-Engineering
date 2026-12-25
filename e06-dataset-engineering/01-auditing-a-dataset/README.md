@@ -34,6 +34,27 @@ Ten rows: two are blank, one text appears three times, labels are `ok` x 9 and `
 4. Length: one row has 2,000 characters among rows of about 40: outlier.
 5. Issues list: `empty rows`, `duplicates`, `length outliers`. **You** fix these before anything else.
 
+## In practice: the label that meant two things
+
+```mermaid
+flowchart LR
+  D["Dataset"] --> A["Automatic audit: empty, duplicate, balance, length"]
+  D --> H["Human audit: read 50 random rows"]
+  A & H --> I["Issue list with counts"]
+  I --> F["Fix, record what changed"]
+  F --> D
+```
+
+**A failure worth knowing (illustrative).** An audit is clean: no blanks, no duplicates, balanced labels. The model still confuses `billing` and `refund`. Reading 50 rows takes twenty minutes and shows why: until March, one team filed refunds under `billing`. No statistic in this lab can see that. **Counting finds broken rows; reading finds broken meaning.** Do both.
+
+**A blind spot in the outlier rule.** With `n` rows, no value can lie more than `(n - 1) / sqrt(n)` population standard deviations from the mean. For 5 rows that is 1.79, so a limit of `z = 2` can *never* flag anything, however absurd the row. For 10 rows it is 2.85. One enormous row also inflates the standard deviation and can hide a second one. On small or skewed data, sort by length and look at both ends.
+
+**Ask who is missing.** Balance over labels says nothing about balance over people. Count rows by language, region, device and date. A dataset collected in one week in December is a dataset about December.
+
+**Write down what you learn.** A short data card (where the rows came from, when, who labelled them, known gaps, what they may be used for) saves the next person from rediscovering it, and the next person is often you.
+
+**Before you ship, ask:** Who read a random sample, and what surprised them? Did a label change meaning over time? Which users are not in here?
+
 ## Common mistakes
 
 - Starting to train or evaluate before looking at the data.

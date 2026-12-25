@@ -33,6 +33,30 @@ A request produces three spans: `retrieve` (0 to 40 ms), `model` (40 to 940 ms, 
 3. The trace is written as one JSON line.
 4. Over 20 traces: 1 had an error (error rate 0.05); p95 total time is 2,100 ms; mean tokens 280. **You** compare them with the SLO and the cost model.
 
+## In practice: the log that hid its own numbers
+
+```mermaid
+flowchart LR
+  U["User question"] --> T["Trace id"]
+  T --> A["Span: retrieve"]
+  T --> B["Span: model, with prompt version and tokens"]
+  T --> C["Span: guard"]
+  A & B & C --> R["Redact"]
+  R --> L["One log line"]
+  L --> D["Dashboard: errors, p95, tokens"]
+  L --> S["Weekly sample read by a person"]
+```
+
+**A failure worth knowing (this one was in this lesson).** The first version of this lab's `redact` hid every attribute whose name *contains* `token`, so that API tokens never reach the log. It also hid `tokens: 300`, the count that the cost dashboard needs, and every logged line said `[REDACTED]`. The lab now allows a short, explicit list of safe names. The general rule: **hide by default, then allow named exceptions**, and test both that secrets disappear *and* that the numbers you need survive.
+
+**Redaction by pattern always leaks something.** The lab finds email addresses and one style of key. It misses phone numbers, addresses, names, and keys in other formats. The safest personal data is the data you never logged: store lengths, ids and versions by default, and keep full text only for a sample, for a short time, with restricted access.
+
+**Healthy systems can give bad answers.** Every request returned in 900 ms with no errors, and the answers were wrong. Ordinary monitoring cannot see that. Add quality signals: abstention rate, share of answers without citations, average answer length, and a judge's score on a daily sample. A sudden change in *answer length* is a cheap and surprisingly good alarm.
+
+**Keep all the failures.** When you store only a sample, keep every error, every thumbs-down and every slow request, plus a random slice of normal traffic so that you know what normal looks like.
+
+**Before you ship, ask:** Can we find one user's bad answer from yesterday in five minutes? What sensitive data could still slip through? Which chart would move if answers got worse but not slower?
+
 ## Common mistakes
 
 - Logging whole prompts with user data.

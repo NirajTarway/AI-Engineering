@@ -30,9 +30,35 @@ Task: `What is 6 times 7?` Tools: `calc`.
 
 1. Model replies `ACTION: calc | 6*7`.
 2. The loop parses it, calls `calc('6*7')`, gets `42`, adds `calc(6*7) -> 42` to the history.
-3. Model replies `FINAL: 42`. The loop returns `{status: done, answer: 42, steps: 1}`.
+3. Model replies `FINAL: 42`. The loop returns status `done`, answer `42` and a trace with one step.
 4. If instead the model says `ACTION: delete | everything`, `delete` is not in the allowlist: the observation is `error: unknown tool delete` and **nothing runs**.
 5. If the model keeps calling tools, after 5 steps the loop stops with `step_limit`.
+
+## In practice: the agent that a script could replace
+
+```mermaid
+flowchart TD
+  T["Task and memory"] --> M["Model chooses"]
+  M -->|FINAL| D["Done"]
+  M -->|ACTION| A{"Tool on the allowlist?"}
+  A -->|no| E["Observation: error"]
+  A -->|yes| X["Run the tool"]
+  X --> O["Observation"]
+  E --> L{"Steps left?"}
+  O --> L
+  L -->|yes| T
+  L -->|no| S["Stop: step_limit"]
+```
+
+**A failure worth knowing (illustrative).** A team builds an agent to handle address changes. It works in 90% of runs. Its trace always shows the same three calls in the same order: find the customer, check the address, save. A fixed three-step script does the same job every time, for a fraction of the cost. **If you can draw the flowchart, write the flowchart.** Use an agent when the steps really depend on what is found along the way.
+
+**Why long tasks are hard.** If each step succeeds 95% of the time, a 10-step task succeeds `0.95 ** 10 = 60%` of the time. You improve this with fewer steps, better tools, and checks that let the agent notice and repair a mistake. A cleverer prompt alone rarely does it.
+
+**The observation is a prompt.** `error: 400` teaches the model nothing. `error: date must be YYYY-MM-DD, got 5 March` usually gets fixed on the next step. Write tool errors for the reader who will act on them, and shorten huge outputs before they flood the context.
+
+**Three kinds of memory.** *Working memory* is the current context. *Long-term memory* is stored notes that you retrieve, much like RAG. What the model learned in training is the third, and you cannot edit it. Text stored in long-term memory can carry an injection into every later session, so treat it as untrusted.
+
+**Before you ship, ask:** Could a fixed workflow do this? What is the success rate at the *longest* real task? What does the agent see when a tool fails?
 
 ## Common mistakes
 

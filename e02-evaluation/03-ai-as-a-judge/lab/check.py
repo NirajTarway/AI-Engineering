@@ -53,7 +53,15 @@ def _noscore():
     return False
 check("parse_score raises when there is no score", _noscore, "ValueError")
 check("judge_score returns the parsed score and shows the rubric", lambda: (lambda m: J.judge_score(m, "q?", "ans", "RUBRIC-TEXT") == 4 and "RUBRIC-TEXT" in m.calls[0])(FakeModel(default="Score: 4")), "include the rubric in the prompt")
-check("pairwise reads the verdict letter", lambda: J.pairwise(FAIR, "q", "short", "a much longer answer") == "A" and J.pairwise(FAIR, "q", "a much longer answer", "short") == "B", "prompt lines: Answer A: ... / Answer B: ...")
+def _strict():
+    if [J.pairwise(FakeModel(default=r), "q", "x", "y") for r in ("B", "b.", "Answer B")] != ["B", "B", "B"]:
+        return False
+    try:
+        J.pairwise(FakeModel(default="Answer B is better"), "q", "x", "y")
+    except ValueError:
+        return True
+    return False
+check("pairwise reads the verdict letter, and refuses to guess", lambda: _strict() and J.pairwise(FAIR, "q", "short", "a much longer answer") == "A" and J.pairwise(FAIR, "q", "a much longer answer", "short") == "B", "prompt lines: Answer A: ... / Answer B: ...; the word 'Answer' also starts with A")
 check("pairwise_debiased accepts a consistent winner", lambda: J.pairwise_debiased(FAIR, "q", "short", "a much longer answer") == "a" and J.pairwise_debiased(FAIR, "q", "a much longer answer", "short") == "b", "both orders must agree")
 check("pairwise_debiased calls a biased judge a tie", lambda: J.pairwise_debiased(BIASED, "q", "x", "yy") == "tie", "always-A contradicts itself after the swap")
 check("position_bias: 1.0 for always-A, 0.0 for fair", lambda: J.position_bias(BIASED, "q", [("a", "bb"), ("cc", "d")]) == 1.0 and J.position_bias(FAIR, "q", [("a", "bb"), ("cc", "d")]) == 0.0 and J.position_bias(FAIR, "q", []) == 0.0, "same slot both times counts as bias")

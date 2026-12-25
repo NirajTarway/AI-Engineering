@@ -35,6 +35,28 @@ Ten measured latencies (ms): 900, 950, 1000, 1000, 1100, 1150, 1200, 1300, 1400,
 4. SLO 'p95 <= 3,000 ms' fails, though the mean says 1.9 s.
 5. A streamed answer with TTFT 400 ms and 200 tokens in 4,400 ms total decodes at `200 / 4.0 = 50` tokens per second.
 
+## In practice: the dashboard that said everything was fine
+
+```mermaid
+flowchart LR
+  A["Request sent"] --> B["Queue"] --> C["Prompt read"] --> D["First token"] --> E["More tokens"] --> F["Done"]
+  A -. "time to first token" .-> D
+  D -. "decode time" .-> F
+  A -. "total latency" .-> F
+```
+
+**A failure worth knowing (illustrative).** The model's p95 is 2 seconds and users complain about 10. The timer sat around the model call only. Each answer needed a rewrite, a retrieval, a model call and a judge, one after another, plus a queue at busy times. Measure from the user's click to the first useful word, and time each part inside that.
+
+**Tails add up.** If one page needs 5 independent calls and each is slow 5% of the time, the chance that at least one is slow is `1 - 0.95 ** 5 = 23%`. A rare problem per call becomes a common problem per page. Run calls in parallel where you can, and set a deadline for optional ones.
+
+**Small samples cannot see the tail.** With 10 measurements, nearest-rank p95 *is* the maximum, as the walkthrough shows. For p99 to mean anything you need several hundred requests. Averaging the p95 of ten servers does not give the overall p95 either; combine the raw values.
+
+**Four ways to feel faster.** Stream the answer. Ask for shorter answers, since output tokens dominate the time. Do independent work in parallel. Show real progress ("searching 3 policies"), because a wait that explains itself feels shorter.
+
+**Streaming has a cost.** Once words are on the screen you cannot unsay them. An output guard must check pieces as they arrive or hold back a short buffer.
+
+**Before you ship, ask:** Where does the timer start and stop? How many samples are behind that p99? What does the user see during the first second?
+
 ## Common mistakes
 
 - Reporting only the mean.

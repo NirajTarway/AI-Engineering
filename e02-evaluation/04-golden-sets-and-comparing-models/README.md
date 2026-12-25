@@ -13,7 +13,7 @@ Choosing between two prompts or models is the decision you make most often. A sm
 
 ## Intuition
 
-A golden set is your reusable exam: real inputs, each with an agreed good answer or a check, balanced across the kinds of input you care about. Comparing two models is a paired contest on the same exam. Only the questions where they **disagree** tell you anything, and with few disagreements even a '9 to 1' result can be a coin flip.
+A golden set is your reusable exam: real inputs, each with an agreed good answer or a check, balanced across the kinds of input you care about. Comparing two models is a paired contest on the same exam. Only the questions where they **disagree** tell you anything, and with few disagreements even a '3 to 1' result can be luck (p = 0.63).
 
 ## Concepts
 
@@ -34,6 +34,28 @@ Model A passes 9 cases that model B fails; B passes 1 that A fails; both agree o
 4. Now suppose A wins 6 and B wins 4: p = 0.75. No claim possible; collect more cases.
 
 The lab builds each step.
+
+## In practice: the winner of a very small contest
+
+```mermaid
+flowchart LR
+  G["Golden set: same cases for both"] --> A["Model A"]
+  G --> B["Model B"]
+  A & B --> D{"Do they disagree on the case?"}
+  D -->|no| I["Says nothing about which is better"]
+  D -->|yes| S["Count wins, then the sign test"]
+  S --> V["Better, worse or not enough evidence"]
+```
+
+**A failure worth knowing (illustrative).** A team tries 20 prompt variants on one golden set, picks the best and quotes its p-value of 0.04. With 20 tries at a 0.05 threshold you *expect* about one "significant" result even if every variant is identical: the chance of at least one is `1 - 0.95 ** 20 = 64%`. Choose on one set, then confirm the single winner on cases you have not used.
+
+**How many disagreements do you need?** With 5 decisive cases, even a 5-0 sweep gives p = 0.0625, which is not below 0.05. With 6, a 6-0 sweep gives 0.031. So if two models disagree on fewer than six cases, this test **cannot** declare a winner. Collect more cases instead of arguing.
+
+**No difference is a result.** If quality is a tie, choose the cheaper, faster or simpler model. But "we found no difference" on 30 cases does not prove there is none; it may mean that the set is too small to see it.
+
+**Keep the set alive.** Give it a version, record where each case came from, retire cases that every candidate passes, and add real failures each week. Keep a private portion that nobody tunes against.
+
+**Before you ship, ask:** How many variants did we try before this one won? How many cases were decisive? Does the set still look like last month's traffic?
 
 ## Common mistakes
 

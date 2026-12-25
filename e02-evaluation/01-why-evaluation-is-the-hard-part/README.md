@@ -35,6 +35,27 @@ You have 3 test cases and run each 4 times at temperature 0.7.
 
 A single run could have reported anything from 0.33 to 0.67. That spread is why you repeat runs before you believe a number.
 
+## In practice: the improvement that was only luck
+
+```mermaid
+flowchart LR
+  C["Case"] --> R1["Run 1"] & R2["Run 2"] & R3["Run 3"] & R4["Run 4"]
+  R1 & R2 & R3 & R4 --> V{"How many passed?"}
+  V -->|all| P["Consistent pass"]
+  V -->|some| F["Flaky: investigate"]
+  V -->|none| B["Broken: fix"]
+```
+
+**A failure worth knowing (illustrative).** A prompt change moves the score from 78% to 82% on 50 cases, and the team celebrates. Two days later the *unchanged* prompt scores 82% too. The change did nothing; the score simply wobbles.
+
+**How big is the wobble?** For a pass rate `p` on `n` independent cases, the standard error is `sqrt(p * (1 - p) / n)`. At p = 0.8 and n = 50 that is 0.057, so about plus or minus 11 points at 95% confidence. With 400 cases it is 0.02, about plus or minus 4 points. A 4-point gain on 50 cases tells you nothing by itself. Repeating a case measures *flakiness*; only more **different** cases narrow this interval.
+
+**Why "consistent pass" matters to users.** A case that passes 90% of the time sounds fine. A user who asks five such questions sees five good answers only `0.9 ** 5 = 59%` of the time.
+
+**Public benchmarks do not replace this.** They help you shortlist models. They do not contain your documents, your users or your failure costs, and their questions may have leaked into training data. Your own small set decides.
+
+**Before you ship, ask:** What is the interval around this number? Which cases are flaky, and why? Who wrote the cases, and do they look like real traffic?
+
 ## Common mistakes
 
 - Judging on one run of one prompt.

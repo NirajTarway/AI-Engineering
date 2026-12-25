@@ -35,6 +35,25 @@ You are building a prompt from a system message (20 tokens), three retrieved not
 
 The lab builds `fits`, `truncate_to_budget` and `softmax_with_temperature`.
 
+## In practice: the answer that stopped mid-sentence
+
+```mermaid
+flowchart LR
+  subgraph W["Context window: 1,000 tokens"]
+    S["System 20"] --- N["Notes 900"] --- Q["Question 30"] --- R["Reserve for the answer 200"]
+  end
+  W --> X["Total 1,150: over by 150"]
+  X --> Y["Drop the least useful note, never the question"]
+```
+
+**A failure worth knowing (illustrative).** A summariser works in testing and returns half a sentence in production. The long documents left only 40 tokens for the answer, so generation hit the limit and stopped. The text looked plausible, so nothing raised an error. Most chat APIs report *why* generation ended (often a `finish_reason` field, with a value such as `length`). Treat "stopped because of length" as a failure and never show it as a finished answer.
+
+**Sampling has more than one knob.** Temperature reshapes the whole distribution. **Top-k** keeps only the k likeliest tokens; **top-p** keeps the smallest set whose probabilities add up to p. With the probabilities 0.67, 0.24 and 0.09 from the walkthrough, top-p 0.9 keeps the first two (0.67 + 0.24 = 0.91) and the third can never be chosen. Change one knob at a time, or you cannot say which one helped.
+
+**Languages do not cost the same.** Real tokenizers split some languages and code into many more tokens than English. Measure your own traffic with your provider's tokenizer before you promise a limit or a cost.
+
+**Before you ship, ask:** What happens when the input is ten times longer than usual? Do we check why generation stopped? Have we counted tokens for every language we support?
+
 ## Common mistakes
 
 - Counting characters or words as tokens and then hitting the limit.

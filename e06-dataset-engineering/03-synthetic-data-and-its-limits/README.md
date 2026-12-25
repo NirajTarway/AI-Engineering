@@ -30,9 +30,31 @@ Templates: `Where is my {item}?` and `Cancel my {item} order`. Slots: item = par
 
 1. Each template has one slot with 3 values: 6 examples.
 2. Distinct ratio: all 6 differ: 1.0.
-3. Add the template `Where is my {item}?` again: duplicates appear; distinct ratio falls to 0.67.
+3. Paste in the first template's three texts a second time, as a careless export might: 9 texts, 6 distinct, so the ratio falls to 0.67. (The lab's `generate` removes exact repeats itself, so repeating a *template* changes nothing.)
 4. Real evaluation set contains `where is my parcel?`: normalised, one synthetic row equals it. **Contamination** found: remove it from the synthetic set.
 5. The check returns the reasons so **you** can decide.
+
+## In practice: the ten thousand rows that were really six
+
+```mermaid
+flowchart LR
+  S["Real examples and gaps"] --> G["Generate"]
+  G --> F["Filter: valid, varied, not in the test set"]
+  F --> H["A person reviews a sample"]
+  H -->|rejects| G
+  H -->|accepts| M["Mix with real data"]
+  M --> E["Evaluate on REAL held-out data only"]
+```
+
+**A failure worth knowing (illustrative).** A team generates 10,000 questions from six templates and gets a distinct ratio of 1.0, because every order number is different. The model learns six sentences. The lab's `distinct_ratio` has this weakness: it counts different *strings*. Replace numbers and names with a placeholder before measuring, and the ratio falls to 0.0006.
+
+**Generated text is too tidy.** Real users write `wheres my stuff??`, mix languages and ask two things at once. If you generate with a model, give it real messages as seeds, ask for specific difficult kinds (angry, vague, misspelt, off-topic), and compare word counts and vocabulary with real traffic.
+
+**The question is easier than the answer.** Generating *inputs* is fairly safe, because a strange input is still an input. Generating *labels* is risky, because an error becomes a lesson. Where possible, create the answer first and write a question for it, or check the answer with code: run the SQL, evaluate the sum.
+
+**Do not feed a model its own output forever.** Research has found that training repeatedly on generated data makes models lose the rare cases of the original distribution. Keep a core of real data in every round, and tag every synthetic row so you can remove it later.
+
+**Before you ship, ask:** How varied is it once the names and numbers are removed? Who checked the labels? Can we tell synthetic rows from real ones a year from now?
 
 ## Common mistakes
 

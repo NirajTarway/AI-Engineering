@@ -34,6 +34,32 @@ Small model is cheap and fast, large is stronger. Limits: 200 tokens.
 4. An empty request is blocked with reason `empty`; no model is called.
 5. The model's answer contains a fake key `sk-FAKE-abc12345`: the output guard replaces the answer with `[blocked]`.
 
+## In practice: the fallback nobody noticed
+
+```mermaid
+flowchart LR
+  U["Request"] --> G["Input guard"]
+  G -->|blocked| B["Reason logged"]
+  G --> R{"Router"}
+  R --> S["Small model"]
+  R --> L["Large model"]
+  S -. "on error" .-> L
+  L -. "on error" .-> S
+  S & L --> O["Output guard"] --> A["Answer and a record of what happened"]
+```
+
+**A failure worth knowing (illustrative).** The large model's key expires on a Friday. Every request falls back to the small model, answers keep flowing, and no error reaches a user. Quality on contract questions drops, and it takes nine days to find out why. The fallback worked; the *alarm* was missing. Count fallbacks as a rate, and page someone when it leaves its normal range.
+
+**Rules match more than you think.** The lab's router looks for `legal` anywhere in the text, so `illegal parking` goes to the expensive model, and `contract` also matches `contractor`. Match whole words, and check what the router really does: sample 50 requests per route and read them.
+
+**Evaluate the router as a classifier.** It makes two kinds of mistake with different prices. Easy requests sent to the large model waste money. Hard requests sent to the small one lose quality. Measure both on labelled requests, and compare with the simplest alternative, which is sending everything to one model.
+
+**Stop calling a service that is down.** If the provider has failed 20 times in a row, trying again on each request only makes users wait. A **circuit breaker** stops calling for a minute, then lets a single test request through.
+
+**A gateway is a single point of failure.** Everything passes through it, so keep it small, run more than one copy, and decide whether a broken guard should block requests or let them pass. For safety checks the answer is usually to block.
+
+**Before you ship, ask:** What is the normal fallback rate, and who is told when it changes? What do 50 real requests per route look like? If a guard crashes, what happens?
+
 ## Common mistakes
 
 - Guards scattered through the application.

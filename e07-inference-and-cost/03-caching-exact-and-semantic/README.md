@@ -35,6 +35,32 @@ TTL 100, clock at 0.
 
 Semantic: stored `what is the refund policy`. Lookup `refund policy what is`: same words, similarity 1.0: hit. Lookup `how do I reset my password`: low similarity: miss. **You** pick the threshold by looking at real pairs.
 
+## In practice: the cache that answered the opposite question
+
+```mermaid
+flowchart TD
+  Q["Request"] --> P{"Personal or changing data?"}
+  P -->|yes| M["Call the model"]
+  P -->|no| E{"Exact key found and fresh?"}
+  E -->|yes| H["Return the stored answer"]
+  E -->|no| S{"Similar enough, threshold tested?"}
+  S -->|yes| H
+  S -->|no| M
+  M --> C["Check, then store with a TTL"]
+```
+
+**A failure worth knowing (illustrative).** A user asks "Can I cancel after dispatch?" and gets the cached answer to "Can I cancel **before** dispatch?". One word differs, the similarity is very high, and the meaning is the opposite. Negation, numbers, dates and names are exactly what similarity handles worst. Before trusting a semantic cache, build a list of *near misses* (before and after, with and without, 2025 and 2026) and find a threshold that rejects **all** of them. If none exists, do not use a semantic cache for that topic.
+
+**Try it on the lab's cache.** `dog bites man` and `man bites dog` have similarity 1.0 under the toy embedding, because it ignores word order. No threshold can separate them. Real embeddings are better and not immune.
+
+**A wrong answer is served many times.** Without a cache, one bad answer reaches one person. With a cache, it reaches everyone until it expires. Check answers before storing them, never store errors or "I don't know", and keep a way to delete an entry at once.
+
+**The key must include who may see it.** Add the customer or permission group to the key whenever the answer depends on it. A leak between customers through a cache is a security incident, not a performance bug.
+
+**Prompt caching is different.** Providers may reuse the *processing* of an identical opening, while the answer is still generated fresh. It carries no wrong-answer risk. It helps only if the shared text comes first and is identical to the letter; a timestamp on line one ruins it.
+
+**Before you ship, ask:** Which near misses did we test? How do we delete a bad entry now? Could two users ever share an entry they should not?
+
 ## Common mistakes
 
 - Caching with a threshold you never inspected.

@@ -9,6 +9,7 @@ Evaluation is the hardest and most valuable part of AI engineering. You will lea
 | [E02-03](03-ai-as-a-judge/README.md) | AI as a judge | 55 min |
 | [E02-04](04-golden-sets-and-comparing-models/README.md) | Golden sets and comparing models | 50 min |
 | [E02-05](05-evaluating-a-whole-application/README.md) | Evaluating a whole application | 50 min |
+| [E02-06](06-error-analysis/README.md) | Error analysis and validating a judge | 70 min |
 
 **AI Odyssey overlap (linked, not repeated):** [Evaluating LLM applications](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/16-prompt-rag/07-evaluating-llm-applications) in AI Odyssey introduces the metrics. Here you build the measuring tools and the release gate.
 

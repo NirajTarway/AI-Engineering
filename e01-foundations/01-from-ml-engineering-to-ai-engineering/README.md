@@ -37,6 +37,26 @@ Imagine a product that tags support messages as `positive`, `negative` or `neutr
 
 Notice what did *not* happen: nobody said 'the model is smart, so use it'. The lab asks you to build these steps as small functions.
 
+## In practice: the model that lost to a keyword list
+
+```mermaid
+flowchart LR
+  A["Real inputs with trusted labels"] --> B["Baseline: simplest rule"]
+  A --> C["Candidate: a model"]
+  B --> D{"Gain at least the margin you set first?"}
+  C --> D
+  D -->|yes| E["Ship the model, keep the baseline as fallback"]
+  D -->|no| F["Ship the rule, revisit when inputs change"]
+```
+
+**A failure worth knowing (illustrative).** A team replaces its keyword tagger with a model and reports 91% accuracy. Nobody re-measured the keyword list on the same messages. When someone does, it scores 90%, answers in under a millisecond and never times out. The model stays, because by then three other features depend on it. The mistake was not the model; it was that no one could say what it had to beat.
+
+**What the lab leaves out.** Accuracy treats all errors alike. Suppose 5% of messages are angry customers who are about to leave. A tagger that never says `negative` scores 95% and misses every one of them. When one class is rare or expensive, report the error rate **per class** and choose the margin on the class that matters.
+
+**A useful habit.** Keep the baseline running after launch. It is your fallback when the provider is down, and the day it catches up with the model is the day you can delete a cost.
+
+**Before you ship, ask:** What does the simplest rule score on this exact set? Which single error would hurt most, and how often does each candidate make it? Who chose the margin, and when?
+
 ## Common mistakes
 
 - Starting with the model and measuring nothing, so nobody knows if it helps.

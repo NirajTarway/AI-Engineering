@@ -27,10 +27,8 @@ class PromptTemplate:
         extra = values.keys() - need
         if extra:
             raise ValueError(f"unexpected: {sorted(extra)}")
-        out = self.text
-        for k, v in values.items():
-            out = out.replace("{" + k + "}", str(v))
-        return out
+        # one pass over the template, so text that was filled in is never scanned for holes
+        return re.sub(r"\{(\w+)\}", lambda m: str(values[m.group(1)]), self.text)
 
     def fingerprint(self):
         return hashlib.sha256(self.text.encode()).hexdigest()[:8]

@@ -34,6 +34,27 @@ Baseline overall is 0.90; the candidate is 0.89. Overall drop 0.01 is under the 
 
 The overall score alone would have let this release through.
 
+## In practice: the average that hid a language
+
+```mermaid
+flowchart LR
+  PR["Change to a prompt, model or index"] --> CI["Run the golden set"]
+  CI --> O{"Overall drop within limit?"}
+  O -->|no| STOP["Block, list the reasons"]
+  O -->|yes| S{"Every slice within limit?"}
+  S -->|no| STOP
+  S -->|yes| M["Merge"]
+  STOP --> H["A person fixes it or signs a waiver"]
+```
+
+**A failure worth knowing (illustrative).** Overall quality rises from 0.88 to 0.90 and the release goes out. Portuguese, 4% of traffic, fell from 0.86 to 0.55: `0.04 * 0.31 = 0.012`, about one point of the average, easily hidden by gains elsewhere. Users in one country saw the product break while the dashboard went up.
+
+**Thresholds must respect noise.** A slice of 20 cases moves 5 points when a *single* answer changes. A 0.05 slice limit on such a slice is one answer away from an alarm all the time, and people learn to ignore an alarm that always rings. Either make the slice bigger, or set its limit in *cases* ("no more than two new failures").
+
+**Evaluate the parts as well as the whole.** An end-to-end score tells you *that* something broke. Scores for retrieval, for the prompt given perfect context, and for the output format tell you *where*. A quick test: hand the model the correct passage directly. If the answer is still wrong, retrieval is not your problem.
+
+**Before you ship, ask:** Which slices would embarrass us, and are they in the report? How many cases does each have? When did the gate last block something, and was it right?
+
 ## Common mistakes
 
 - Gating only on the overall average.
@@ -71,4 +92,4 @@ Checked on 2026-12-25 (links opened and returned a page; contents not re-read in
 See also: [AI Odyssey: evaluating LLM applications](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/16-prompt-rag/07-evaluating-llm-applications) · [Agentic Engineering: M06-05 CI gates](https://github.com/NirajTarway/agentic-engineering/tree/main/m06-harnesses-loops/05-ci-gates)
 
 ---
-Previous: [E02-04 Golden sets and comparing models](../04-golden-sets-and-comparing-models/README.md) · Module: [E02 Evaluation](../README.md) · Next: [E03-01 Prompts as versioned artifacts](../../e03-prompts-and-context/01-prompts-as-versioned-artifacts/README.md)
+Previous: [E02-04 Golden sets and comparing models](../04-golden-sets-and-comparing-models/README.md) · Module: [E02 Evaluation](../README.md) · Next: [E02-06 Error analysis and validating a judge](../06-error-analysis/README.md)

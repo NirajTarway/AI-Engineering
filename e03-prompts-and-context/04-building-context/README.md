@@ -34,6 +34,29 @@ Budget 40 tokens. Chunks: A (score 0.9, 25 tokens), B (0.8, 20), C (0.7, 12), D 
 4. Order: best (A) first, second best (C) last; with two chunks that is simply A, C.
 5. Format as `[A] text` lines followed by the question, so the model can cite `[A]`.
 
+## In practice: the budget that forgot the labels
+
+```mermaid
+flowchart LR
+  R["Retrieved chunks"] --> D["Remove duplicates"]
+  D --> P["Pack by score within the budget"]
+  P --> O["Order: best first, second best last"]
+  O --> L["Label with ids"]
+  L --> C{"Count the FINAL prompt"}
+  C -->|fits| M["Model"]
+  C -->|too long| P
+```
+
+**A failure worth knowing (illustrative).** The packer respects a 3,000-token budget, and the request is still rejected as too long. The budget counted the chunk *text* but not the `[id]` labels, the separators, the instructions or the chat history. The lab has the same simplification: `pack_context` counts only text. In real code, count the **final assembled prompt** with the real tokenizer as the last step before sending.
+
+**Conversation is context too.** In a chat, history grows with every turn and quietly pushes out the documents. Common answers are to keep the last few turns whole, summarise older ones, and store lasting facts (a name, an order number) separately. A summary loses detail, so test the question that depends on something said ten turns ago.
+
+**Find the right budget by experiment.** Run the golden set at several sizes, for example 500, 1,000, 2,000 and 4,000 tokens, and plot quality against tokens. Many products find a point after which more context adds cost and no quality. That point is your budget.
+
+**Stable text first.** Put instructions that never change at the start and changing text at the end. It is easier to read, and some providers can reuse the work for an identical opening (E07-03).
+
+**Before you ship, ask:** Do we count the final prompt or only its parts? What gets dropped first when space runs out? Did extra context improve the score, or only the bill?
+
 ## Common mistakes
 
 - Filling the window just because it is there.
