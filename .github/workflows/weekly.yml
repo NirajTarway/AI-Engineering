@@ -32,6 +32,7 @@ jobs:
       matrix:
         include:
           - {lab: 02-rag-with-langchain, model: "qwen3:1.7b"}
+          - {lab: 02-rag-with-langchain, model: "qwen3:1.7b", method: json_schema}  # the other way to ask for the form
           - {lab: 03-agents-with-langchain, model: "qwen3:1.7b"}
           - {lab: 07-tracing-and-evaluating, model: "qwen3:1.7b"}
           - {lab: live_1_flaky, model: "qwen2.5:1.5b"}
@@ -45,6 +46,7 @@ jobs:
     env:
       LLM_MODEL: ${{ matrix.model }}
       LAB: ${{ matrix.lab }}
+      METHOD: ${{ matrix.method }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -60,11 +62,12 @@ jobs:
             cp "e10-frameworks-and-tools/$LAB/solution/"* "$RUNNER_TEMP/lab/"
             pip install -q -r "$RUNNER_TEMP/lab/requirements.txt"
             cd "$RUNNER_TEMP/lab"
+            if [ -n "$METHOD" ]; then sed -i "s/method=\"function_calling\"/method=\"$METHOD\"/" *.py; fi
             run=live.py
           fi
           timeout 1500 python -u "$run" 2>&1 | tee "$RUNNER_TEMP/live.txt" || echo "::warning::$run did not finish"
           python - <<'PY'  # a notice can be read without an account
           import os, pathlib
           text = pathlib.Path(os.environ["RUNNER_TEMP"], "live.txt").read_text(encoding="utf-8")[-3500:]
-          print(f"::notice title={os.environ['LAB']} with {os.environ['LLM_MODEL'].replace(':', ' ')}::" + text.replace("%", "%25").replace("\r", "").replace("\n", "%0A"))
+          print(f"::notice title={os.environ['LAB']} with {os.environ['LLM_MODEL'].replace(':', ' ')} {os.environ['METHOD']}::" + text.replace("%", "%25").replace("\r", "").replace("\n", "%0A"))
           PY
