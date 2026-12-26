@@ -6,6 +6,7 @@ on:
     - cron: "17 5 * * 1"
   workflow_dispatch:
   push:
+    branches: ["**"]  # not for tags
     paths: [.github/workflows/weekly.yml]
 permissions:
   contents: read
