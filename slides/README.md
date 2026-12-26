@@ -15,3 +15,4 @@ Download or clone the repository and open a file in a browser. Arrow keys move, 
 | E06: Dataset engineering | [e06-dataset-engineering.html](e06-dataset-engineering.html) | 46 |
 | E07: Inference and cost | [e07-inference-and-cost.html](e07-inference-and-cost.html) | 45 |
 | E08: Architecture and feedback | [e08-architecture-and-feedback.html](e08-architecture-and-feedback.html) | 46 |
+| E09: Deploy, operate, maintain | [e09-deploy-operate-maintain.html](e09-deploy-operate-maintain.html) | 79 |

@@ -15,6 +15,8 @@
   | 9 Inference optimization | E07 |
   | 10 Architecture and user feedback | E08 |
 
+  E09 (deploying, operating, maintaining) has no chapter of its own there; it draws on the operations sources below.
+
   The book goes much deeper on how models are trained, on language-modelling metrics, on public benchmarks and on inference hardware. Read it for those.
 - Chip Huyen, *Designing Machine Learning Systems* (O'Reilly, 2022), same page: the classic-ML side of production systems.
 
@@ -22,6 +24,13 @@
 
 - [AI Odyssey](https://github.com/NirajTarway/ai-odyssey): how the techniques work.
 - [Agentic Engineering](https://github.com/NirajTarway/agentic-engineering): building software with coding agents. See its [COVERAGE.md](https://github.com/NirajTarway/agentic-engineering/blob/main/COVERAGE.md) for the overlap audit that led to this course.
+
+## Operations sources (module E09)
+
+- Google's [SRE books](https://sre.google/books/), free to read online: canarying, overload, alerting on SLOs, error budgets, postmortems.
+- [The Twelve-Factor App](https://12factor.net/): configuration and logs of services.
+- [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework) and [OWASP GenAI Security Project](https://genai.owasp.org/): risk and attacks.
+- [A Survey of AIOps for Failure Management in the Era of Large Language Models](https://arxiv.org/abs/2406.11213).
 
 ## How this course compares with others
 

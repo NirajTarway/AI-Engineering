@@ -75,6 +75,8 @@ C = doc("COST.md")
 check("COST.md: assumptions, an estimate with numbers, a first optimisation", lambda: filled(C, ["Assumptions", "Monthly estimate", "First optimisation"]) and len(re.findall(r"\d+", C.split("## Monthly estimate")[-1].split("## First optimisation")[0])) >= 3 and "assum" in C.lower(), "show your arithmetic and label assumptions")
 V = doc("EVAL.md")
 check("EVAL.md: four sections, with a gate and a slice discussion", lambda: filled(V, ["Golden set", "Metrics and gate", "Slices", "Release decision"]) and "waive" in V.lower() and len(re.findall(r"\d", V.split("## Metrics and gate")[-1].split("## Slices")[0])) >= 1, "thresholds with numbers and who may waive")
+O = doc("OPS.md")
+check("OPS.md: release, rollout and way back, alerts, maintenance", lambda: filled(O, ["Release and health", "Rollout and way back", "Alerts", "Maintenance"]) and len(re.findall(r"\d+", O.split("## Rollout and way back")[-1].split("## Alerts")[0])) >= 2 and all(w in O.lower() for w in ["roll back", "alert", "owner"]), "copy OPS.template.md; the rollout needs numbers, every task an owner")
 
 passed, total = sum(RESULTS), len(RESULTS)
 print(f"\nScore: {passed}/{total}")

@@ -137,7 +137,7 @@
  ],
  "capstone": [
   0,
-  15
+  16
  ],
  "e02-evaluation/06-error-analysis": [
   0,
@@ -148,6 +148,34 @@
   8
  ],
  "e04-rag-and-agents/07-tools-that-are-hard-to-misuse": [
+  0,
+  8
+ ],
+ "e09-deploy-operate-maintain/01-from-code-to-a-running-service": [
+  0,
+  8
+ ],
+ "e09-deploy-operate-maintain/02-safe-rollouts": [
+  0,
+  8
+ ],
+ "e09-deploy-operate-maintain/03-capacity-and-overload": [
+  0,
+  8
+ ],
+ "e09-deploy-operate-maintain/04-slos-alerts-and-error-budgets": [
+  0,
+  8
+ ],
+ "e09-deploy-operate-maintain/05-aiops-and-incidents": [
+  0,
+  8
+ ],
+ "e09-deploy-operate-maintain/06-maintenance": [
+  0,
+  8
+ ],
+ "e09-deploy-operate-maintain/07-safety-privacy-and-records": [
   0,
   8
  ]

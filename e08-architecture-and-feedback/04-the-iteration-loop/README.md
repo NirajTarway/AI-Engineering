@@ -96,4 +96,4 @@ Checked on 2026-12-25 (links opened and returned a page; contents not re-read in
 See also: [AI Odyssey: monitoring, data drift and retraining](https://github.com/NirajTarway/ai-odyssey/tree/main/06-production/20-mlops/05-monitoring-data-drift-retraining) · [Agentic Engineering: M06-05 CI gates](https://github.com/NirajTarway/agentic-engineering/tree/main/m06-harnesses-loops/05-ci-gates)
 
 ---
-Previous: [E08-03 User feedback as data](../03-user-feedback-as-data/README.md) · Module: [E08 Architecture and feedback](../README.md) · Next: [Capstone Capstone: a document Q&A product, from brief to release gate](../../capstone/README.md)
+Previous: [E08-03 User feedback as data](../03-user-feedback-as-data/README.md) · Module: [E08 Architecture and feedback](../README.md) · Next: [E09-01 From code to a running service](../../e09-deploy-operate-maintain/01-from-code-to-a-running-service/README.md)

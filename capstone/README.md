@@ -3,9 +3,9 @@
 > **Learning objectives.** After this lesson you can:
 > - Build a small question-answering product over a set of notes: retrieve, answer with sources, or abstain.
 > - Evaluate it with a golden set and decide go or no-go with a gate.
-> - Write the product brief, architecture note, cost model and evaluation plan that a reviewer would ask for.
+> - Write the product brief, architecture note, cost model, evaluation plan and operations plan that a reviewer would ask for.
 >
-> **Prerequisites:** All modules E01 to E08 (you can use any of their lab solutions as a reference) · **Time:** about 240 minutes · **Tools:** Python 3.11+ and a terminal. No API key, no GPU, no money: the lab uses `fakellm`, a deterministic stand-in for a model.
+> **Prerequisites:** All modules E01 to E09 (you can use any of their lab solutions as a reference) · **Time:** about 240 minutes · **Tools:** Python 3.11+ and a terminal. No API key, no GPU, no money: the lab uses `fakellm`, a deterministic stand-in for a model.
 
 ## Why it matters
 
@@ -13,7 +13,7 @@ Each module taught one habit. A product needs them together: a brief with number
 
 ## Intuition
 
-Docsy answers questions about a small set of notes. It must answer only from the notes, say where the answer came from, and say 'I don't know' when the notes do not cover the question. You build the code (about 100 lines) and the four short documents. The checker runs your code on a golden set and reads your documents for the required sections and numbers. It cannot judge whether your reasoning is good: **you or a reviewer must**. Use the rubric in `solutions.md`.
+Docsy answers questions about a small set of notes. It must answer only from the notes, say where the answer came from, and say 'I don't know' when the notes do not cover the question. You build the code (about 100 lines) and the five short documents. The checker runs your code on a golden set and reads your documents for the required sections and numbers. It cannot judge whether your reasoning is good: **you or a reviewer must**. Use the rubric in `solutions.md`.
 
 ## Concepts
 
@@ -21,7 +21,7 @@ Docsy answers questions about a small set of notes. It must answer only from the
 - **Golden set:** eight cases, six answerable and two not. A case passes when an answerable question gets an answer containing the expected text, or an unanswerable one is refused.
 - **Metrics:** `pass_rate` (all cases), `answerable_rate`, `abstain_rate`, and the list of failing questions.
 - **Release decision:** a gate over those metrics with thresholds you set in the brief.
-- **Documents:** BRIEF (E01-03), ARCH (E08-01 to E08-04), COST (E07-04), EVAL (E02-05).
+- **Documents:** BRIEF (E01-03), ARCH (E08-01 to E08-04), COST (E07-04), EVAL (E02-05), OPS (E09).
 - **Honest limit:** the model is `fakellm`; passing here proves your engineering, not model quality.
 
 ## Walkthrough
@@ -30,7 +30,7 @@ Docsy answers questions about a small set of notes. It must answer only from the
 2. **You** write the brief first (success metrics with numbers), because the gate in step 5 uses them.
 3. **You** implement scoring and retrieval, then `answer`, running `python check.py` as you go.
 4. **You** implement `run_eval` and read its failures when a check says a metric is off.
-5. **You** implement `release_decision` and `monthly_cost`, then write ARCH, COST and EVAL using real numbers from your own runs.
+5. **You** implement `release_decision` and `monthly_cost`, then write ARCH, COST, EVAL and OPS using real numbers from your own runs.
 6. **You** run `python check.py` to 100%, then read your documents once as a sceptical reviewer and fix what a reviewer would catch.
 
 ## In practice: the capstone that passed and did not work
@@ -41,13 +41,13 @@ flowchart LR
   C --> E["run_eval on the golden set"]
   E --> G{"release_decision"}
   G -->|no-go| C
-  G -->|go| D["ARCH, COST, EVAL with real numbers"]
+  G -->|go| D["ARCH, COST, EVAL, OPS with real numbers"]
   D --> R["Reviewer with the rubric"]
   R -->|questions| B
   R -->|sign-off| S["Release"]
 ```
 
-**A failure worth knowing (try it yourself).** The reference Docsy passes all eight golden cases. Ask it "Can I send this back for my money?" and it answers "I don't know based on the notes", because retrieval matches words and that question shares none with the refund policy. The golden set was written by someone who had read the notes. Add five questions in the words of a customer who has not, and watch `answerable_rate` fall. That gap, not the 15/15, is the honest state of the product.
+**A failure worth knowing (try it yourself).** The reference Docsy passes all eight golden cases. Ask it "Can I send this back for my money?" and it answers "I don't know based on the notes", because retrieval matches words and that question shares none with the refund policy. The golden set was written by someone who had read the notes. Add five questions in the words of a customer who has not, and watch `answerable_rate` fall. That gap, not the 16/16, is the honest state of the product.
 
 **What a strong submission shows.** Thresholds dated before the results. At least one *no-go*, with what you changed because of it. Costs from your own token counts, including the abstentions that cost nothing. One known weakness, stated plainly, with how you would find out when it starts to matter.
 
@@ -79,7 +79,7 @@ Try breaking your product on purpose: change a note so an answer goes stale, add
 
 ## Try it
 
-- Lab: [lab/README.md](lab/README.md) (starter scores 0/15; your goal is 15/15)
+- Lab: [lab/README.md](lab/README.md) (starter scores 0/16; your goal is 16/16)
 - Exercises: [exercises.md](exercises.md) · Answers: [solutions.md](solutions.md)
 
 ## Further reading
@@ -92,4 +92,4 @@ Checked on 2026-12-25 (links opened and returned a page; contents not re-read in
 See also: [AI Odyssey: the RAG pipeline](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/16-prompt-rag/05-rag-pipeline)
 
 ---
-Previous: [E08-04 The iteration loop](../e08-architecture-and-feedback/04-the-iteration-loop/README.md) · Course home: [README](../README.md) · Next: the end of the course: well done
+Previous: [E09-07 Safety, privacy and records in operation](../e09-deploy-operate-maintain/07-safety-privacy-and-records/README.md) · Course home: [README](../README.md) · Next: the end of the course: well done

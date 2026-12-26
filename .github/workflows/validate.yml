@@ -23,3 +23,22 @@ jobs:
       - run: python tools/validate_course.py
       - run: python live/test_live.py
       - run: python tools/build_slides.py --check
+  container:  # E09-01: the published solution must build, run, answer and stop cleanly
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - run: |
+          cp -r e09-deploy-operate-maintain/01-from-code-to-a-running-service/lab "$RUNNER_TEMP/app"
+          cp e09-deploy-operate-maintain/01-from-code-to-a-running-service/solution/service.py "$RUNNER_TEMP/app/"
+          docker build -t docsy "$RUNNER_TEMP/app"
+          if docker run --rm docsy; then echo "::error::started without settings"; exit 1; fi
+          docker run -d --name docsy -p 8080:8080 -e LLM_MODEL=fake -e LLM_API_KEY=sk-FAKE-for-lab-only docsy
+          curl --silent --show-error --fail --retry 10 --retry-delay 1 --retry-all-errors http://127.0.0.1:8080/readyz
+          curl --silent --show-error --fail -d '{"question": "refund?"}' http://127.0.0.1:8080/ask | grep answer
+          test "$(docker exec docsy id -u)" = 10001
+          docker stop docsy
+          docker logs docsy | tee log.txt
+          grep "stopping" log.txt
+          ! grep "FAKE" log.txt
+          test "$(docker inspect -f '{{.State.ExitCode}}' docsy)" = 0

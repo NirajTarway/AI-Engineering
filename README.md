@@ -39,17 +39,19 @@ Python 3.11 or newer; no packages to install.
 | [E06 Dataset engineering](e06-dataset-engineering/README.md) | done, awaiting review (4 lessons) |
 | [E07 Inference and cost](e07-inference-and-cost/README.md) | done, awaiting review (4 lessons) |
 | [E08 Architecture and feedback](e08-architecture-and-feedback/README.md) | done, awaiting review (4 lessons) |
+| [E09 Deploy, operate, maintain](e09-deploy-operate-maintain/README.md) (LLMOps and AIOps) | done, awaiting review (7 lessons) |
 | [Capstone: a document Q&A product, from brief to release gate](capstone/README.md) | done, awaiting review |
 
 Planning and generation prompts live in the sibling `Agentic_Engineering` workspace (`Docs/ai-engineering/`).
 
 ## Status and honest limits
 
-All 8 modules (37 lessons) and the capstone are written and pass the validator ("done, awaiting review"). What that does and does not mean:
+All 9 modules (44 lessons) and the capstone are written and pass the validator ("done, awaiting review"). What that does and does not mean:
 
 - **Tested by machine, not by learners.** Every push runs all labs on Linux and Windows with Python 3.11 and 3.14 (see the Actions tab). Not run on macOS. No learner has tried the course yet.
 - **The model is a fake.** `fakellm` shows engineering behaviour (retries, scoring, caching, cost) and says nothing about real model quality. The finetuning and inference-optimisation labs are arithmetic and data-preparation exercises with simplified formulas, not training runs or benchmarks.
 - **The live labs were tested against a stand-in server**, not against a real model.
+- **Operations are taught as decisions, not as a platform.** E09 runs on your computer: no Kubernetes, no infrastructure as code, no cloud account. The container in E09-01 is built and run by the course workflow on Linux. It gives no legal advice.
 - **Stories and labels are teaching examples.** The "In practice" stories are invented to show a kind of failure; they are not reports of real incidents.
 - **Time estimates** are the author's guesses.
 - **Further-reading links** returned a page on 2026-12-25; their contents were not re-read in full. No vendor documentation was used, and no prices are quoted.
