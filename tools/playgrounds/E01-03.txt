@@ -4,6 +4,9 @@ CAPTION: A threshold of 0.85 and three pilot sizes. A pilot of 20 answers often 
 PREDICT: Your product is truly right in 80% of cases. How often does a pilot of 20 answers still reach 0.85? | And how often does a good product (0.90) fail the same pilot?
 NOTICE: A small pilot makes both mistakes: it lets weak products through and stops good ones. | A product exactly at the threshold gets a coin toss, whatever the size of the pilot. | Decide the size of the pilot from the mistake you fear, before you see the result.
 LIMIT: It assumes that pilot questions are like real ones. If they are easier, no pilot size helps.
+AXES: One axis is the true quality, the other is the size of the pilot, upwards the chance of "go". Turn the view until you look along the pilot sizes: where is the slope gentle, and where is it a cliff?
+FOUND: With 20 answers the chance of "go" climbs slowly, so wrong decisions happen on both sides. With 400 answers it is a cliff that stands exactly at the threshold.
+HIDES: The chance steps up and down a little between pilot sizes, because 85% of 30 answers is not a whole number. The view shows only sizes where it is.
 %% model
 def chance_of_go(quality, answers, threshold):
     """Chance that at least threshold x answers are right, if each is right with probability quality."""
@@ -25,3 +28,12 @@ def results():
     return ["True quality", "Pilot of 20", "Pilot of 100", "Pilot of 400"], [[f"{q:.2f}"] + [f"{chance_of_go(q, n, 0.85):.0%}" for n in (20, 100, 400)] for q in (0.75, 0.80, 0.85, 0.90, 0.95)]
 %% controls
 threshold=FloatSlider(min=0.7, max=0.95, step=0.05, value=0.85), pilot=IntSlider(min=10, max=200, step=10, value=20)
+%% view3d
+def view3d():
+    quality, sizes = np.linspace(0.6, 0.99, 40), np.arange(20, 401, 20)
+    steps = []
+    for t in (0.75, 0.80, 0.85, 0.90):
+        z = [[chance_of_go(float(q), int(n), t) for q in quality] for n in sizes]
+        steps.append((f"{t:.2f}", "How often the pilot says 'go'", [go.Surface(x=quality, y=sizes, z=z, colorscale=BLUES, cmin=0, cmax=1, colorbar={"title": "chance", "tickformat": ".0%", "len": 0.6},
+                      hovertemplate="true quality %{x:.0%}<br>%{y} answers<br>go: %{z:.0%}<extra></extra>")]))
+    return space(steps, "threshold", ({"title": "true quality", "tickformat": ".0%"}, {"title": "answers in the pilot"}, {"title": "chance of 'go'", "tickformat": ".0%", "range": [0, 1]}), start=2)

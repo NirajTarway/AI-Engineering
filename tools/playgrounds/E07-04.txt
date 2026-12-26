@@ -4,6 +4,9 @@ CAPTION: The small model is cheap, but its failures cost too. As soon as every f
 PREDICT: The small model costs a fifth and is right in 70% of cases, the large one in 92%. Which one is cheaper per right answer? | What changes if every wrong answer costs a support ticket?
 NOTICE: Without follow-up costs the small model wins easily, although it fails more often. | With follow-up costs the line turns around: most of the money is spent after the call. | So put the cost of a failure into the model before you optimise tokens.
 LIMIT: Invented costs. The share sent to the small model is random here; a good router keeps the hard questions away from it (E08-01).
+AXES: One axis is the share of requests for the small model, the other is the price of a wrong answer, upwards the cost of one right answer. The orange line marks the cheapest share for every price. Follow it from price 0 upwards: where does it jump?
+FOUND: With a random split, the cheapest choice is all or nothing. While wrong answers are nearly free, send everything to the small model. Above a certain price of a wrong answer, send nothing. Nothing in between is ever the cheapest.
+HIDES: A random split is the weakest router. One that recognises hard questions makes the middle worth it (E08-01).
 %% model
 def per_success(small_share, small_ok=0.70, large_ok=0.92, failure_cost=0.0, small=0.002, large=0.0105):
     """Money per right answer, including what a wrong answer costs afterwards."""
@@ -28,3 +31,17 @@ def results():
     return ["Sent to the small model", "Only the calls", "Plus 0.05 per wrong answer"], [[f"{s:.0%}", f"{per_success(s):.4f}", f"{per_success(s, failure_cost=0.05):.4f}"] for s in (0, 0.3, 0.6, 1)]
 %% controls
 small_share=FloatSlider(min=0, max=1, step=0.05, value=0.6), small_ok=FloatSlider(min=0.3, max=0.95, step=0.05, value=0.7), failure_cost=FloatSlider(min=0, max=0.2, step=0.01, value=0.05)
+%% view3d
+def view3d():
+    share, price = np.linspace(0, 1, 21), np.linspace(0, 0.1, 41)
+    s, f = np.meshgrid(share, price)
+    steps = []
+    for ok in (0.60, 0.70, 0.80):
+        z = per_success(s, ok, failure_cost=f)
+        best = z.argmin(axis=1)
+        fine = np.linspace(0, 0.1, 2001)
+        flip = fine[per_success(0, ok, failure_cost=fine) < per_success(1, ok, failure_cost=fine)].min()
+        surface = go.Surface(x=share, y=price, z=z, colorscale=BLUES, showscale=False, hovertemplate="small model %{x:.0%}<br>a wrong answer costs %{y:.3f}<br>one right answer: %{z:.4f}<extra></extra>")
+        line = go.Scatter3d(x=share[best], y=price, z=z[np.arange(len(price)), best] + 0.0004, mode="lines", line={"color": ORANGE, "width": 9}, name="cheapest share", hoverinfo="skip")
+        steps.append((f"{ok:.0%}", f"The cheapest share jumps from 100% to 0% when a wrong answer costs about {flip:.3f}", [surface, line]))
+    return space(steps, "the small model is right in", ({"title": "share for the small model", "tickformat": ".0%"}, {"title": "cost of a wrong answer"}, {"title": "cost of a right answer"}), start=1, camera=(-1.7, -1.9, 1.0))

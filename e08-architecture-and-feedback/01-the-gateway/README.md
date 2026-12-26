@@ -61,6 +61,24 @@ Small model is cheap and fast, large is stronger. Limits: 200 tokens.
 **Where this picture is wrong:** Simulated difficulty. The small model fails on hard questions, the large one much less.
 <!-- end results -->
 
+<!-- 3d: made by tools/build_playgrounds.py -->
+## In 3D
+
+[![A still image of the 3D view](images/view3d.png)](playground.ipynb)
+
+One axis is the share of requests for the small model, the other is how well the router recognises hard questions, upwards the right answers. The orange sheet is the quality you need. Look from above: how does the part above the sheet grow with a better signal?
+
+**Turn it yourself:** the last part of [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NirajTarway/ai-engineering/blob/main/e08-architecture-and-feedback/01-the-gateway/playground.ipynb) or of [playground.ipynb](playground.ipynb). This page can show only a still image.
+
+<details><summary>What there is to see</summary>
+
+A better signal is worth money: at the same quality you may send more to the small model. At both ends the signal does not matter, because there is nothing left to decide.
+
+**What this view hides:** The signal itself has a price: a router needs time, and somebody has to test it.
+
+</details>
+<!-- end 3d -->
+
 ## In practice: the fallback nobody noticed
 
 ```mermaid

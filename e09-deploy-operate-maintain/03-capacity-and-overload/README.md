@@ -62,6 +62,24 @@ The product gets 4 requests per second and an answer takes 5 seconds.
 **Where this picture is wrong:** Random arrivals and answer times (a standard queue model). Real traffic comes in bursts, which makes it worse.
 <!-- end results -->
 
+<!-- 3d: made by tools/build_playgrounds.py -->
+## In 3D
+
+[![A still image of the 3D view](images/view3d.png)](playground.ipynb)
+
+One axis is how busy the places are, the other is how many places share one queue, upwards the average waiting time. Turn the view until you look along the load: where does the ground stop being flat?
+
+**Turn it yourself:** the last part of [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NirajTarway/ai-engineering/blob/main/e09-deploy-operate-maintain/03-capacity-and-overload/playground.ipynb) or of [playground.ipynb](playground.ipynb). This page can show only a still image.
+
+<details><summary>What there is to see</summary>
+
+The ground is flat for a long time and then becomes a wall. More places move the wall to the right, but it is still there: with 16 places that are 95% busy, a 5-second answer waits another 5 seconds. Slower answers make the same wall higher.
+
+**What this view hides:** It is an average. The unlucky requests wait much longer (E07-01). And the formula assumes steady random traffic, not a rush. The view is cut off at 100 seconds. It uses a formula; the simulation above comes close to it.
+
+</details>
+<!-- end 3d -->
+
 ## In practice: the retries that kept the outage alive
 
 ```mermaid

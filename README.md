@@ -18,7 +18,7 @@ You have programmed in Python. You know roughly what an LLM, a token, an embeddi
 
 Every lesson has the same rhythm:
 
-1. **Look and play.** One picture opens the lesson. Its `playground.ipynb` asks you to predict something, then lets you move the sliders: in your editor, or in the browser with the *Open in Colab* badge.
+1. **Look and play.** One picture opens the lesson. Its `playground.ipynb` asks you to predict something, then lets you move the sliders (eight of them end with a 3D view that you can turn): in your editor, or in the browser with the *Open in Colab* badge.
 2. **Read.** The idea, a worked example with numbers, and what goes wrong in real products.
 3. **Build.** A lab that starts red and that you turn green.
 4. **Practise.** Exercises with worked solutions.
@@ -73,7 +73,7 @@ All 9 modules (44 lessons) and the capstone are written and pass the validator (
 
 `python tools/validate_course.py` checks every lab: the starter must fail with the documented score, the reference solution must pass, relative links must resolve and no key-like string may be committed. Add `--links` to open the external links too. `python live/test_live.py` tests the live labs without a model. After changing a lesson, run `python tools/build_slides.py`; CI fails if a deck is out of date.
 
-Pictures, playgrounds and real-data notebooks are built from `tools/playgrounds/*.txt` by `python tools/build_playgrounds.py` (first `pip install -r tools/playgrounds/requirements.txt`). Edit the sources, never the notebooks or the marked sections of a lesson; `--check` compares them. `python tools/odyssey_links.py` marks links to AI Odyssey lessons that are not written yet; when one is finished, delete its line from `tools/odyssey_in_progress.json` and run it again.
+Pictures, playgrounds and real-data notebooks are built from `tools/playgrounds/*.txt` by `python tools/build_playgrounds.py` (first `pip install -r tools/playgrounds/requirements.txt`; lessons with a 3D view also need `pip install kaleido` and Chrome or Edge for the still image). Edit the sources, never the notebooks or the marked sections of a lesson; `--check` compares them. `python tools/odyssey_links.py` marks links to AI Odyssey lessons that are not written yet; when one is finished, delete its line from `tools/odyssey_in_progress.json` and run it again.
 
 ## Licence
 

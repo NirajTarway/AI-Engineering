@@ -4,6 +4,9 @@ CAPTION: Waiting time stays invisible for a long time and then explodes. Several
 PREDICT: An answer takes 5 seconds. How long do you wait on average at 90% load with one place, before your answer even starts? | And with 8 places and 90% load?
 NOTICE: With 8 places the wait is short up to 80% and then climbs steeply: that is why the target is 70% and not 95%. | Many places behind one queue are much better than many separate queues. | At 100% there is no stable state: the queue only grows, so refuse early.
 LIMIT: Random arrivals and answer times (a standard queue model). Real traffic comes in bursts, which makes it worse.
+AXES: One axis is how busy the places are, the other is how many places share one queue, upwards the average waiting time. Turn the view until you look along the load: where does the ground stop being flat?
+FOUND: The ground is flat for a long time and then becomes a wall. More places move the wall to the right, but it is still there: with 16 places that are 95% busy, a 5-second answer waits another 5 seconds. Slower answers make the same wall higher.
+HIDES: It is an average. The unlucky requests wait much longer (E07-01). And the formula assumes steady random traffic, not a rush. The view is cut off at 100 seconds. It uses a formula; the simulation above comes close to it.
 %% model
 def mean_wait(load, places, seconds=5.0, n=60_000, seed=13):
     """Simulate a queue: each request takes the place that becomes free first."""
@@ -39,3 +42,22 @@ def results():
     return ["Load", "1 place, simulated", "1 place, formula", "8 places, simulated"], [[f"{v:.0%}", f"{mean_wait(v, 1):.1f} s", f"{theory_one_place(v):.1f} s", f"{mean_wait(v, 8):.2f} s"] for v in (0.5, 0.7, 0.8, 0.9)]
 %% controls
 load=FloatSlider(min=0.3, max=0.95, step=0.05, value=0.9), places=IntSlider(min=2, max=16, value=8)
+%% view3d
+def formula_wait(load, places, seconds=5.0):
+    """Average time in the queue by the Erlang C formula (random arrivals and answer times)."""
+    a, term, total = load * places, 1.0, 1.0
+    for k in range(1, places):
+        term *= a / k
+        total += term
+    last = term * a / places / (1 - load)
+    return last / (total + last) * seconds / (places * (1 - load))
+
+
+def view3d():
+    load, places = np.linspace(0.3, 0.95, 27), np.arange(1, 17)
+    steps = []
+    for seconds in (2, 5, 10):
+        z = [[formula_wait(float(v), int(p), seconds) for v in load] for p in places]
+        surface = go.Surface(x=load, y=places, z=z, colorscale=BLUES, cmin=0, cmax=60, showscale=False, hovertemplate="%{x:.0%} busy<br>%{y} places<br>waiting %{z:.1f} s<extra></extra>")
+        steps.append((f"{seconds} s", f"90% busy: {formula_wait(0.9, 1, seconds):.0f} s of waiting with 1 place, {formula_wait(0.9, 8, seconds):.1f} s with 8", [surface]))
+    return space(steps, "one answer takes", ({"title": "how busy", "tickformat": ".0%"}, {"title": "places"}, {"title": "seconds of waiting", "range": [0, 100]}), start=1, camera=(-1.7, -1.4, 0.8))

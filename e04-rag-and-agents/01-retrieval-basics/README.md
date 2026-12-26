@@ -60,6 +60,24 @@ Query: `refund damaged item`. Chunks: (0) `refund policy for damaged items`, (1)
 **Where this picture is wrong:** "Meaning" is a small hand-written list of related words here, not a real embedding model. It shows the trade-off, not the quality of a product.
 <!-- end results -->
 
+<!-- 3d: made by tools/build_playgrounds.py -->
+## In 3D
+
+[![A still image of the 3D view](images/view3d.png)](playground.ipynb)
+
+Every sentence is an arrow. Its three numbers are counted: words about money, words about delivery, words about devices. Length does not matter, only direction. Choose a question and turn the view: which arrow points in nearly the same direction?
+
+**Turn it yourself:** the last part of [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NirajTarway/ai-engineering/blob/main/e04-rag-and-agents/01-retrieval-basics/playground.ipynb) or of [playground.ipynb](playground.ipynb). This page can show only a still image.
+
+<details><summary>What there is to see</summary>
+
+The question "money back for a broken phone" shares no important word with the nearest sentence, but it points the same way. That is how search by meaning finds it. "How long does it take" is a warning: only one word counts, so it points to delivery, whatever the user meant.
+
+**What this view hides:** These three axes are word lists written by hand. A real embedding has hundreds of axes, learned from text, and nobody can say what one of them means.
+
+</details>
+<!-- end 3d -->
+
 ## In practice: the policy cut in half
 
 ```mermaid

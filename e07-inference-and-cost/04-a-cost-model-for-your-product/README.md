@@ -62,6 +62,24 @@ Made-up prices: input 3, output 15 per million tokens. A request has 1,000 input
 **Where this picture is wrong:** Invented costs. The share sent to the small model is random here; a good router keeps the hard questions away from it (E08-01).
 <!-- end results -->
 
+<!-- 3d: made by tools/build_playgrounds.py -->
+## In 3D
+
+[![A still image of the 3D view](images/view3d.png)](playground.ipynb)
+
+One axis is the share of requests for the small model, the other is the price of a wrong answer, upwards the cost of one right answer. The orange line marks the cheapest share for every price. Follow it from price 0 upwards: where does it jump?
+
+**Turn it yourself:** the last part of [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NirajTarway/ai-engineering/blob/main/e07-inference-and-cost/04-a-cost-model-for-your-product/playground.ipynb) or of [playground.ipynb](playground.ipynb). This page can show only a still image.
+
+<details><summary>What there is to see</summary>
+
+With a random split, the cheapest choice is all or nothing. While wrong answers are nearly free, send everything to the small model. Above a certain price of a wrong answer, send nothing. Nothing in between is ever the cheapest.
+
+**What this view hides:** A random split is the weakest router. One that recognises hard questions makes the middle worth it (E08-01).
+
+</details>
+<!-- end 3d -->
+
 ## In practice: the cheap model that cost more
 
 ```mermaid

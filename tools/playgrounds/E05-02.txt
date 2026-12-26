@@ -4,6 +4,9 @@ CAPTION: Memory for training a model, by the lesson's rule of thumb. LoRA needs 
 PREDICT: How many times more memory does full finetuning need than LoRA? | If you double the rank, what happens to the number of trained parameters?
 NOTICE: The weights cost the same in both cases; the difference is the training state for each trained parameter. | Rank 8 trains about 0.4% of a 4,096 x 4,096 matrix. | The trained share depends on the rank, the memory hardly does.
 LIMIT: Rules of thumb: 2 bytes per weight and 12 bytes of training state per trained parameter. Activations and overhead come on top.
+AXES: One axis is the size of the model, the other is the LoRA rank, upwards the memory for training. The upward axis is logarithmic: from 10 to 100 is as far as from 100 to 1,000. The grey sheet is the memory you have. What lies below it fits. Which sheet cares about the rank at all?
+FOUND: Full finetuning needs seven times the weights and leaves the space under the grey sheet early: with 24 GB it stops before 2 billion parameters. LoRA nearly lies on the weights themselves, and the rank hardly matters.
+HIDES: The memory for the training examples and overhead comes on top, so a point just below the grey sheet does not really fit.
 %% model
 def lora_share(rank, width=4096):
     """Trained parameters of one square matrix, as a share of all."""
@@ -32,3 +35,14 @@ def results():
     return ["Model", "Full finetuning", "LoRA, rank 8", "LoRA, rank 64"], [[f"{b} billion", f"{training_gb(b, 1):.0f} GB", f"{training_gb(b, lora_share(8)):.1f} GB", f"{training_gb(b, lora_share(64)):.1f} GB"] for b in (1, 7, 13, 70)]
 %% controls
 billions=IntSlider(min=1, max=70, value=7), rank=IntSlider(min=1, max=64, value=8)
+%% view3d
+def view3d():
+    size, rank = np.arange(1, 31), np.array([1, 2, 4, 8, 16, 32, 64])
+    b, r = np.meshgrid(size, rank)
+    steps = []
+    for have in (24, 48, 80):
+        both = [go.Surface(x=size, y=rank, z=training_gb(b, share), colorscale=[[0, c], [1, c]], showscale=False, showlegend=True, name=name, hovertemplate="%{x} billion parameters<br>rank %{y}<br>%{z:.0f} GB<extra>" + name + "</extra>")
+                for name, share, c in (("full finetuning", np.ones_like(b), ORANGE), ("LoRA", lora_share(r), BLUE))]
+        full, lora = max(s for s in size if training_gb(s, 1) <= have), max(s for s in size if training_gb(s, lora_share(8)) <= have)
+        steps.append((f"{have} GB", f"With {have} GB: full up to {full} billion, LoRA (rank 8) up to {lora} billion" + (" or more" if lora == size[-1] else ""), both + [sheet(size, rank, have, GREY, "memory you have")]))
+    return space(steps, "memory you have", ({"title": "billion parameters"}, {"title": "LoRA rank"}, {"title": "GB for training", "type": "log", "tickvals": [2, 5, 10, 20, 50, 100, 200, 400]}), camera=(-1.9, -1.9, 0.8))

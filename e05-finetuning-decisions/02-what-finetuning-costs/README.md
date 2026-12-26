@@ -67,6 +67,24 @@ This is why a single machine can adapt a model it could never fully train. (Numb
 **Where this picture is wrong:** Rules of thumb: 2 bytes per weight and 12 bytes of training state per trained parameter. Activations and overhead come on top.
 <!-- end results -->
 
+<!-- 3d: made by tools/build_playgrounds.py -->
+## In 3D
+
+[![A still image of the 3D view](images/view3d.png)](playground.ipynb)
+
+One axis is the size of the model, the other is the LoRA rank, upwards the memory for training. The upward axis is logarithmic: from 10 to 100 is as far as from 100 to 1,000. The grey sheet is the memory you have. What lies below it fits. Which sheet cares about the rank at all?
+
+**Turn it yourself:** the last part of [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NirajTarway/ai-engineering/blob/main/e05-finetuning-decisions/02-what-finetuning-costs/playground.ipynb) or of [playground.ipynb](playground.ipynb). This page can show only a still image.
+
+<details><summary>What there is to see</summary>
+
+Full finetuning needs seven times the weights and leaves the space under the grey sheet early: with 24 GB it stops before 2 billion parameters. LoRA nearly lies on the weights themselves, and the rank hardly matters.
+
+**What this view hides:** The memory for the training examples and overhead comes on top, so a point just below the grey sheet does not really fit.
+
+</details>
+<!-- end 3d -->
+
 ## In practice: the training run that died at step one
 
 ```mermaid

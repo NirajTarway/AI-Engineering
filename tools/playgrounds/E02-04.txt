@@ -4,6 +4,9 @@ CAPTION: The same win share means different things. 60% wins prove nothing with 
 PREDICT: 7 wins and 3 losses: is that enough to say "better"? | And 70 wins and 30 losses?
 NOTICE: Only decisive cases count: 200 cases on which both agree add nothing. | With 10 decisive cases you need 9 wins. | "No difference proven" is not "proven equal": you may just have too few cases.
 LIMIT: One comparison. If you compare twenty prompts, one of them will look better by luck.
+AXES: One axis is the share of decisive cases that the winner won, the other is the number of decisive cases, upwards the p-value. The orange sheet is the limit. How small may the lead be with 200 cases, and how large must it be with 20?
+FOUND: Everything below the sheet is hard to explain by luck. With 20 cases the winner needs 75%, with 200 cases 60% is already well below the sheet.
+HIDES: The surface is drawn between the possible results. With 20 cases there is nothing between 75% and 80%.
 %% model
 def p_value(wins, losses):
     """Chance of a split at least this lopsided, if both were equally good (two-sided sign test)."""
@@ -32,3 +35,12 @@ def results():
     return ["Decisive cases", "Wins needed for p < 0.05", "That is"], rows
 %% controls
 wins=IntSlider(min=0, max=100, value=9), losses=IntSlider(min=0, max=100, value=1)
+%% view3d
+def view3d():
+    cases, share = np.arange(20, 201, 20), np.linspace(0.5, 1, 11)
+    z = [[p_value(round(s * n), n - round(s * n)) for s in share] for n in cases.tolist()]
+    steps = []
+    for limit in (0.10, 0.05, 0.01):
+        surface = go.Surface(x=share, y=cases, z=z, colorscale=BLUES, showscale=False, hovertemplate="winner's share %{x:.0%}<br>%{y} decisive cases<br>p = %{z:.4f}<extra></extra>")
+        steps.append((f"{limit:.2f}", "How surprising is the result, if both are equally good?", [surface, sheet(share, cases, limit, ORANGE, "limit")]))
+    return space(steps, "limit", ({"title": "winner's share", "tickformat": ".0%"}, {"title": "decisive cases"}, {"title": "p-value"}), start=1, camera=(1.7, 1.5, 0.8))

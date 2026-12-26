@@ -63,6 +63,24 @@ The lab builds each step.
 **Where this picture is wrong:** One comparison. If you compare twenty prompts, one of them will look better by luck.
 <!-- end results -->
 
+<!-- 3d: made by tools/build_playgrounds.py -->
+## In 3D
+
+[![A still image of the 3D view](images/view3d.png)](playground.ipynb)
+
+One axis is the share of decisive cases that the winner won, the other is the number of decisive cases, upwards the p-value. The orange sheet is the limit. How small may the lead be with 200 cases, and how large must it be with 20?
+
+**Turn it yourself:** the last part of [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NirajTarway/ai-engineering/blob/main/e02-evaluation/04-golden-sets-and-comparing-models/playground.ipynb) or of [playground.ipynb](playground.ipynb). This page can show only a still image.
+
+<details><summary>What there is to see</summary>
+
+Everything below the sheet is hard to explain by luck. With 20 cases the winner needs 75%, with 200 cases 60% is already well below the sheet.
+
+**What this view hides:** The surface is drawn between the possible results. With 20 cases there is nothing between 75% and 80%.
+
+</details>
+<!-- end 3d -->
+
 ## In practice: the winner of a very small contest
 
 ```mermaid

@@ -4,6 +4,9 @@ CAPTION: Keyword search alone fails on paraphrases, and meaning alone stumbles o
 PREDICT: A user types "error E42". Which search finds the right page: keyword or meaning? | A user writes "money back" and the text says "refund". Which one now?
 NOTICE: Keyword search is excellent when users type the exact word: a product code, an error number. | Paraphrases have no word in common with the text, so keyword search is blind. | The best alpha depends on your mix of questions: measure it on real ones (E04-02).
 LIMIT: "Meaning" is a small hand-written list of related words here, not a real embedding model. It shows the trade-off, not the quality of a product.
+AXES: Every sentence is an arrow. Its three numbers are counted: words about money, words about delivery, words about devices. Length does not matter, only direction. Choose a question and turn the view: which arrow points in nearly the same direction?
+FOUND: The question "money back for a broken phone" shares no important word with the nearest sentence, but it points the same way. That is how search by meaning finds it. "How long does it take" is a warning: only one word counts, so it points to delivery, whatever the user meant.
+HIDES: These three axes are word lists written by hand. A real embedding has hundreds of axes, learned from text, and nobody can say what one of them means.
 %% model
 DOCS = ["refund within 30 days for damaged items", "shipping takes five days to europe", "error E42 means the battery is empty", "reset your password in settings",
         "delete your account and all data", "warranty lasts two years for devices", "error E17 means the lid is open", "invoice is sent by email each month"]
@@ -48,3 +51,35 @@ def results():
     return ["alpha", "Exact words", "Paraphrases", "Half and half"], [[f"{a:.2f}", f"{mrr(EXACT, a):.2f}", f"{mrr(PARAPHRASE, a):.2f}", f"{(mrr(EXACT, a) + mrr(PARAPHRASE, a)) / 2:.2f}"] for a in (0, 0.25, 0.5, 0.75, 1)]
 %% controls
 alpha=FloatSlider(min=0, max=1, step=0.05, value=0.5), paraphrased=FloatSlider(min=0, max=1, step=0.1, value=0.5)
+%% view3d
+AXES = {"money": {"refund", "refunded", "money", "pay", "price", "invoice", "bill", "cost"},
+        "delivery": {"shipping", "parcel", "arrive", "arrives", "delivery", "days", "ship", "long"},
+        "device": {"phone", "device", "battery", "broken", "damaged", "screen", "charger"}}
+TEXTS = ["refund or repair for a damaged device with a cracked screen", "the invoice shows the price of the items and the delivery", "shipping takes five days and the cost depends on the parcel", "a parcel with a battery needs special delivery days",
+         "a broken screen is repaired within ten days", "the price depends on the shipping and the delivery"]
+ASKED = ["money back for a broken phone", "when does my parcel arrive", "what does it cost to ship", "my charger is broken", "how long does it take"]
+
+
+def arrow(text):
+    """Count the words of each axis, then shorten the arrow to length 1."""
+    v = np.array([sum(w in words for w in text.split()) for words in AXES.values()], dtype=float)
+    return v / np.linalg.norm(v)
+
+
+def view3d():
+    vectors = np.array([arrow(t) for t in TEXTS])
+    steps = []
+    for question in ASKED:
+        q = arrow(question)
+        alike = vectors @ q  # cosine similarity: arrows of length 1
+        best = int(alike.argmax())
+        traces = []
+        for i, (v, text) in enumerate(zip(vectors, TEXTS)):
+            color = BLUE if i == best else "#b5b5b5"
+            traces.append(go.Scatter3d(x=[0, v[0]], y=[0, v[1]], z=[0, v[2]], mode="lines+markers", line={"color": color, "width": 8 if i == best else 4}, marker={"size": [0, 6], "color": color}, showlegend=False,
+                                       hovertemplate=f"{text}<br>similarity {alike[i]:.2f}<extra></extra>"))
+        traces.append(go.Scatter3d(x=[0, q[0]], y=[0, q[1]], z=[0, q[2]], mode="lines+markers", line={"color": ORANGE, "width": 8, "dash": "dash"}, marker={"size": [0, 7], "color": ORANGE, "symbol": "diamond"}, name="the question",
+                                   hovertemplate=f"question: {question}<extra></extra>"))
+        steps.append((question, f"Nearest: '{TEXTS[best]}' ({alike[best]:.2f})", traces))
+    axis = lambda name: {"title": f"words about {name}", "range": [0, 1.05]}
+    return space(steps, "question", [axis(n) for n in AXES], camera=(1.8, 1.8, 1.0), aspectmode="cube")

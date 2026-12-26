@@ -8,6 +8,7 @@
 
 Sources: tools/playgrounds/<lesson>.txt and <lesson>-real.txt. Edit those, never the notebooks.
 Needs: pip install -r tools/playgrounds/requirements.txt (the labs themselves need nothing).
+Building (not checking) a lesson with a 3D view also needs: pip install kaleido, and Chrome or Edge for the still image.
 """
 import base64, concurrent.futures, contextlib, io, itertools, json, os, pathlib, re, sys
 
@@ -19,6 +20,7 @@ SRC = ROOT / "tools" / "playgrounds"
 SETUP = (SRC / "setup_cell.py").read_text(encoding="utf-8").strip()
 COLAB = "https://colab.research.google.com/github/NirajTarway/ai-engineering/blob/main/"
 BADGE = "https://colab.research.google.com/assets/colab-badge.svg"
+SETUP3D = (SRC / "setup3d_cell.py").read_text(encoding="utf-8").strip()
 KIND = {
     "calculated": "**Where the numbers come from:** calculated with the formulas in the code below. Nothing was measured on a real model.",
     "simulated": "**Where the numbers come from:** a simulation with random numbers and a fixed seed. Nothing was measured on a real model.",
@@ -148,6 +150,20 @@ def playground(lid, folder, title, check):
         cell("markdown", "## What to notice\n\n" + lists(h["NOTICE"])),
         cell("markdown", "## Where this picture is wrong\n\n" + h["LIMIT"]),
     ]
+    still = None
+    if "view3d" in s:
+        run(SETUP3D, space)
+        run(s["view3d"], space)
+        fig = space["view3d"]()
+        fig.to_json()  # fails if a value cannot be drawn
+        still = b"" if check else fig.to_image(format="png", scale=1)
+        image = [{"data": {"image/png": base64.b64encode(still).decode(), "text/plain": ["<Figure>"]}, "metadata": {}, "output_type": "display_data"}]
+        cells += [
+            cell("markdown", "## In 3D: turn it around\n\nRun the two cells below (on GitHub you see only a still image). **Drag** to turn, **scroll** to zoom, **hover** to read values, and move the slider under the figure.\n\n" + h["AXES"]),
+            cell("code", SETUP3D),
+            cell("code", s["view3d"].rstrip() + "\n\n\nview3d().show()", image),
+            cell("markdown", h["FOUND"] + "\n\n**What this view hides:** " + h["HIDES"]),
+        ]
     put(folder / "playground.ipynb", notebook(cells), check)
     if check:
         if not (folder / "images" / "picture.png").exists():
@@ -155,10 +171,17 @@ def playground(lid, folder, title, check):
     else:
         (folder / "images").mkdir(exist_ok=True)
         (folder / "images" / "picture.png").write_bytes(images[0])
+    if still is not None:
+        if not check:
+            (folder / "images" / "view3d.png").write_bytes(still)
+        elif not (folder / "images" / "view3d.png").exists():
+            problems.append(f"{path}/images/view3d.png is missing")
     md = (folder / "README.md").read_text(encoding="utf-8")
     md = section(md, "picture", f"## The picture\n\n![{h['QUESTION']}](images/picture.png)\n\n{h['CAPTION']}\n\n**Play with it:** {badge} or open [playground.ipynb](playground.ipynb) in your editor. Answer its \"Predict first\" questions, then move the sliders. *({h['KIND'].capitalize()}, not measured on a real model.)*".replace("Measured, not measured on a real model", "Measured on small examples, without a real model"), r"^## Why it matters")
     tab = "\n".join("| " + " | ".join(str(v).replace("|", "\\|") for v in r) + " |" for r in [header, ["---"] * len(header), *rows])
     md = section(md, "results", f"## Results from the playground\n\n{tab}\n\n{lists(h['NOTICE'])}\n\n**Where this picture is wrong:** {h['LIMIT']}", r"^## In practice")
+    if still is not None:
+        md = section(md, "3d", f"## In 3D\n\n[![A still image of the 3D view](images/view3d.png)](playground.ipynb)\n\n{h['AXES']}\n\n**Turn it yourself:** the last part of {badge} or of [playground.ipynb](playground.ipynb). This page can show only a still image.\n\n<details><summary>What there is to see</summary>\n\n{h['FOUND']}\n\n**What this view hides:** {h['HIDES']}\n\n</details>", r"^## In practice")
     return md
 
 

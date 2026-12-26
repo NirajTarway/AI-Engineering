@@ -63,6 +63,24 @@ The lab has you write `BRIEF.md` and the decision function.
 **Where this picture is wrong:** It assumes that pilot questions are like real ones. If they are easier, no pilot size helps.
 <!-- end results -->
 
+<!-- 3d: made by tools/build_playgrounds.py -->
+## In 3D
+
+[![A still image of the 3D view](images/view3d.png)](playground.ipynb)
+
+One axis is the true quality, the other is the size of the pilot, upwards the chance of "go". Turn the view until you look along the pilot sizes: where is the slope gentle, and where is it a cliff?
+
+**Turn it yourself:** the last part of [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NirajTarway/ai-engineering/blob/main/e01-foundations/03-planning-an-ai-product/playground.ipynb) or of [playground.ipynb](playground.ipynb). This page can show only a still image.
+
+<details><summary>What there is to see</summary>
+
+With 20 answers the chance of "go" climbs slowly, so wrong decisions happen on both sides. With 400 answers it is a cliff that stands exactly at the threshold.
+
+**What this view hides:** The chance steps up and down a little between pilot sizes, because 85% of 30 answers is not a whole number. The view shows only sizes where it is.
+
+</details>
+<!-- end 3d -->
+
 ## In practice: the assistant nobody asked for
 
 ```mermaid

@@ -63,6 +63,24 @@ Semantic: stored `what is the refund policy`. Lookup `refund policy what is the`
 **Where this picture is wrong:** Simulated similarities with invented averages. Collect 200 real pairs and draw your own two hills.
 <!-- end results -->
 
+<!-- 3d: made by tools/build_playgrounds.py -->
+## In 3D
+
+[![A still image of the 3D view](images/view3d.png)](playground.ipynb)
+
+In the middle sits one stored question. Each point is a new question, and its distance from the middle is 1 - similarity: near means alike. The ball is the threshold: everything inside gets the stored answer. How far can you grow the ball before orange points fall into it?
+
+**Turn it yourself:** the last part of [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NirajTarway/ai-engineering/blob/main/e07-inference-and-cost/03-caching-exact-and-semantic/playground.ipynb) or of [playground.ipynb](playground.ipynb). This page can show only a still image.
+
+<details><summary>What there is to see</summary>
+
+The two clouds overlap, so there is no ball that holds all blue points and no orange ones. Growing the ball from 0.90 to 0.80 catches many more right hits, and wrong ones come with them.
+
+**What this view hides:** Only the distance from the middle means something. The direction of a point is random. And 1,000 drawn points are a small sample, so the counts differ a little from the table above.
+
+</details>
+<!-- end 3d -->
+
 ## In practice: the cache that answered the opposite question
 
 ```mermaid

@@ -4,6 +4,9 @@ CAPTION: A router that recognises hard questions beats a random split at every p
 PREDICT: Half of the requests go to the small model. How much quality does a good router keep, compared with a random split? | What does a router with a useless signal achieve?
 NOTICE: Compare a router with the random split at the same cost, not with "everything to the large model". | The first requests you move are the easy ones and cost almost no quality; the last ones cost a lot. | The signal can be simple (length, a word list): what counts is how well it separates easy from hard.
 LIMIT: Simulated difficulty. The small model fails on hard questions, the large one much less.
+AXES: One axis is the share of requests for the small model, the other is how well the router recognises hard questions, upwards the right answers. The orange sheet is the quality you need. Look from above: how does the part above the sheet grow with a better signal?
+FOUND: A better signal is worth money: at the same quality you may send more to the small model. At both ends the signal does not matter, because there is nothing left to decide.
+HIDES: The signal itself has a price: a router needs time, and somebody has to test it.
 %% model
 def router_curve(signal=0.5, n=20_000, seed=11):
     """(share sent to the small model, quality) while the threshold moves over all requests."""
@@ -37,3 +40,17 @@ def results():
     return ["Sent to the small model", "Random split", "Signal 0.3", "Signal 0.5", "Perfect signal"], [[f"{s:.0%}"] + [f"{at(s, g):.1%}" for g in (0, .3, .5, 1)] for s in (0.25, 0.5, 0.75, 1.0)]
 %% controls
 share_small=FloatSlider(min=0.05, max=1, step=0.05, value=0.5), signal=FloatSlider(min=0, max=1, step=0.1, value=0.5)
+%% view3d
+def view3d():
+    signals, share = np.linspace(0, 1, 11), np.linspace(0.025, 1, 40)
+    z = []
+    for g in signals:
+        _, q = router_curve(float(g))
+        z.append(q[(share * len(q)).round().astype(int) - 1])
+    z = np.array(z)
+    steps = []
+    for need in (0.75, 0.80, 0.85):
+        most = [share[row >= need].max() for row in z]
+        surface = go.Surface(x=share, y=signals, z=z, colorscale=BLUES, showscale=False, hovertemplate="small model %{x:.0%}<br>signal %{y:.1f}<br>right answers %{z:.1%}<extra></extra>")
+        steps.append((f"{need:.0%}", f"For the small model: {most[0]:.0%} (random), {most[5]:.0%} (signal 0.5), {most[-1]:.0%} (perfect signal)", [surface, sheet(share, signals, need, ORANGE, "quality you need")]))
+    return space(steps, "right answers you need", ({"title": "share for the small model", "tickformat": ".0%"}, {"title": "signal of the router"}, {"title": "right answers", "tickformat": ".0%"}), start=1, camera=(1.8, -2.0, 1.1))
