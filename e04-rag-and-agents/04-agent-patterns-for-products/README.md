@@ -123,5 +123,7 @@ Checked on 2026-12-25 (links opened and returned a page; contents not re-read in
 
 See also: [AI Odyssey: agent loops, ReAct and planning](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/19-agents/02-agent-loops-react-planning) ([being written; read this until then](../../WHILE_YOU_WAIT.md#tools-and-agent-loops)) · [AI Odyssey: tool use and function calling](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/19-agents/01-tool-use-function-calling) ([being written; read this until then](../../WHILE_YOU_WAIT.md#tools-and-agent-loops))
 
+**With real tools:** [E10-04 workflows with LangGraph](../../e10-frameworks-and-tools/04-workflows-with-langgraph/README.md) · [E10-05 memory and several agents](../../e10-frameworks-and-tools/05-memory-and-several-agents/README.md)
+
 ---
 Previous: [E04-03 RAG in production](../03-rag-in-production/README.md) · Module: [E04 RAG and agents as products](../README.md) · Next: [E04-05 Evaluating and bounding agents](../05-evaluating-and-bounding-agents/README.md)

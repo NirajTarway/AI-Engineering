@@ -127,5 +127,7 @@ Checked on 2026-12-26 (links opened and returned a page; contents not re-read in
 
 See also: [E02-04 Golden sets and comparing models](../../e02-evaluation/04-golden-sets-and-comparing-models/README.md) · [Agentic Engineering: M10-05 Maintenance with agents](https://github.com/NirajTarway/agentic-engineering/tree/main/m10-operations/05-maintenance-with-agents)
 
+**With real tools:** [E10-01 real embeddings and a vector database](../../e10-frameworks-and-tools/01-embeddings-and-vector-database/README.md)
+
 ---
 Previous: [E09-05 AIOps: AI that helps run systems](../05-aiops-and-incidents/README.md) · Module: [E09 Deploy, operate, maintain](../README.md) · Next: [E09-07 Safety, privacy and records in operation](../07-safety-privacy-and-records/README.md)

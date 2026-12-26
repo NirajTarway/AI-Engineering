@@ -135,10 +135,6 @@
   0,
   8
  ],
- "capstone": [
-  0,
-  16
- ],
  "e02-evaluation/06-error-analysis": [
   0,
   8
@@ -178,5 +174,45 @@
  "e09-deploy-operate-maintain/07-safety-privacy-and-records": [
   0,
   8
+ ],
+ "e10-frameworks-and-tools/01-embeddings-and-vector-database": [
+  0,
+  8
+ ],
+ "e10-frameworks-and-tools/02-rag-with-langchain": [
+  0,
+  8
+ ],
+ "e10-frameworks-and-tools/03-agents-with-langchain": [
+  0,
+  8
+ ],
+ "e10-frameworks-and-tools/04-workflows-with-langgraph": [
+  0,
+  8
+ ],
+ "e10-frameworks-and-tools/05-memory-and-several-agents": [
+  0,
+  8
+ ],
+ "e10-frameworks-and-tools/06-your-own-mcp-server": [
+  0,
+  8
+ ],
+ "e10-frameworks-and-tools/07-tracing-and-evaluating": [
+  0,
+  8
+ ],
+ "e10-frameworks-and-tools/08-finetune-with-lora": [
+  0,
+  8
+ ],
+ "e10-frameworks-and-tools/09-framework-or-plain-code": [
+  0,
+  8
+ ],
+ "capstone": [
+  0,
+  16
  ]
 }

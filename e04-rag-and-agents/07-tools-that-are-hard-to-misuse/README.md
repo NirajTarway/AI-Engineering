@@ -126,5 +126,7 @@ Checked on 2026-12-25 (the first and third were read in part; the second was ope
 
 See also: [AI Odyssey: agent frameworks and MCP](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/19-agents/04-agent-frameworks-mcp) ([being written; read this until then](../../WHILE_YOU_WAIT.md#mcp)) · [Agentic Engineering: M07-04 tools and MCP in practice](https://github.com/NirajTarway/agentic-engineering/tree/main/m07-orchestration/04-tools-and-mcp-in-practice)
 
+**With real tools:** [E10-06 your own MCP server](../../e10-frameworks-and-tools/06-your-own-mcp-server/README.md)
+
 ---
 Previous: [E04-06 Better retrieval: rewrite, fuse, re-rank](../06-better-retrieval/README.md) · Module: [E04 RAG and agents as products](../README.md) · Next: [E05-01 Prompt, RAG or finetune?](../../e05-finetuning-decisions/01-prompt-rag-or-finetune/README.md)

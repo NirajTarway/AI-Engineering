@@ -18,4 +18,4 @@ Passing the release gate is the beginning of a product's life, not the end. You 
 
 **Book companion:** [Chip Huyen, *AI Engineering*](https://huyenchip.com/books/) (reading companion; this course does not copy it). See also [REFERENCES.md](../REFERENCES.md).
 
-Next: [the capstone](../capstone/README.md)
+Next: [E10 Frameworks and tools](../e10-frameworks-and-tools/README.md)

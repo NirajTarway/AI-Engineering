@@ -119,5 +119,7 @@ Checked on 2026-12-25 (links opened and returned a page; contents not re-read in
 
 See also: [AI Odyssey: agent loops](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/19-agents/02-agent-loops-react-planning) ([being written; read this until then](../../WHILE_YOU_WAIT.md#tools-and-agent-loops)) · [Agentic Engineering: M06-06 loops and stop conditions](https://github.com/NirajTarway/agentic-engineering/tree/main/m06-harnesses-loops/06-loops-and-stop-conditions)
 
+**With real tools:** [E10-03 agents with LangChain](../../e10-frameworks-and-tools/03-agents-with-langchain/README.md)
+
 ---
 Previous: [E04-04 Agent patterns for products](../04-agent-patterns-for-products/README.md) · Module: [E04 RAG and agents as products](../README.md) · Next: [E04-06 Better retrieval: rewrite, fuse, re-rank](../06-better-retrieval/README.md)

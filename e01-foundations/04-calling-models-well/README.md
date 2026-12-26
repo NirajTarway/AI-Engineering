@@ -129,5 +129,7 @@ Checked on 2026-12-25 (links opened and returned a page; contents not re-read in
 
 See also: [AI Odyssey: using hosted LLM APIs](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/15-nlp-llm/06-using-hosted-llm-apis) ([being written; read this until then](../../WHILE_YOU_WAIT.md#hosted-apis)) · [Agentic Engineering: M01-05 testing with pytest](https://github.com/NirajTarway/agentic-engineering/tree/main/m01-python/05-testing-with-pytest)
 
+**With real tools:** [E10-09 framework or plain code?](../../e10-frameworks-and-tools/09-framework-or-plain-code/README.md)
+
 ---
 Previous: [E01-03 Planning an AI product](../03-planning-an-ai-product/README.md) · Module: [E01 Foundations of AI products](../README.md) · Next: [E02-01 Why evaluation is the hard part](../../e02-evaluation/01-why-evaluation-is-the-hard-part/README.md)

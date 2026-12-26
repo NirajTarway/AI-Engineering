@@ -16,3 +16,4 @@ Download or clone the repository and open a file in a browser. Arrow keys move, 
 | E07: Inference and cost | [e07-inference-and-cost.html](e07-inference-and-cost.html) | 49 |
 | E08: Architecture and feedback | [e08-architecture-and-feedback.html](e08-architecture-and-feedback.html) | 50 |
 | E09: Deploy, operate, maintain | [e09-deploy-operate-maintain.html](e09-deploy-operate-maintain.html) | 86 |
+| E10: Frameworks and tools | [e10-frameworks-and-tools.html](e10-frameworks-and-tools.html) | 101 |

@@ -143,7 +143,7 @@ def deck(folder):
 
 
 COURSE = "AI Engineering: Building AI Products"
-MODULES = ["e0*", "capstone"]
+MODULES = ["e[01]*", "capstone"]
 
 
 def main():

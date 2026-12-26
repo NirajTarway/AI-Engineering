@@ -141,5 +141,7 @@ Checked on 2026-12-25 (links opened and returned a page; contents not re-read in
 
 See also: [AI Odyssey: the RAG pipeline](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/16-prompt-rag/05-rag-pipeline) ([being written; read this until then](../../WHILE_YOU_WAIT.md#rag)) · [AI Odyssey: embeddings and semantic search](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/16-prompt-rag/03-embeddings-semantic-search) ([being written; read this until then](../../WHILE_YOU_WAIT.md#embeddings))
 
+**With real tools:** [E10-01 real embeddings and a vector database](../../e10-frameworks-and-tools/01-embeddings-and-vector-database/README.md)
+
 ---
 Previous: [E03-04 Building context](../../e03-prompts-and-context/04-building-context/README.md) · Module: [E04 RAG and agents as products](../README.md) · Next: [E04-02 Evaluating retrieval](../02-evaluating-retrieval/README.md)

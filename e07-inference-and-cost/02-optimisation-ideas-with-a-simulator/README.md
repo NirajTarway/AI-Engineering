@@ -119,5 +119,7 @@ Checked on 2026-12-25 (links opened and returned a page; contents not re-read in
 
 See also: [AI Odyssey: running LLMs locally](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/15-nlp-llm/05-running-llms-locally) ([being written; read this until then](../../WHILE_YOU_WAIT.md#running-a-model-yourself))
 
+**With real tools:** [E10-08 fine-tune with LoRA and serve it](../../e10-frameworks-and-tools/08-finetune-with-lora/README.md)
+
 ---
 Previous: [E07-01 Measuring latency and throughput](../01-measuring-latency-and-throughput/README.md) · Module: [E07 Inference and cost](../README.md) · Next: [E07-03 Caching: exact and semantic](../03-caching-exact-and-semantic/README.md)

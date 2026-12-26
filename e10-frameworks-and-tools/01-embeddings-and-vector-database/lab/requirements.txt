@@ -1,0 +1,2 @@
+chromadb==1.5.9
+tokenizers<1  # chromadb 1.5.9 does not work with tokenizers 1.0 (December 2026)

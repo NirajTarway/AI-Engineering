@@ -134,5 +134,7 @@ Checked on 2026-12-26 (links opened and returned a page; contents not re-read in
 
 See also: [Agentic Engineering: M10-04 An agent on call](https://github.com/NirajTarway/agentic-engineering/tree/main/m10-operations/04-an-agent-on-call) · [Agentic Engineering: M09-04 Debugging and incidents](https://github.com/NirajTarway/agentic-engineering/tree/main/m09-practice/04-debugging-and-incidents)
 
+**With real tools:** [E10-04 workflows with LangGraph](../../e10-frameworks-and-tools/04-workflows-with-langgraph/README.md)
+
 ---
 Previous: [E09-04 SLOs, alerts and error budgets](../04-slos-alerts-and-error-budgets/README.md) · Module: [E09 Deploy, operate, maintain](../README.md) · Next: [E09-06 Maintenance: models retire, documents change](../06-maintenance/README.md)

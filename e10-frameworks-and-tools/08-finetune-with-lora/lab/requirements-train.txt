@@ -1,0 +1,7 @@
+# For train.py and batch_speed.py: the real run. In Colab, keep Colab's own torch and install the rest.
+torch
+transformers==5.27.1
+peft==0.22.0
+trl==1.20.0
+datasets==5.2.0
+accelerate

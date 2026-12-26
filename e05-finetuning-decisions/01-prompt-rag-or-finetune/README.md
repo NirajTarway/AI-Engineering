@@ -125,5 +125,7 @@ Checked on 2026-12-25 (links opened and returned a page; contents not re-read in
 
 See also: [AI Odyssey: prompt vs RAG vs fine-tune](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/18-fine-tuning/01-prompt-vs-rag-vs-fine-tune) ([being written; read this until then](../../WHILE_YOU_WAIT.md#fine-tuning))
 
+**With real tools:** [E10-08 fine-tune with LoRA and serve it](../../e10-frameworks-and-tools/08-finetune-with-lora/README.md)
+
 ---
 Previous: [E04-07 Tools that are hard to misuse](../../e04-rag-and-agents/07-tools-that-are-hard-to-misuse/README.md) · Module: [E05 Finetuning decisions](../README.md) · Next: [E05-02 What parameter-efficient finetuning costs and saves](../02-what-finetuning-costs/README.md)

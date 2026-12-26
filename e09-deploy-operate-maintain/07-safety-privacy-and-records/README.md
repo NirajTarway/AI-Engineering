@@ -128,4 +128,4 @@ Checked on 2026-12-26 (links opened and returned a page; contents not re-read in
 See also: [AI Odyssey: AI safety, guardrails and responsible AI](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/19-agents/07-ai-safety-guardrails-responsible) ([being written; read this until then](../../WHILE_YOU_WAIT.md#ai-safety-and-guardrails)) · [Agentic Engineering: M08-06 Teams and governance](https://github.com/NirajTarway/agentic-engineering/tree/main/m08-risk/06-teams-and-governance)
 
 ---
-Previous: [E09-06 Maintenance: models retire, documents change](../06-maintenance/README.md) · Module: [E09 Deploy, operate, maintain](../README.md) · Next: [Capstone a document Q&A product, from brief to release gate](../../capstone/README.md)
+Previous: [E09-06 Maintenance: models retire, documents change](../06-maintenance/README.md) · Module: [E09 Deploy, operate, maintain](../README.md) · Next: [E10-01 Real embeddings and a vector database](../../e10-frameworks-and-tools/01-embeddings-and-vector-database/README.md)

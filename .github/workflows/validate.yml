@@ -61,3 +61,34 @@ jobs:
           grep "stopping" log.txt
           ! grep "FAKE" log.txt
           test "$(docker inspect -f '{{.State.ExitCode}}' docsy)" = 0
+  frameworks:  # module E10: the versions the lessons name
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ["3.11", "3.14"]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    env:
+      PYTHONUTF8: "1"
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+      - run: pip install $(for f in e10-*/0[1-79]-*/lab/requirements.txt; do echo "-r $f"; done)
+      - run: python tools/validate_course.py --e10 01 02 03 04 05 06 07 09
+  lora:  # E10-08 on a processor, without a graphics card
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+      - run: pip install torch==2.16.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install -r e10-frameworks-and-tools/08-finetune-with-lora/lab/requirements.txt
+      - run: python tools/validate_course.py --e10 08

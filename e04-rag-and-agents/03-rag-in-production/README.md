@@ -122,5 +122,7 @@ Checked on 2026-12-25 (links opened and returned a page; contents not re-read in
 
 See also: [AI Odyssey: the RAG pipeline](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/16-prompt-rag/05-rag-pipeline) ([being written; read this until then](../../WHILE_YOU_WAIT.md#rag))
 
+**With real tools:** [E10-02 RAG with LangChain](../../e10-frameworks-and-tools/02-rag-with-langchain/README.md)
+
 ---
 Previous: [E04-02 Evaluating retrieval](../02-evaluating-retrieval/README.md) · Module: [E04 RAG and agents as products](../README.md) · Next: [E04-04 Agent patterns for products](../04-agent-patterns-for-products/README.md)

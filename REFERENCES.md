@@ -40,6 +40,18 @@
 - [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework) and [OWASP GenAI Security Project](https://genai.owasp.org/): risk and attacks.
 - [A Survey of AIOps for Failure Management in the Era of Large Language Models](https://arxiv.org/abs/2406.11213).
 
+## Tools used in module E10
+
+| Tool | Version in the labs | Documentation |
+|---|---|---|
+| Chroma | 1.5.9 | <https://docs.trychroma.com> |
+| LangChain, LangGraph | 1.7.1, 1.3.6 | <https://docs.langchain.com> |
+| Model Context Protocol, Python SDK | 2.4.1 | <https://modelcontextprotocol.io> |
+| OpenTelemetry for Python | 1.46.2 | <https://opentelemetry.io/docs/languages/python/> |
+| PyTorch, Transformers, PEFT, TRL | 2.16.0, 5.27.1, 0.22.0, 1.20.0 | <https://huggingface.co/docs> |
+
+Models: [all-MiniLM-L6-v2](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2), [Qwen3-0.6B](https://huggingface.co/Qwen/Qwen3-0.6B) and [Qwen3-1.7B](https://huggingface.co/Qwen/Qwen3-1.7B) (all Apache 2.0). Data: [BANKING77](https://huggingface.co/datasets/mteb/banking77), Casanueva and others, [Efficient Intent Detection with Dual Sentence Encoders](https://arxiv.org/abs/2003.04807), 2020 (CC BY 4.0), downloaded by E10-08.
+
 ## How this course compares with others
 
 Looked at on 2026-12-25 (contents pages and selected lessons, not every page), to find gaps:
@@ -51,7 +63,7 @@ Looked at on 2026-12-25 (contents pages and selected lessons, not every page), t
 | [Agents Course](https://huggingface.co/learn/agents-course/unit0/introduction) (Hugging Face) | agent frameworks, a certificate, a community | hands-on work with real frameworks |
 | [LLM Evals FAQ](https://hamel.dev/blog/posts/evals-faq/) (Hamel Husain and Shreya Shankar) | how practitioners evaluate | going further after E02 |
 
-**What this course does differently:** every lab is checked by a script and runs offline without an account, and evaluation, cost, failure and release decisions get more room than frameworks. **What it does not have:** framework tutorials, videos, a certificate, a community, images and audio, or model training. The comparison led to three added lessons: error analysis (E02-06), better retrieval (E04-06) and tool design (E04-07).
+**What this course does differently:** every lab is checked by a script and runs offline without an account, and evaluation, cost, failure and release decisions get more room than frameworks. **What it does not have:** videos, a certificate, a community, images and audio, or the training of large models. The comparison led to three added lessons: error analysis (E02-06), better retrieval (E04-06) and tool design (E04-07). Framework lessons were missing, too; module E10 closed that gap on 2026-12-26.
 
 ## Papers and articles used in lessons
 

@@ -4,12 +4,19 @@ For every lesson: required files exist; the STARTER fails check.py with the docu
 (tools/expected.json); the REFERENCE SOLUTION (solution/ copied over the lab) passes with a
 full score; relative Markdown links resolve; no key-like strings are committed.
 Standard library only. Pass --links to also open external URLs (needs network).
+
+The labs of module E10 need packages. Without them, everything about E10 is checked except running
+its labs, and the last line says so. To run them: install e10-*/*/lab/requirements.txt, then
+python tools/validate_course.py --e10 [number ...]   (only E10; for example --e10 01 04)
 """
 import concurrent.futures, json, os, pathlib, re, shutil, subprocess, sys, tempfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 EXPECTED = json.loads((ROOT / "tools" / "expected.json").read_text(encoding="utf-8"))
-REQUIRED = ["README.md", "exercises.md", "solutions.md", "lab/README.md", "lab/check.py", "lab/fakellm.py", "lab/requirements.txt"]
+REQUIRED = ["README.md", "exercises.md", "solutions.md", "lab/README.md", "lab/check.py", "lab/requirements.txt"]  # and lab/fakellm.py, except in E10
+E10 = "--e10" in sys.argv
+PICK = [a for a in sys.argv[1:] if re.fullmatch(r"\d\d", a)]
+not_run = []
 IGN = shutil.ignore_patterns("__pycache__", "*.pyc")
 bad = []
 
@@ -25,7 +32,7 @@ def run_check(d):
     return r.returncode, (tuple(map(int, m[-1])) if m else None)
 
 
-lessons = sorted(p.parent.parent for p in ROOT.glob("e0*/*/lab/check.py")) + sorted(p.parent.parent for p in ROOT.glob("capstone/lab/check.py"))
+lessons = sorted(p.parent.parent for p in ROOT.glob("e[01]*/*/lab/check.py")) + sorted(p.parent.parent for p in ROOT.glob("capstone/lab/check.py"))
 found = {str(p.relative_to(ROOT)).replace("\\", "/") for p in lessons}
 if found != set(EXPECTED):
     fail(f"lessons on disk differ from tools/expected.json: {sorted(found ^ set(EXPECTED))}")
@@ -33,7 +40,8 @@ if found != set(EXPECTED):
 
 def check_lesson(les):
     rel = str(les.relative_to(ROOT)).replace("\\", "/")
-    req = REQUIRED if rel != "capstone" else ["README.md", "lab/README.md", "lab/check.py", "lab/fakellm.py", "solutions.md"]
+    tools = rel.startswith("e10")  # needs packages
+    req = REQUIRED + ([] if tools else ["lab/fakellm.py"]) if rel != "capstone" else ["README.md", "lab/README.md", "lab/check.py", "lab/fakellm.py", "solutions.md"]
     for f in req:
         if not (les / f).exists():
             fail(f"{rel}: missing {f}")
@@ -52,6 +60,9 @@ def check_lesson(les):
     for src in sorted((les / "solution").iterdir()):
         if src.is_file() and src.read_text(encoding="utf-8").strip() not in notes:
             fail(f"{rel}: solutions.md does not contain the current solution/{src.name}")
+    if tools != E10 or E10 and PICK and les.name[:2] not in PICK:
+        not_run.append(rel)
+        return
     tmp = pathlib.Path(tempfile.mkdtemp(prefix="vc_"))
     try:
         lab = tmp / "lab"
@@ -109,5 +120,7 @@ if "--links" in sys.argv:
         if code != 200:
             print("LINK", code, u)
 
-print("\nValidated", len(lessons), "labs;", len(bad), "problems")
+print(f"\nChecked {len(lessons)} lessons and ran {len(lessons) - len(not_run)} labs: {len(bad)} problems")
+if not_run:
+    print(f"NOT RUN: {len(not_run)} labs" + (" (only the chosen E10 labs were asked for)" if E10 else " of module E10, which need packages; see --e10 at the top of this file"))
 sys.exit(1 if bad else 0)

@@ -1,0 +1,69 @@
+# Module E10 with the NEWEST packages; and E10 and the live labs with real (small) models in Ollama. It runs once a week and does not
+# judge a push: a failure here means "a tool has changed, look at the lesson", not "the course is broken".
+name: weekly
+on:
+  schedule:
+    - cron: "17 5 * * 1"
+  workflow_dispatch:
+  push:
+    paths: [.github/workflows/weekly.yml]
+permissions:
+  contents: read
+jobs:
+  newest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: |
+          cat e10-*/0[1-79]-*/lab/requirements.txt | sed -E 's/==[^ ]+//' | sort -u > newest.txt
+          pip install -r newest.txt
+          pip list | grep -iE "^(chromadb|tokenizers|lang|mcp|opentelemetry-sdk) *" || true
+      - run: python tools/validate_course.py --e10 01 02 03 04 05 06 07 09
+  real-model:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {lab: 02-rag-with-langchain, model: "qwen3:1.7b"}
+          - {lab: 03-agents-with-langchain, model: "qwen3:1.7b"}
+          - {lab: 07-tracing-and-evaluating, model: "qwen3:1.7b"}
+          - {lab: live_1_flaky, model: "qwen2.5:1.5b"}
+          - {lab: live_2_judge, model: "qwen2.5:1.5b"}
+          - {lab: live_3_rag, model: "qwen2.5:1.5b"}
+          - {lab: live_4_agent, model: "qwen2.5:1.5b"}
+    services:
+      ollama:
+        image: ollama/ollama
+        ports: ["11434:11434"]
+    env:
+      LLM_MODEL: ${{ matrix.model }}
+      LAB: ${{ matrix.lab }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: curl --silent --show-error --fail --retry 10 --retry-delay 2 --retry-all-errors http://localhost:11434/api/pull -d "{\"model\":\"$LLM_MODEL\",\"stream\":false}"
+      - run: |
+          set -o pipefail
+          if [ -f "live/$LAB.py" ]; then
+            run="live/$LAB.py"
+          else
+            cp -r "e10-frameworks-and-tools/$LAB/lab" "$RUNNER_TEMP/lab"
+            cp "e10-frameworks-and-tools/$LAB/solution/"* "$RUNNER_TEMP/lab/"
+            pip install -q -r "$RUNNER_TEMP/lab/requirements.txt"
+            cd "$RUNNER_TEMP/lab"
+            run=live.py
+          fi
+          timeout 1500 python -u "$run" 2>&1 | tee "$RUNNER_TEMP/live.txt" || echo "::warning::$run did not finish"
+          python - <<'PY'  # a notice can be read without an account
+          import os, pathlib
+          text = pathlib.Path(os.environ["RUNNER_TEMP"], "live.txt").read_text(encoding="utf-8")[-3500:]
+          print(f"::notice title={os.environ['LAB']} with {os.environ['LLM_MODEL'].replace(':', ' ')}::" + text.replace("%", "%25").replace("\r", "").replace("\n", "%0A"))
+          PY

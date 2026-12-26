@@ -120,5 +120,7 @@ Checked on 2026-12-25 (links opened and returned a page; contents not re-read in
 
 See also: [AI Odyssey: monitoring, data drift and retraining](https://github.com/NirajTarway/ai-odyssey/tree/main/06-production/20-mlops/05-monitoring-data-drift-retraining) ([being written; read this until then](../../WHILE_YOU_WAIT.md#monitoring-and-drift))
 
+**With real tools:** [E10-07 tracing with OpenTelemetry](../../e10-frameworks-and-tools/07-tracing-and-evaluating/README.md)
+
 ---
 Previous: [E08-01 The gateway: guards, routing and fallback](../01-the-gateway/README.md) · Module: [E08 Architecture and feedback](../README.md) · Next: [E08-03 User feedback as data](../03-user-feedback-as-data/README.md)
