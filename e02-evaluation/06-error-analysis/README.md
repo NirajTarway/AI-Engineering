@@ -7,6 +7,16 @@
 >
 > **Prerequisites:** [E02-03](../03-ai-as-a-judge/README.md), [E02-05](../05-evaluating-a-whole-application/README.md) · **Time:** about 70 minutes · **Tools:** Python 3.11+ and a terminal. No API key, no GPU, no money: the lab runs offline.
 
+<!-- picture: made by tools/build_playgrounds.py -->
+## The picture
+
+![What is the true failure rate behind a judge that makes mistakes?](images/picture.png)
+
+What three imperfect judges report. When failures are rare, even a good judge reports far too many, unless you correct the number.
+
+**Play with it:** [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NirajTarway/ai-engineering/blob/main/e02-evaluation/06-error-analysis/playground.ipynb) or open [playground.ipynb](playground.ipynb) in your editor. Answer its "Predict first" questions, then move the sliders. *(Calculated, not measured on a real model.)*
+<!-- end picture -->
+
 ## Why it matters
 
 Teams often start evaluation by picking metrics: helpfulness, coherence, tone. Then the scores are fine and the users are not. The failures that matter are specific to your product, and you find them by reading what it actually did. Error analysis is that reading, done in an organised way. It is slow for one afternoon and saves months of measuring the wrong thing.
@@ -36,6 +46,24 @@ A support bot. You read 100 traces: 80 pass and 20 fail.
 4. It flags 16 of the 20 failures: `TPR = 16 / 20 = 0.80`. It passes 72 of the 80 good ones: `TNR = 72 / 80 = 0.90`.
 5. Compare a lazy judge that always says "pass". It agrees with people on 80 of 100 traces, 80%, and its TPR is **0**. Agreement alone would have hidden that.
 6. In production the judge flags 24% of answers. Corrected: `(0.24 + 0.90 - 1) / (0.80 + 0.90 - 1) = 0.14 / 0.70 = 0.20`. The true failure rate is about 20%, not 24%.
+
+<!-- results: made by tools/build_playgrounds.py -->
+## Results from the playground
+
+| True rate | Judge reports | After the correction |
+| --- | --- | --- |
+| 0% | 10.0% | 0.0% |
+| 2% | 11.4% | 2.0% |
+| 5% | 13.5% | 5.0% |
+| 20% | 24.0% | 20.0% |
+| 50% | 45.0% | 50.0% |
+
+- At a true rate of 0 the judge still reports 1 - TNR: with rare failures you mostly see its false alarms.
+- The correction works backwards from the judge's known mistakes.
+- A judge near TPR + TNR = 1 is a coin: the line is flat and nothing can be corrected.
+
+**Where this picture is wrong:** TPR and TNR are treated as exact. They come from a small labelled set, so the corrected number has an error bar too.
+<!-- end results -->
 
 ## In practice: the dashboard of generic scores
 
@@ -95,7 +123,7 @@ Checked on 2026-12-25 (the first source was read in part, including its error-an
 - [AI Evals: Everything You Need to Know (Hamel Husain and Shreya Shankar)](https://hamel.dev/blog/posts/evals-faq/)
 - [Judging LLM-as-a-judge with MT-Bench and Chatbot Arena](https://arxiv.org/abs/2306.05685)
 
-See also: [E08-04 The iteration loop](../../e08-architecture-and-feedback/04-the-iteration-loop/README.md) · [AI Odyssey: evaluating LLM applications](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/16-prompt-rag/07-evaluating-llm-applications)
+See also: [E08-04 The iteration loop](../../e08-architecture-and-feedback/04-the-iteration-loop/README.md) · [AI Odyssey: evaluating LLM applications](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/16-prompt-rag/07-evaluating-llm-applications) ([being written; read this until then](../../WHILE_YOU_WAIT.md#evaluating-llm-applications))
 
 ---
 Previous: [E02-05 Evaluating a whole application](../05-evaluating-a-whole-application/README.md) · Module: [E02 Evaluation](../README.md) · Next: [E03-01 Prompts as versioned artifacts](../../e03-prompts-and-context/01-prompts-as-versioned-artifacts/README.md)

@@ -7,6 +7,16 @@
 >
 > **Prerequisites:** [E08-03](../03-user-feedback-as-data/README.md), [E02-05](../../e02-evaluation/05-evaluating-a-whole-application/README.md) · **Time:** about 50 minutes · **Tools:** Python 3.11+ and a terminal. No API key, no GPU, no money: the lab uses `fakellm`, a deterministic stand-in for a model.
 
+<!-- picture: made by tools/build_playgrounds.py -->
+## The picture
+
+![Alarm early or alarm rarely?](images/picture.png)
+
+The quality falls by 0.05 on day 60. A short window reacts fast and cries wolf; a long window is calm and late.
+
+**Play with it:** [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NirajTarway/ai-engineering/blob/main/e08-architecture-and-feedback/04-the-iteration-loop/playground.ipynb) or open [playground.ipynb](playground.ipynb) in your editor. Answer its "Predict first" questions, then move the sliders. *(Simulated, not measured on a real model.)*
+<!-- end picture -->
+
 ## Why it matters
 
 Shipping once is easy. The work is the loop: see failures, pick the most valuable fix, change one thing, check the gate, release, and watch for drift. Teams without the loop either fix whatever was reported last or never ship.
@@ -32,6 +42,24 @@ Failures: `format` x3 (impact 2 each), `refund` x2 (impact 5 each), `tone` x1 (i
 2. Priority: refund, format, tone. **You** fix `refund` first although `format` has more reports.
 3. Gate: correct 0.86 against min 0.85 passes; p95 3,400 ms against max 3,000 fails. A **waiver** for `p95_ms` lets the release go, recorded as `waived: p95_ms`.
 4. Weekly scores 0.90, 0.90, 0.89, 0.82, 0.83, 0.82: last three mean 0.823, earlier three 0.897: dropped 0.073 > 0.05: **drift alert**.
+
+<!-- results: made by tools/build_playgrounds.py -->
+## Results from the playground
+
+| Window | False alarms per year | Days until the drop is noticed |
+| --- | --- | --- |
+| 1 day | 48.9 | 1.4 |
+| 3 days | 10.0 | 2.5 |
+| 7 days | 0.8 | 4.6 |
+| 14 days | 0.0 | 8.8 |
+| 28 days | 0.0 | 17.2 |
+
+- There is no window without a price: choose by what a false alarm costs you and what a late one costs.
+- An alarm that rings every week without reason is switched off by people, and then it protects nobody.
+- Less noise (more cases per day) improves both sides at once.
+
+**Where this picture is wrong:** One sudden drop. Slow decay is harder: compare with a fixed reference, not with last month.
+<!-- end results -->
 
 ## In practice: the drift that was not the model
 
@@ -93,7 +121,7 @@ Checked on 2026-12-25 (links opened and returned a page; contents not re-read in
 - [Chip Huyen: AI Engineering (book page)](https://huyenchip.com/books/)
 - [Hidden Technical Debt in Machine Learning Systems](https://papers.nips.cc/paper_files/paper/2015/hash/86df7dcfd896fcaf2674f757a2463eba-Abstract.html)
 
-See also: [AI Odyssey: monitoring, data drift and retraining](https://github.com/NirajTarway/ai-odyssey/tree/main/06-production/20-mlops/05-monitoring-data-drift-retraining) · [Agentic Engineering: M06-05 CI gates](https://github.com/NirajTarway/agentic-engineering/tree/main/m06-harnesses-loops/05-ci-gates)
+See also: [AI Odyssey: monitoring, data drift and retraining](https://github.com/NirajTarway/ai-odyssey/tree/main/06-production/20-mlops/05-monitoring-data-drift-retraining) ([being written; read this until then](../../WHILE_YOU_WAIT.md#monitoring-and-drift)) · [Agentic Engineering: M06-05 CI gates](https://github.com/NirajTarway/agentic-engineering/tree/main/m06-harnesses-loops/05-ci-gates)
 
 ---
 Previous: [E08-03 User feedback as data](../03-user-feedback-as-data/README.md) · Module: [E08 Architecture and feedback](../README.md) · Next: [E09-01 From code to a running service](../../e09-deploy-operate-maintain/01-from-code-to-a-running-service/README.md)

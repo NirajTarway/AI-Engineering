@@ -7,6 +7,16 @@
 >
 > **Prerequisites:** [E03-04](../../e03-prompts-and-context/04-building-context/README.md) · **Time:** about 50 minutes · **Tools:** Python 3.11+ and a terminal. No API key, no GPU, no money: the lab uses `fakellm`, a deterministic stand-in for a model.
 
+<!-- picture: made by tools/build_playgrounds.py -->
+## The picture
+
+![How much keyword and how much meaning?](images/picture.png)
+
+Keyword search alone fails on paraphrases, and meaning alone stumbles over codes such as E42. In this small help centre every blend in the middle handles both.
+
+**Play with it:** [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NirajTarway/ai-engineering/blob/main/e04-rag-and-agents/01-retrieval-basics/playground.ipynb) or open [playground.ipynb](playground.ipynb) in your editor. Answer its "Predict first" questions, then move the sliders. *(Calculated, not measured on a real model.)*
+<!-- end picture -->
+
 ## Why it matters
 
 A model cannot answer from documents it has not been shown. Retrieval decides what it sees. If retrieval misses the right passage, no prompt can rescue the answer, so retrieval quality sets a ceiling on the whole product.
@@ -31,6 +41,24 @@ Query: `refund damaged item`. Chunks: (0) `refund policy for damaged items`, (1)
 2. Vector scores (toy): chunk 0 shares words so it is highest.
 3. Hybrid with `alpha=0.5` averages the two; chunk 0 still ranks first.
 4. Notice the weakness: keyword search missed `items` vs `item`. A real system would stem words or use real embeddings. That is exactly why you measure retrieval (next lesson).
+
+<!-- results: made by tools/build_playgrounds.py -->
+## Results from the playground
+
+| alpha | Exact words | Paraphrases | Half and half |
+| --- | --- | --- | --- |
+| 0.00 | 0.94 | 1.00 | 0.97 |
+| 0.25 | 0.94 | 1.00 | 0.97 |
+| 0.50 | 1.00 | 1.00 | 1.00 |
+| 0.75 | 1.00 | 1.00 | 1.00 |
+| 1.00 | 1.00 | 0.26 | 0.63 |
+
+- Keyword search is excellent when users type the exact word: a product code, an error number.
+- Paraphrases have no word in common with the text, so keyword search is blind.
+- The best alpha depends on your mix of questions: measure it on real ones (E04-02).
+
+**Where this picture is wrong:** "Meaning" is a small hand-written list of related words here, not a real embedding model. It shows the trade-off, not the quality of a product.
+<!-- end results -->
 
 ## In practice: the policy cut in half
 
@@ -93,7 +121,7 @@ Checked on 2026-12-25 (links opened and returned a page; contents not re-read in
 - [Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks](https://arxiv.org/abs/2005.11401)
 - [Okapi BM25 (Wikipedia)](https://en.wikipedia.org/wiki/Okapi_BM25)
 
-See also: [AI Odyssey: the RAG pipeline](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/16-prompt-rag/05-rag-pipeline) · [AI Odyssey: embeddings and semantic search](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/16-prompt-rag/03-embeddings-semantic-search)
+See also: [AI Odyssey: the RAG pipeline](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/16-prompt-rag/05-rag-pipeline) ([being written; read this until then](../../WHILE_YOU_WAIT.md#rag)) · [AI Odyssey: embeddings and semantic search](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/16-prompt-rag/03-embeddings-semantic-search) ([being written; read this until then](../../WHILE_YOU_WAIT.md#embeddings))
 
 ---
 Previous: [E03-04 Building context](../../e03-prompts-and-context/04-building-context/README.md) · Module: [E04 RAG and agents as products](../README.md) · Next: [E04-02 Evaluating retrieval](../02-evaluating-retrieval/README.md)

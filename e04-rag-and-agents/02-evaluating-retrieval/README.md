@@ -7,6 +7,16 @@
 >
 > **Prerequisites:** [E04-01](../01-retrieval-basics/README.md), [E02-04](../../e02-evaluation/04-golden-sets-and-comparing-models/README.md) · **Time:** about 45 minutes · **Tools:** Python 3.11+ and a terminal. No API key, no GPU, no money: the lab uses `fakellm`, a deterministic stand-in for a model.
 
+<!-- picture: made by tools/build_playgrounds.py -->
+## The picture
+
+![What do you gain and lose with a larger k?](images/picture.png)
+
+With a larger k you find more of what you need and add more noise. Recall and precision pull in opposite directions.
+
+**Play with it:** [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NirajTarway/ai-engineering/blob/main/e04-rag-and-agents/02-evaluating-retrieval/playground.ipynb) or open [playground.ipynb](playground.ipynb) in your editor. Answer its "Predict first" questions, then move the sliders. *(Simulated, not measured on a real model.)*
+<!-- end picture -->
+
 ## Why it matters
 
 When a RAG product gives a wrong answer, either retrieval missed the passage or the model misused it. Without separate retrieval metrics you cannot tell which, so you tune the wrong part. Retrieval metrics are cheap, fast and need no model.
@@ -32,6 +42,32 @@ Ranked ids for a query: `[c7, c2, c9, c1]`; relevant: `{c2, c1}`.
 3. First relevant is `c2` at rank 2: reciprocal rank = 0.5.
 4. Over three questions with RR 0.5, 1.0 and 0: MRR = 0.5.
 5. The question with RR 0 is a failure: **You** open it and find the passage was split across two chunks. Fix chunking, re-measure.
+
+<!-- results: made by tools/build_playgrounds.py -->
+## Results from the playground
+
+| k | Recall | Precision | Hit rate |
+| --- | --- | --- | --- |
+| 1 | 0.21 | 0.43 | 0.43 |
+| 3 | 0.42 | 0.28 | 0.70 |
+| 5 | 0.54 | 0.22 | 0.81 |
+| 10 | 0.72 | 0.14 | 0.93 |
+| 20 | 0.88 | 0.09 | 0.98 |
+
+- Precision has a ceiling: with 2 relevant chunks it cannot pass 2/k. A low precision is not always a bad retriever.
+- Hit rate asks for any one relevant chunk, recall for all of them: use the one your questions need.
+- The gap to recall 1.0 at your k is the part no prompt can repair.
+
+**Where this picture is wrong:** Simulated rankings: relevant chunks get a higher score on average, with noise. See real_data.ipynb for real questions.
+<!-- end results -->
+
+<!-- real data: made by tools/build_playgrounds.py -->
+## With real data
+
+The notebook builds the keyword search BM25 and tests it on 2,000 real questions about 2,067 Wikipedia paragraphs ([SQuAD 1.1](https://rajpurkar.github.io/SQuAD-explorer/), CC BY-SA 4.0). The right paragraph is on place 1 for 76% of the questions and among the first 5 for 91%. But where the question shares fewer than 40% of its words with the paragraph, place 1 falls to 28%.
+
+**Do it yourself:** [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NirajTarway/ai-engineering/blob/main/e04-rag-and-agents/02-evaluating-retrieval/real_data.ipynb) or open [real_data.ipynb](real_data.ipynb).
+<!-- end real data -->
 
 ## In practice: the perfect score on easy questions
 
@@ -88,7 +124,7 @@ Checked on 2026-12-25 (links opened and returned a page; contents not re-read in
 - [Mean reciprocal rank (Wikipedia)](https://en.wikipedia.org/wiki/Mean_reciprocal_rank)
 - [Precision and recall (Wikipedia)](https://en.wikipedia.org/wiki/Precision_and_recall)
 
-See also: [AI Odyssey: advanced RAG](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/16-prompt-rag/06-advanced-rag) · [AI Odyssey: evaluating LLM applications](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/16-prompt-rag/07-evaluating-llm-applications)
+See also: [AI Odyssey: advanced RAG](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/16-prompt-rag/06-advanced-rag) ([being written; read this until then](../../WHILE_YOU_WAIT.md#rag)) · [AI Odyssey: evaluating LLM applications](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/16-prompt-rag/07-evaluating-llm-applications) ([being written; read this until then](../../WHILE_YOU_WAIT.md#evaluating-llm-applications))
 
 ---
 Previous: [E04-01 Retrieval basics](../01-retrieval-basics/README.md) · Module: [E04 RAG and agents as products](../README.md) · Next: [E04-03 RAG in production](../03-rag-in-production/README.md)

@@ -7,6 +7,16 @@
 >
 > **Prerequisites:** [E07-03](../03-caching-exact-and-semantic/README.md), [E01-03](../../e01-foundations/03-planning-an-ai-product/README.md) · **Time:** about 45 minutes · **Tools:** Python 3.11+ and a terminal. No API key, no GPU, no money: the lab uses `fakellm`, a deterministic stand-in for a model.
 
+<!-- picture: made by tools/build_playgrounds.py -->
+## The picture
+
+![What does a successful answer cost?](images/picture.png)
+
+The small model is cheap, but its failures cost too. As soon as every failure means extra work, the cheapest call is not the cheapest answer.
+
+**Play with it:** [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NirajTarway/ai-engineering/blob/main/e07-inference-and-cost/04-a-cost-model-for-your-product/playground.ipynb) or open [playground.ipynb](playground.ipynb) in your editor. Answer its "Predict first" questions, then move the sliders. *(Calculated, not measured on a real model.)*
+<!-- end picture -->
+
 ## Why it matters
 
 'It is cheap per call' is not a plan. Usage grows, prompts grow and retries multiply. A cost model turns the question 'can we afford this?' into arithmetic you can update. This course quotes no prices: you supply your provider's current numbers, and the lab's examples are made up.
@@ -34,6 +44,23 @@ Made-up prices: input 3, output 15 per million tokens. A request has 1,000 input
 3. If 80% of answers are successful, cost per success = `0.0105 / 0.8 = 0.013125`.
 4. A router sends 60% of requests to a model costing 0.002 and 40% to one costing 0.0105: average = `0.6*0.002 + 0.4*0.0105 = 0.0054`; saving versus all-large: `(0.0105 - 0.0054)/0.0105 = 48.6%`.
 5. A cache that costs 0.001 per request to run needs a hit rate of at least `0.001/0.0105 = 9.5%`.
+
+<!-- results: made by tools/build_playgrounds.py -->
+## Results from the playground
+
+| Sent to the small model | Only the calls | Plus 0.05 per wrong answer |
+| --- | --- | --- |
+| 0% | 0.0114 | 0.0158 |
+| 30% | 0.0093 | 0.0179 |
+| 60% | 0.0069 | 0.0203 |
+| 100% | 0.0029 | 0.0243 |
+
+- Without follow-up costs the small model wins easily, although it fails more often.
+- With follow-up costs the line turns around: most of the money is spent after the call.
+- So put the cost of a failure into the model before you optimise tokens.
+
+**Where this picture is wrong:** Invented costs. The share sent to the small model is random here; a good router keeps the hard questions away from it (E08-01).
+<!-- end results -->
 
 ## In practice: the cheap model that cost more
 
@@ -90,7 +117,7 @@ Checked on 2026-12-25 (links opened and returned a page; contents not re-read in
 - [Chip Huyen: AI Engineering (book page)](https://huyenchip.com/books/)
 - [FrugalGPT: How to Use Large Language Models While Reducing Cost and Improving Performance](https://arxiv.org/abs/2305.05176)
 
-See also: [AI Odyssey: using hosted LLM APIs](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/15-nlp-llm/06-using-hosted-llm-apis) · [Agentic Engineering: M08-02 cost](https://github.com/NirajTarway/agentic-engineering/tree/main/m08-risk/02-cost)
+See also: [AI Odyssey: using hosted LLM APIs](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/15-nlp-llm/06-using-hosted-llm-apis) ([being written; read this until then](../../WHILE_YOU_WAIT.md#hosted-apis)) · [Agentic Engineering: M08-02 cost](https://github.com/NirajTarway/agentic-engineering/tree/main/m08-risk/02-cost)
 
 ---
 Previous: [E07-03 Caching: exact and semantic](../03-caching-exact-and-semantic/README.md) · Module: [E07 Inference and cost](../README.md) · Next: [E08-01 The gateway: guards, routing and fallback](../../e08-architecture-and-feedback/01-the-gateway/README.md)

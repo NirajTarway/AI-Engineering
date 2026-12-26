@@ -7,6 +7,16 @@
 >
 > **Prerequisites:** [E03-03](../03-defending-your-prompts/README.md), [E01-02](../../e01-foundations/02-foundation-models-for-builders/README.md) · **Time:** about 50 minutes · **Tools:** Python 3.11+ and a terminal. No API key, no GPU, no money: the lab uses `fakellm`, a deterministic stand-in for a model.
 
+<!-- picture: made by tools/build_playgrounds.py -->
+## The picture
+
+![What does a token budget buy?](images/picture.png)
+
+Twelve chunks, one budget. "Best score first" is simple, but one long chunk can push out several good short ones: at 70 tokens it packs half of what is possible.
+
+**Play with it:** [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NirajTarway/ai-engineering/blob/main/e03-prompts-and-context/04-building-context/playground.ipynb) or open [playground.ipynb](playground.ipynb) in your editor. Answer its "Predict first" questions, then move the sliders. *(Calculated, not measured on a real model.)*
+<!-- end picture -->
+
 ## Why it matters
 
 The model only knows what the prompt contains. Most product quality problems are context problems: the right fact was not there, the wrong fact was, or the right fact was buried. Building context is selecting, de-duplicating, ordering and fitting text, and it deserves tests like any other code.
@@ -33,6 +43,24 @@ Budget 40 tokens. Chunks: A (score 0.9, 25 tokens), B (0.8, 20), C (0.7, 12), D 
 3. Selected: A and C, 37 tokens.
 4. Order: best (A) first, second best (C) last; with two chunks that is simply A, C.
 5. Format as `[A] text` lines followed by the question, so the model can cite `[A]`.
+
+<!-- results: made by tools/build_playgrounds.py -->
+## Results from the playground
+
+| Budget | Best score first | Best per token first | Best possible |
+| --- | --- | --- | --- |
+| 40 | 1.64 | 1.69 | 1.69 |
+| 70 | 1.47 | 2.85 | 2.85 |
+| 100 | 2.56 | 3.70 | 3.70 |
+| 150 | 4.07 | 4.55 | 4.70 |
+| 250 | 5.57 | 5.85 | 6.32 |
+
+- 'Best first' can get worse when the budget grows: at 40 tokens it packs 1.64, at 70 only 1.47, because the longest chunk now fits.
+- 'Best per token' is close to the optimum here, but it prefers short chunks, also when only the long one has the answer.
+- Chunks of similar length make the whole problem small.
+
+**Where this picture is wrong:** Values simply add up here. Real chunks repeat each other, so the second one about the same topic is worth less.
+<!-- end results -->
 
 ## In practice: the budget that forgot the labels
 
@@ -91,7 +119,7 @@ Checked on 2026-12-25 (links opened and returned a page; contents not re-read in
 - [Lost in the Middle: How Language Models Use Long Contexts](https://arxiv.org/abs/2307.03172)
 - [Chip Huyen: AI Engineering (book page)](https://huyenchip.com/books/)
 
-See also: [AI Odyssey: the RAG pipeline](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/16-prompt-rag/05-rag-pipeline) · [Agentic Engineering: M05-04 context engineering](https://github.com/NirajTarway/agentic-engineering/tree/main/m05-spec-context/04-context-engineering)
+See also: [AI Odyssey: the RAG pipeline](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/16-prompt-rag/05-rag-pipeline) ([being written; read this until then](../../WHILE_YOU_WAIT.md#rag)) · [Agentic Engineering: M05-04 context engineering](https://github.com/NirajTarway/agentic-engineering/tree/main/m05-spec-context/04-context-engineering)
 
 ---
 Previous: [E03-03 Defending your prompts](../03-defending-your-prompts/README.md) · Module: [E03 Prompts and context](../README.md) · Next: [E04-01 Retrieval basics](../../e04-rag-and-agents/01-retrieval-basics/README.md)

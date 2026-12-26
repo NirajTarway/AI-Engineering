@@ -7,6 +7,16 @@
 >
 > **Prerequisites:** [E08-02](../02-observability-for-llm-apps/README.md), [E02-04](../../e02-evaluation/04-golden-sets-and-comparing-models/README.md) · **Time:** about 45 minutes · **Tools:** Python 3.11+ and a terminal. No API key, no GPU, no money: the lab uses `fakellm`, a deterministic stand-in for a model.
 
+<!-- picture: made by tools/build_playgrounds.py -->
+## The picture
+
+![Who clicks on thumbs down?](images/picture.png)
+
+Unhappy users vote five times as often as happy ones. A product that satisfies 80% of its users then shows 44% thumbs up.
+
+**Play with it:** [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NirajTarway/ai-engineering/blob/main/e08-architecture-and-feedback/03-user-feedback-as-data/playground.ipynb) or open [playground.ipynb](playground.ipynb) in your editor. Answer its "Predict first" questions, then move the sliders. *(Calculated, not measured on a real model.)*
+<!-- end picture -->
+
 ## Why it matters
 
 Real users find failures your test set never imagined. Feedback is the cheapest source of new evaluation cases, if you capture it, read it with care and keep personal data out. It is also the cheapest source of wrong conclusions: few people vote, and not at random.
@@ -34,6 +44,24 @@ Events for answer a1: down, regenerate. For a2: up, copy. For a3: edit.
 2. With threshold -1.0 only a1 becomes a candidate case.
 3. Its prompt contains `mail me at jo@x.example`: flagged for privacy review; **you** redact it before it joins the golden set.
 4. Satisfaction over explicit votes: 1 up, 1 down: 0.5. With only 2 votes that number means very little.
+
+<!-- results: made by tools/build_playgrounds.py -->
+## Results from the playground
+
+| Really satisfied | Unhappy users vote 5 times as often | Twice as often | Equally often |
+| --- | --- | --- | --- |
+| 50% | 17% | 33% | 50% |
+| 70% | 32% | 54% | 70% |
+| 80% | 44% | 67% | 80% |
+| 90% | 64% | 82% | 90% |
+| 95% | 79% | 90% | 95% |
+
+- The level of the vote share means little; you can only compare it with itself, under the same voting habits.
+- A new, more visible button changes the habits and so the number, without any change of the product.
+- Use votes to find cases to read, and a sampled review to measure quality.
+
+**Where this picture is wrong:** Two groups with fixed habits. Real habits differ by country, by device and by mood.
+<!-- end results -->
 
 ## In practice: the copy button that lied
 
@@ -94,7 +122,7 @@ Checked on 2026-12-25 (links opened and returned a page; contents not re-read in
 - [Chip Huyen: AI Engineering (book page)](https://huyenchip.com/books/)
 - [People + AI Guidebook: feedback and control](https://pair.withgoogle.com/guidebook/)
 
-See also: [AI Odyssey: monitoring, data drift and retraining](https://github.com/NirajTarway/ai-odyssey/tree/main/06-production/20-mlops/05-monitoring-data-drift-retraining)
+See also: [AI Odyssey: monitoring, data drift and retraining](https://github.com/NirajTarway/ai-odyssey/tree/main/06-production/20-mlops/05-monitoring-data-drift-retraining) ([being written; read this until then](../../WHILE_YOU_WAIT.md#monitoring-and-drift))
 
 ---
 Previous: [E08-02 Observability for LLM apps](../02-observability-for-llm-apps/README.md) · Module: [E08 Architecture and feedback](../README.md) · Next: [E08-04 The iteration loop](../04-the-iteration-loop/README.md)

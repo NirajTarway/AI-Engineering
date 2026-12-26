@@ -6,4 +6,6 @@ This is the content repository of **AI Engineering: Building AI Products**. Plan
 - Every lesson must pass `python tools/validate_course.py`: starter fails with the documented score, the reference in `solution/` passes.
 - Never commit secrets; use obviously fake values (`sk-FAKE-for-lab-only`). Do not put the maintainer's personal details in content.
 - Do not copy or paraphrase text from Chip Huyen's book or any other source; write original explanations and cite.
+- `playground.ipynb`, `real_data.ipynb`, `images/picture.png` and the marked sections of a lesson are generated: edit `tools/playgrounds/` and run `python tools/build_playgrounds.py`. A playground says whether its numbers are calculated, simulated or measured, and what the picture leaves out. Playgrounds may need numpy, matplotlib and ipywidgets; labs may not.
+- Links to unfinished AI Odyssey lessons carry a mark: run `python tools/odyssey_links.py`.
 - Tool and vendor details are dated "Checked on <date>" or marked unchecked. Do not quote prices.

@@ -13,10 +13,10 @@ PAGE = r"""<!DOCTYPE html>
 <title>%(title)s</title><style>
 *{box-sizing:border-box}html,body{margin:0;height:100%%;background:#101828;font-family:"Segoe UI",system-ui,sans-serif;color:#1d2939}
 .s{display:none;position:absolute;inset:0;padding:5vh 7vw 9vh;background:#fff;flex-direction:column;justify-content:center;overflow:hidden}
-.s.on{display:flex}.s:has(.dia){padding:3vh 2vw 7vh}.s h1{font-size:2.1em;margin:.1em 0;color:#0b4a6f}.s h2{font-size:1.35em;margin:0 0 .7em;color:#0b4a6f;border-bottom:3px solid #f79009;padding-bottom:.2em}
+.s.on{display:flex}.s:has(.dia),.s:has(.chart){padding:3vh 2vw 7vh}.s h1{font-size:2.1em;margin:.1em 0;color:#0b4a6f}.s h2{font-size:1.35em;margin:0 0 .7em;color:#0b4a6f;border-bottom:3px solid #f79009;padding-bottom:.2em}
 .b{font-size:1em;line-height:1.45}.b p{margin:.45em 0}.b li{margin:.38em 0}.tag{color:#b54708;font-weight:600;font-size:.72em;letter-spacing:.04em}
 .title{background:#0b4a6f}.title h1,.title .b,.title .tag{color:#fff}code{background:#f2f4f7;padding:.05em .3em;border-radius:4px;font-size:.92em}
-.title code{color:#0b4a6f}.dia{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}.dia svg{width:100%%;height:100%%;max-width:100%%!important}.dia pre{font-size:.6em;overflow:auto;max-height:100%%}
+.title code{color:#0b4a6f}.dia{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}.dia svg{width:100%%;height:100%%;max-width:100%%!important}.chart{flex:1;min-height:0;width:100%%;object-fit:contain}.dia pre{font-size:.6em;overflow:auto;max-height:100%%}
 #bar{position:fixed;bottom:0;left:0;right:0;padding:.5em 1em;font-size:14px;color:#475467;display:flex;justify-content:space-between;z-index:5}
 #notes{display:none;position:fixed;left:0;right:0;bottom:0;max-height:40vh;overflow:auto;background:#fffaeb;border-top:3px solid #f79009;padding:1em 7vw 2.5em;font-size:17px;line-height:1.45;z-index:4}
 body.n #notes{display:block}body:has(.title.on) #bar{color:#d1e9ff}.note{display:none}
@@ -96,6 +96,10 @@ def lesson(readme):
         add("Why it matters", f'<div class="b">{ps(why[:2])}</div>', "<p>Before showing this, ask: when did you last see something like it?</p>")
     if idea:
         add("The idea", f'<div class="b">{ps(idea[:2])}</div>')
+    chart = re.search(r"^## The picture\n\n!\[([^\]]*)\]\(([^)]+)\)\n\n(.*)$", md, re.M)
+    if chart:
+        src = (pathlib.PurePosixPath("..") / readme.parent.relative_to(ROOT).as_posix() / chart[2]).as_posix()
+        add(chart[1], f'<img class="chart" src="{html.escape(src)}" alt="{html.escape(chart[3])}">', f"<p>Before you show this slide, ask the question and collect guesses.</p><p>{inline(chart[3])}</p><p>Then open playground.ipynb and move the sliders together.</p>")
     con = section(md, "Concepts")
     terms = [t for t in items(con) + paragraphs(con) if t.startswith("**")]
     for k in range(0, len(terms), 5):

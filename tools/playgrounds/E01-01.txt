@@ -1,0 +1,36 @@
+QUESTION: Is a measured gain real, or is it a small test set?
+KIND: simulated
+CAPTION: The same model with the same true gain of 0.04. With 50 test cases you may measure anything from -0.12 to +0.20; with 1,000 you get close to the truth.
+PREDICT: The model is truly 0.04 better than the rule. With 50 test cases, how often will it look at least 0.05 better? | How many cases do you need before the measured gain is usually within 0.03 of the truth?
+NOTICE: With 10 cases the gain can only move in steps of 0.1, so 'plus 0.04' cannot even be seen. | A margin of 0.05 protects you from paying for nothing only if the test set is large enough to measure 0.05. | The spread shrinks slowly: four times as many cases make it half as wide.
+LIMIT: Rule and model are drawn independently here. In reality they are tested on the same cases, which makes the comparison sharper (E02-04 uses that).
+%% model
+def measured_gains(true_gain, cases, rule=0.60, repeats=4000, seed=1):
+    """What you would measure if you repeated the whole comparison many times."""
+    rng = np.random.default_rng(seed)
+    return (rng.binomial(cases, rule + true_gain, repeats) - rng.binomial(cases, rule, repeats)) / cases
+%% picture
+def picture(true_gain=0.04, cases=50, margin=0.05):
+    ax = chart(f"Measured gain when the true gain is {true_gain:.2f}", "test cases", "measured gain (middle 90% of tries)")
+    sizes = sorted({10, 50, 200, 1000, cases})
+    for i, n in enumerate(sizes):
+        g = measured_gains(true_gain, n)
+        low, mid, high = np.quantile(g, [0.05, 0.5, 0.95])
+        ax.plot([i, i], [low, high], color=ORANGE if n == cases else BLUE, linewidth=9, alpha=0.75, solid_capstyle="butt")
+        ax.plot(i, mid, "o", color="white", markeredgecolor="#333333", markersize=8)
+        ax.annotate(f"{np.mean(g >= margin):.0%} reach the margin", (i, high), xytext=(0, 6), textcoords="offset points", ha="center", fontsize=9)
+    ax.axhline(true_gain, color="#333333", linewidth=1)
+    ax.axhline(margin, color=GREY, linewidth=1, linestyle="--")
+    ax.text(len(sizes) - 0.55, margin, " margin", va="bottom", ha="right", fontsize=9, color="#555555")
+    ax.set_xticks(range(len(sizes)), sizes)
+    ax.set_xlim(-0.5, len(sizes) - 0.5)
+    ax.margins(y=0.12)
+%% results
+def results():
+    rows = []
+    for n in (10, 50, 200, 1000):
+        g = measured_gains(0.04, n)
+        rows.append([n, f"{np.quantile(g, .05):+.2f} to {np.quantile(g, .95):+.2f}", f"{np.mean(g >= 0.05):.0%}", f"{np.mean(g <= 0):.0%}"])
+    return ["Test cases", "Measured gain, middle 90%", "Reaches the 0.05 margin", "Looks no better than the rule"], rows
+%% controls
+true_gain=FloatSlider(min=0, max=0.2, step=0.01, value=0.04), cases=IntSlider(min=10, max=1000, step=10, value=50), margin=FloatSlider(min=0, max=0.15, step=0.01, value=0.05)

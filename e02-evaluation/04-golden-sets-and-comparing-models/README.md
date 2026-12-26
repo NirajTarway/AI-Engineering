@@ -7,6 +7,16 @@
 >
 > **Prerequisites:** [E02-03](../03-ai-as-a-judge/README.md) · **Time:** about 50 minutes · **Tools:** Python 3.11+ and a terminal. No API key, no GPU, no money: the lab uses `fakellm`, a deterministic stand-in for a model.
 
+<!-- picture: made by tools/build_playgrounds.py -->
+## The picture
+
+![How lopsided must a comparison be before you may believe it?](images/picture.png)
+
+The same win share means different things. 60% wins prove nothing with 10 decisive cases, and a lot with 100 or more.
+
+**Play with it:** [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NirajTarway/ai-engineering/blob/main/e02-evaluation/04-golden-sets-and-comparing-models/playground.ipynb) or open [playground.ipynb](playground.ipynb) in your editor. Answer its "Predict first" questions, then move the sliders. *(Calculated, not measured on a real model.)*
+<!-- end picture -->
+
 ## Why it matters
 
 Choosing between two prompts or models is the decision you make most often. A small, careful set of cases that you reuse every time is worth more than many casual spot checks. And with small sets, differences you see may be noise.
@@ -34,6 +44,24 @@ Model A passes 9 cases that model B fails; B passes 1 that A fails; both agree o
 4. Now suppose A wins 6 and B wins 4: p = 0.75. No claim possible; collect more cases.
 
 The lab builds each step.
+
+<!-- results: made by tools/build_playgrounds.py -->
+## Results from the playground
+
+| Decisive cases | Wins needed for p < 0.05 | That is |
+| --- | --- | --- |
+| 10 | 9 | 90% |
+| 20 | 15 | 75% |
+| 50 | 33 | 66% |
+| 100 | 61 | 61% |
+| 200 | 115 | 57% |
+
+- Only decisive cases count: 200 cases on which both agree add nothing.
+- With 10 decisive cases you need 9 wins.
+- "No difference proven" is not "proven equal": you may just have too few cases.
+
+**Where this picture is wrong:** One comparison. If you compare twenty prompts, one of them will look better by luck.
+<!-- end results -->
 
 ## In practice: the winner of a very small contest
 
@@ -91,7 +119,7 @@ Checked on 2026-12-25 (links opened and returned a page; contents not re-read in
 - [Sign test (Wikipedia)](https://en.wikipedia.org/wiki/Sign_test)
 - [Chip Huyen: AI Engineering (book page)](https://huyenchip.com/books/)
 
-See also: [AI Odyssey: evaluating LLM applications](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/16-prompt-rag/07-evaluating-llm-applications)
+See also: [AI Odyssey: evaluating LLM applications](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/16-prompt-rag/07-evaluating-llm-applications) ([being written; read this until then](../../WHILE_YOU_WAIT.md#evaluating-llm-applications))
 
 ---
 Previous: [E02-03 AI as a judge](../03-ai-as-a-judge/README.md) · Module: [E02 Evaluation](../README.md) · Next: [E02-05 Evaluating a whole application](../05-evaluating-a-whole-application/README.md)

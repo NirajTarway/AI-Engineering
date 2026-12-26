@@ -1,0 +1,41 @@
+QUESTION: Why does everything get slow at 90%?
+KIND: simulated
+CAPTION: Waiting time stays invisible for a long time and then explodes. Several copies behind one queue move the explosion to the right, but do not remove it.
+PREDICT: An answer takes 5 seconds. How long do you wait on average at 90% load with one place, before your answer even starts? | And with 8 places and 90% load?
+NOTICE: With 8 places the wait is short up to 80% and then climbs steeply: that is why the target is 70% and not 95%. | Many places behind one queue are much better than many separate queues. | At 100% there is no stable state: the queue only grows, so refuse early.
+LIMIT: Random arrivals and answer times (a standard queue model). Real traffic comes in bursts, which makes it worse.
+%% model
+def mean_wait(load, places, seconds=5.0, n=60_000, seed=13):
+    """Simulate a queue: each request takes the place that becomes free first."""
+    rng = np.random.default_rng(seed)
+    arrive = np.cumsum(rng.exponential(seconds / (places * load), n))
+    work = rng.exponential(seconds, n)
+    free, wait = [0.0] * places, 0.0
+    for a, w in zip(arrive.tolist(), work.tolist()):
+        i = free.index(min(free))
+        start = max(a, free[i])
+        wait += start - a
+        free[i] = start + w
+    return wait / n
+
+
+def theory_one_place(load, seconds=5.0):
+    return seconds * load / (1 - load)
+%% picture
+def picture(load=0.9, places=8):
+    ax = chart("Average time in the queue (an answer takes 5 seconds)", "how busy the places are", "seconds of waiting")
+    x = np.array([0.3, 0.5, 0.6, 0.7, 0.8, 0.85, 0.9, 0.94])
+    for p, color in ((1, ORANGE), (places, BLUE)):
+        ax.plot(x, [mean_wait(v, p, n=15_000) for v in x], "o-", color=color, label=f"{p} place" + ("s" if p > 1 else ""))
+    y = mean_wait(load, places, n=15_000)
+    ax.plot(load, y, "D", color="#333333", markersize=9)
+    ax.annotate(f"{y:.1f} s", (load, y), xytext=(-6, 10), textcoords="offset points", ha="right")
+    ax.axvline(0.7, color=GREY, linestyle="--", linewidth=1)
+    ax.text(0.695, ax.get_ylim()[1] * 0.95, "target 70%", ha="right", va="top")
+    percent(ax, "x")
+    ax.legend(loc="upper left")
+%% results
+def results():
+    return ["Load", "1 place, simulated", "1 place, formula", "8 places, simulated"], [[f"{v:.0%}", f"{mean_wait(v, 1):.1f} s", f"{theory_one_place(v):.1f} s", f"{mean_wait(v, 8):.2f} s"] for v in (0.5, 0.7, 0.8, 0.9)]
+%% controls
+load=FloatSlider(min=0.3, max=0.95, step=0.05, value=0.9), places=IntSlider(min=2, max=16, value=8)

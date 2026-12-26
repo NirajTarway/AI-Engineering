@@ -7,6 +7,16 @@
 >
 > **Prerequisites:** [E01-01](../01-from-ml-engineering-to-ai-engineering/README.md) · **Time:** about 45 minutes · **Tools:** Python 3.11+ and a terminal. No API key, no GPU, no money: the lab uses `fakellm`, a deterministic stand-in for a model.
 
+<!-- picture: made by tools/build_playgrounds.py -->
+## The picture
+
+![How often does a pilot give the right go or no-go?](images/picture.png)
+
+A threshold of 0.85 and three pilot sizes. A pilot of 20 answers often says "go" to a product that is really at 0.80.
+
+**Play with it:** [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NirajTarway/ai-engineering/blob/main/e01-foundations/03-planning-an-ai-product/playground.ipynb) or open [playground.ipynb](playground.ipynb) in your editor. Answer its "Predict first" questions, then move the sliders. *(Calculated, not measured on a real model.)*
+<!-- end picture -->
+
 ## Why it matters
 
 Products built on models fail less from the model than from vague goals: 'make support smarter' has no test. A brief with a number you can check turns the project into engineering. It also gives you a way to say no.
@@ -34,6 +44,24 @@ A team proposes a 'refund-policy assistant'.
 4. A pilot gives correct 0.88, cites 0.90, latency 2,400. **You** compare each with its threshold: citation fails, so it is **no-go** until fixed.
 
 The lab has you write `BRIEF.md` and the decision function.
+
+<!-- results: made by tools/build_playgrounds.py -->
+## Results from the playground
+
+| True quality | Pilot of 20 | Pilot of 100 | Pilot of 400 |
+| --- | --- | --- | --- |
+| 0.75 | 23% | 1% | 0% |
+| 0.80 | 41% | 13% | 1% |
+| 0.85 | 65% | 57% | 53% |
+| 0.90 | 87% | 96% | 100% |
+| 0.95 | 98% | 100% | 100% |
+
+- A small pilot makes both mistakes: it lets weak products through and stops good ones.
+- A product exactly at the threshold gets a coin toss, whatever the size of the pilot.
+- Decide the size of the pilot from the mistake you fear, before you see the result.
+
+**Where this picture is wrong:** It assumes that pilot questions are like real ones. If they are easier, no pilot size helps.
+<!-- end results -->
 
 ## In practice: the assistant nobody asked for
 

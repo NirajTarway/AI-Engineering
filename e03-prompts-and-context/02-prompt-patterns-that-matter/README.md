@@ -7,6 +7,16 @@
 >
 > **Prerequisites:** [E03-01](../01-prompts-as-versioned-artifacts/README.md) · **Time:** about 50 minutes · **Tools:** Python 3.11+ and a terminal. No API key, no GPU, no money: the lab uses `fakellm`, a deterministic stand-in for a model.
 
+<!-- picture: made by tools/build_playgrounds.py -->
+## The picture
+
+![When does asking five times help?](images/picture.png)
+
+A vote makes a good step better and a bad step worse. Below 50% per call, more votes only make you more certain of the wrong answer.
+
+**Play with it:** [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NirajTarway/ai-engineering/blob/main/e03-prompts-and-context/02-prompt-patterns-that-matter/playground.ipynb) or open [playground.ipynb](playground.ipynb) in your editor. Answer its "Predict first" questions, then move the sliders. *(Calculated, not measured on a real model.)*
+<!-- end picture -->
+
 ## Why it matters
 
 Most product prompts use the same handful of patterns. Knowing them as small, testable functions, rather than hand-typed text, makes them reusable and evaluable.
@@ -32,6 +42,24 @@ Extract a city from a message, then fetch its weather note.
 3. Testing step 1 alone on 20 messages is easy; testing the combined prompt is harder.
 4. For a shaky step, run it 5 times at temperature 0.7: answers `Lisbon, lisbon, Lisbon, Porto, Lisbon`. After normalising, `lisbon` wins 4 of 5.
 5. Cost: step 1 now costs 5 calls instead of 1. **You** decide if the reliability gain earns that.
+
+<!-- results: made by tools/build_playgrounds.py -->
+## Results from the playground
+
+| One call | 3 votes | 5 votes | 15 votes |
+| --- | --- | --- | --- |
+| 40% | 35% | 32% | 21% |
+| 50% | 50% | 50% | 50% |
+| 60% | 65% | 68% | 79% |
+| 70% | 78% | 84% | 95% |
+| 90% | 97% | 99% | 100% |
+
+- The largest gain comes from the first two or three extra votes.
+- Voting multiplies the cost: 5 votes are 5 calls.
+- Voting cannot repair a prompt that is wrong more often than right.
+
+**Where this picture is wrong:** Two possible answers and independent mistakes. Calls to the same model tend to make the same mistake, so the real gain is smaller.
+<!-- end results -->
 
 ## In practice: the example that taught the wrong lesson
 
@@ -91,7 +119,7 @@ Checked on 2026-12-25 (links opened and returned a page; contents not re-read in
 - [Language Models are Few-Shot Learners](https://arxiv.org/abs/2005.14165)
 - [Self-Consistency Improves Chain of Thought Reasoning](https://arxiv.org/abs/2203.11171)
 
-See also: [AI Odyssey: prompt engineering basics](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/16-prompt-rag/01-prompt-engineering-basics) · [AI Odyssey: advanced prompting techniques](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/16-prompt-rag/02-advanced-prompting-techniques)
+See also: [AI Odyssey: prompt engineering basics](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/16-prompt-rag/01-prompt-engineering-basics) ([being written; read this until then](../../WHILE_YOU_WAIT.md#prompting)) · [AI Odyssey: advanced prompting techniques](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/16-prompt-rag/02-advanced-prompting-techniques) ([being written; read this until then](../../WHILE_YOU_WAIT.md#prompting))
 
 ---
 Previous: [E03-01 Prompts as versioned artifacts](../01-prompts-as-versioned-artifacts/README.md) · Module: [E03 Prompts and context](../README.md) · Next: [E03-03 Defending your prompts](../03-defending-your-prompts/README.md)

@@ -1,0 +1,50 @@
+QUESTION: How much keyword and how much meaning?
+KIND: calculated
+CAPTION: Keyword search alone fails on paraphrases, and meaning alone stumbles over codes such as E42. In this small help centre every blend in the middle handles both.
+PREDICT: A user types "error E42". Which search finds the right page: keyword or meaning? | A user writes "money back" and the text says "refund". Which one now?
+NOTICE: Keyword search is excellent when users type the exact word: a product code, an error number. | Paraphrases have no word in common with the text, so keyword search is blind. | The best alpha depends on your mix of questions: measure it on real ones (E04-02).
+LIMIT: "Meaning" is a small hand-written list of related words here, not a real embedding model. It shows the trade-off, not the quality of a product.
+%% model
+DOCS = ["refund within 30 days for damaged items", "shipping takes five days to europe", "error E42 means the battery is empty", "reset your password in settings",
+        "delete your account and all data", "warranty lasts two years for devices", "error E17 means the lid is open", "invoice is sent by email each month"]
+EXACT = [("refund damaged items", 0), ("shipping to europe", 1), ("error E42", 2), ("reset password", 3), ("delete account", 4), ("warranty devices", 5), ("error E17", 6), ("invoice email", 7)]
+PARAPHRASE = [("money back broken product", 0), ("when does my parcel arrive", 1), ("machine has no power", 2), ("cannot log in", 3), ("remove my profile", 4), ("guarantee how long", 5), ("cover not closed", 6), ("where is my bill", 7)]
+TOPICS = [{"refund", "money", "back", "return"}, {"shipping", "parcel", "arrive", "delivery"}, {"battery", "power", "machine"}, {"password", "log", "login", "reset"},
+          {"delete", "remove", "account", "profile"}, {"warranty", "guarantee", "long", "lasts"}, {"lid", "cover", "closed", "open"}, {"invoice", "bill"}, {"damaged", "broken"}, {"error"}, {"items", "product", "devices"}]
+
+
+def keyword(query, doc):
+    q, d = set(query.split()), set(doc.split())
+    return len(q & d) / len(q)
+
+
+def meaning(query, doc):
+    """Cosine similarity of topic vectors: a stand-in for embeddings. It does not see codes such as E42."""
+    vec = lambda text: np.array([len(t & set(text.split())) for t in TOPICS], dtype=float)
+    a, b = vec(query), vec(doc)
+    return float(a @ b / (np.linalg.norm(a) * np.linalg.norm(b))) if a.any() and b.any() else 0.0
+
+
+def mrr(questions, alpha):
+    """alpha 1: keyword only; alpha 0: meaning only. Ties count against us."""
+    total = 0.0
+    for query, right in questions:
+        s = [alpha * keyword(query, d) + (1 - alpha) * meaning(query, d) for d in DOCS]
+        total += 1 / sum(v >= s[right] - 1e-9 for v in s)
+    return total / len(questions)
+%% picture
+def picture(alpha=0.5, paraphrased=0.5):
+    ax = chart("Keyword search, meaning search, and blends", "alpha (0: meaning only, 1: keyword only)", "MRR (1.0: right document always first)")
+    a = np.linspace(0, 1, 41)
+    exact, para = np.array([mrr(EXACT, v) for v in a]), np.array([mrr(PARAPHRASE, v) for v in a])
+    ax.plot(a, exact, color=BLUE, label="exact words")
+    ax.plot(a, para, color=ORANGE, label="paraphrases")
+    ax.plot(a, (1 - paraphrased) * exact + paraphrased * para, color="#333333", linestyle="--", label=f"mix with {paraphrased:.0%} paraphrases")
+    ax.axvline(alpha, color=GREY, linewidth=1)
+    ax.set_ylim(0, 1.05)
+    ax.legend(loc="lower left")
+%% results
+def results():
+    return ["alpha", "Exact words", "Paraphrases", "Half and half"], [[f"{a:.2f}", f"{mrr(EXACT, a):.2f}", f"{mrr(PARAPHRASE, a):.2f}", f"{(mrr(EXACT, a) + mrr(PARAPHRASE, a)) / 2:.2f}"] for a in (0, 0.25, 0.5, 0.75, 1)]
+%% controls
+alpha=FloatSlider(min=0, max=1, step=0.05, value=0.5), paraphrased=FloatSlider(min=0, max=1, step=0.1, value=0.5)

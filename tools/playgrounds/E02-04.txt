@@ -1,0 +1,34 @@
+QUESTION: How lopsided must a comparison be before you may believe it?
+KIND: calculated
+CAPTION: The same win share means different things. 60% wins prove nothing with 10 decisive cases, and a lot with 100 or more.
+PREDICT: 7 wins and 3 losses: is that enough to say "better"? | And 70 wins and 30 losses?
+NOTICE: Only decisive cases count: 200 cases on which both agree add nothing. | With 10 decisive cases you need 9 wins. | "No difference proven" is not "proven equal": you may just have too few cases.
+LIMIT: One comparison. If you compare twenty prompts, one of them will look better by luck.
+%% model
+def p_value(wins, losses):
+    """Chance of a split at least this lopsided, if both were equally good (two-sided sign test)."""
+    n, k = wins + losses, max(wins, losses)
+    return min(1.0, 2 * sum(math.comb(n, i) for i in range(k, n + 1)) / 2**n) if n else 1.0
+%% picture
+def picture(wins=9, losses=1):
+    ax = chart("How surprising is this result, if both are equally good?", "share of decisive cases won", "p-value (small: hard to explain by luck)")
+    for n, color in ((10, ORANGE), (30, BLUE), (100, AQUA)):
+        k = np.arange(math.ceil(n / 2), n + 1)
+        ax.plot(k / n, [p_value(int(w), int(n - w)) for w in k], "o-", color=color, markersize=4, label=f"{n} decisive cases")
+    ax.axhline(0.05, color=GREY, linestyle="--", linewidth=1)
+    ax.text(1.0, 0.055, "0.05", ha="right", va="bottom", color="#555555")
+    if wins + losses:
+        share, p = max(wins, losses) / (wins + losses), p_value(wins, losses)
+        ax.plot(share, p, "D", color="#333333", markersize=9)
+        ax.annotate(f"{wins} to {losses}: p = {p:.3f}", (share, p), xytext=(0, 45), textcoords="offset points", ha="center", arrowprops={"arrowstyle": "-", "color": "#333333"})
+    percent(ax, "x")
+    ax.legend()
+%% results
+def results():
+    rows = []
+    for n in (10, 20, 50, 100, 200):
+        need = next(w for w in range(n // 2, n + 1) if p_value(w, n - w) < 0.05)
+        rows.append([n, need, f"{need / n:.0%}"])
+    return ["Decisive cases", "Wins needed for p < 0.05", "That is"], rows
+%% controls
+wins=IntSlider(min=0, max=100, value=9), losses=IntSlider(min=0, max=100, value=1)

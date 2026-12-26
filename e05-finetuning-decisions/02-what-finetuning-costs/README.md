@@ -7,6 +7,16 @@
 >
 > **Prerequisites:** [E05-01](../01-prompt-rag-or-finetune/README.md) · **Time:** about 45 minutes · **Tools:** Python 3.11+ and a terminal. No API key, no GPU, no money: the lab uses `fakellm`, a deterministic stand-in for a model.
 
+<!-- picture: made by tools/build_playgrounds.py -->
+## The picture
+
+![How little does LoRA train, and what does it save?](images/picture.png)
+
+Memory for training a model, by the lesson's rule of thumb. LoRA needs little more than the weights themselves.
+
+**Play with it:** [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NirajTarway/ai-engineering/blob/main/e05-finetuning-decisions/02-what-finetuning-costs/playground.ipynb) or open [playground.ipynb](playground.ipynb) in your editor. Answer its "Predict first" questions, then move the sliders. *(Calculated, not measured on a real model.)*
+<!-- end picture -->
+
 ## Why it matters
 
 Whether you can finetune at all often comes down to memory. Understanding where the numbers come from lets you judge a vendor's claim or your own hardware, and explains why low-rank adapters made finetuning accessible.
@@ -39,6 +49,23 @@ A 7-billion-parameter model in 16-bit: `7e9 * 2 / 1e9 = 14` GB of weights.
 2. LoRA with 4 million trainable parameters: 14 GB plus `4e6 * 12 / 1e9 = 0.048` GB: about 14.05 GB.
 
 This is why a single machine can adapt a model it could never fully train. (Numbers here are teaching estimates, not measurements.)
+
+<!-- results: made by tools/build_playgrounds.py -->
+## Results from the playground
+
+| Model | Full finetuning | LoRA, rank 8 | LoRA, rank 64 |
+| --- | --- | --- | --- |
+| 1 billion | 14 GB | 2.0 GB | 2.4 GB |
+| 7 billion | 98 GB | 14.3 GB | 16.6 GB |
+| 13 billion | 182 GB | 26.6 GB | 30.9 GB |
+| 70 billion | 980 GB | 143.3 GB | 166.2 GB |
+
+- The weights cost the same in both cases; the difference is the training state for each trained parameter.
+- Rank 8 trains about 0.4% of a 4,096 x 4,096 matrix.
+- The trained share depends on the rank, the memory hardly does.
+
+**Where this picture is wrong:** Rules of thumb: 2 bytes per weight and 12 bytes of training state per trained parameter. Activations and overhead come on top.
+<!-- end results -->
 
 ## In practice: the training run that died at step one
 
@@ -98,7 +125,7 @@ Checked on 2026-12-25 (links opened and returned a page; contents not re-read in
 - [LoRA: Low-Rank Adaptation of Large Language Models](https://arxiv.org/abs/2106.09685)
 - [QLoRA: Efficient Finetuning of Quantized LLMs](https://arxiv.org/abs/2305.14314)
 
-See also: [AI Odyssey: LoRA and QLoRA](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/18-fine-tuning/02-lora-and-qlora)
+See also: [AI Odyssey: LoRA and QLoRA](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/18-fine-tuning/02-lora-and-qlora) ([being written; read this until then](../../WHILE_YOU_WAIT.md#fine-tuning))
 
 ---
 Previous: [E05-01 Prompt, RAG or finetune?](../01-prompt-rag-or-finetune/README.md) · Module: [E05 Finetuning decisions](../README.md) · Next: [E05-03 Preparing finetuning data](../03-preparing-finetuning-data/README.md)

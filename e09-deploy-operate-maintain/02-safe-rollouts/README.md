@@ -7,6 +7,16 @@
 >
 > **Prerequisites:** [E09-01](../01-from-code-to-a-running-service/README.md), [E02-04](../../e02-evaluation/04-golden-sets-and-comparing-models/README.md) · **Time:** about 55 minutes · **Tools:** Python 3.11+ and a terminal. No API key, no GPU, no money: the lab runs offline.
 
+<!-- picture: made by tools/build_playgrounds.py -->
+## The picture
+
+![How bad may a release be before the canary sees it?](images/picture.png)
+
+The old version is bad in 4% of requests, and the rule allows 6%. With 200 canary requests a release at 8% still passes about one time in five.
+
+**Play with it:** [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NirajTarway/ai-engineering/blob/main/e09-deploy-operate-maintain/02-safe-rollouts/playground.ipynb) or open [playground.ipynb](playground.ipynb) in your editor. Answer its "Predict first" questions, then move the sliders. *(Calculated, not measured on a real model.)*
+<!-- end picture -->
+
 ## Why it matters
 
 The golden set says the new prompt is better. The golden set has 200 cases; tomorrow brings 20,000 questions nobody imagined. A staged rollout limits how many people meet a mistake, and a rehearsed way back limits for how long.
@@ -34,6 +44,25 @@ The old version is bad in 40 of 1,000 requests (0.04). You allow 0.02 extra, so 
 3. With 13 bad of 200 the verdict is `rollback`.
 4. With 13 bad after only 50 requests it is `rollback` at once: even 150 perfect answers could not bring it to 12.
 5. Stages 5, 25, 100: `go` moves 5 to 25; `rollback` moves any stage to 0. **You** wrote these numbers down before the rollout.
+
+<!-- results: made by tools/build_playgrounds.py -->
+## Results from the playground
+
+| True bad rate | 200 requests | 1,000 requests | 5,000 requests |
+| --- | --- | --- | --- |
+| 4% | 6% | 0% | 0% |
+| 5% | 20% | 7% | 0% |
+| 6% | 42% | 47% | 48% |
+| 7% | 65% | 88% | 100% |
+| 8% | 82% | 99% | 100% |
+| 12% | 100% | 100% | 100% |
+
+- Clear disasters are caught by any canary; the size matters for small damage.
+- A release at 5% is within the rule, and still a canary of 200 stops it one time in five. Close to the limit, the verdict is mostly luck.
+- Decide the size before the rollout. Looking again and again until it says "go" is cheating.
+
+**Where this picture is wrong:** One look at the end of the stage. The lab's rule can also stop early, when the allowed number of bad requests is used up.
+<!-- end results -->
 
 ## In practice: the canary that was too small to sing
 

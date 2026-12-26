@@ -1,0 +1,28 @@
+QUESTION: Do three weak defences make a strong one?
+KIND: calculated
+CAPTION: Layers that each stop 70% of attacks. If their blind spots differ, four layers let less than 1% through; if they overlap, much more gets past.
+PREDICT: Each layer stops 70%. How much gets through three layers? | Two layers that look for the same words: are they better than one?
+NOTICE: Adding a different kind of defence helps more than adding a similar one. | Two filters for bad words share a blind spot; a filter and a missing permission do not. | The line never reaches zero: decide what the attacker can do when everything fails (least privilege).
+LIMIT: Attackers adapt and try again: 1% per attempt is a success after some hundred attempts.
+%% model
+def gets_through(stops, layers, overlap):
+    """overlap 0: blind spots are independent; overlap 1: all layers miss the same attacks."""
+    miss = 1 - stops
+    return overlap * miss + (1 - overlap) * miss**layers
+%% picture
+def picture(stops=0.7, overlap=0.3):
+    ax = chart(f"Each layer stops {stops:.0%} of the attacks", "number of layers", "attacks that get through")
+    n = np.arange(1, 6)
+    for o, color, text in ((0, AQUA, "different blind spots"), (overlap, BLUE, f"{overlap:.0%} overlap"), (1, ORANGE, "the same blind spot")):
+        y = gets_through(stops, n, o)
+        ax.plot(n, y, "o-", color=color)
+        ax.annotate(f" {text}: {y[-1]:.1%}", (5, y[-1]), va="center", fontsize=10)
+    ax.set_xlim(0.8, 7.2)
+    ax.set_xticks(n)
+    ax.set_ylim(0, None)
+    percent(ax)
+%% results
+def results():
+    return ["Layers", "Different blind spots", "30% overlap", "Same blind spot"], [[n] + [f"{gets_through(0.7, n, o):.1%}" for o in (0, 0.3, 1)] for n in (1, 2, 3, 4)]
+%% controls
+stops=FloatSlider(min=0.1, max=0.95, step=0.05, value=0.7), overlap=FloatSlider(min=0, max=1, step=0.1, value=0.3)

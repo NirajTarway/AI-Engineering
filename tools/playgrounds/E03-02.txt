@@ -1,0 +1,30 @@
+QUESTION: When does asking five times help?
+KIND: calculated
+CAPTION: A vote makes a good step better and a bad step worse. Below 50% per call, more votes only make you more certain of the wrong answer.
+PREDICT: One call is right in 70% of cases. What do 5 votes give? | One call is right in 40%. Do 15 votes help?
+NOTICE: The largest gain comes from the first two or three extra votes. | Voting multiplies the cost: 5 votes are 5 calls. | Voting cannot repair a prompt that is wrong more often than right.
+LIMIT: Two possible answers and independent mistakes. Calls to the same model tend to make the same mistake, so the real gain is smaller.
+%% model
+def majority(p, votes):
+    """Chance that more than half of an odd number of independent votes are right."""
+    return sum(math.comb(votes, k) * p**k * (1 - p) ** (votes - k) for k in range(votes // 2 + 1, votes + 1))
+%% picture
+def picture(p=0.7, votes=5):
+    votes += 1 - votes % 2  # an even number could end in a tie
+    ax = chart("Right answers after a majority vote", "votes (calls per question)", "right answers")
+    n = np.arange(1, 22, 2)
+    for q, color in ((0.9, AQUA), (p, BLUE), (0.4, ORANGE)):
+        y = [majority(q, int(v)) for v in n]
+        ax.plot(n, y, "o-", color=color, markersize=4)
+        ax.annotate(f" one call: {q:.0%}", (n[-1], y[-1]), va="center", fontsize=10)
+    ax.plot(votes, majority(p, votes), "D", color="#333333", markersize=9)
+    ax.annotate(f"{votes} votes: {majority(p, votes):.0%}", (votes, majority(p, votes)), xytext=(6, -16), textcoords="offset points")
+    ax.set_ylim(0, 1.05)
+    ax.set_xlim(0, 26)
+    ax.set_xticks(n)
+    percent(ax)
+%% results
+def results():
+    return ["One call", "3 votes", "5 votes", "15 votes"], [[f"{p:.0%}"] + [f"{majority(p, v):.0%}" for v in (3, 5, 15)] for p in (0.4, 0.5, 0.6, 0.7, 0.9)]
+%% controls
+p=FloatSlider(min=0.05, max=0.95, step=0.05, value=0.7), votes=IntSlider(min=1, max=21, step=2, value=5)

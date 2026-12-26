@@ -1,0 +1,109 @@
+TITLE: How well does a model judge agree with people?
+FINDING: A public set of 5,755 votes on pairs of answers ([MT-Bench human judgments](https://huggingface.co/datasets/lmsys/mt_bench_human_judgments), CC BY 4.0) lets you test a judge the way this lesson asks. GPT-4 agrees with a person in 66% of the pairs of votes, two people agree with each other in 66%; without ties it is 86% and 83%. When only the order of the two answers was swapped, the judge changed its mind in 16% of the cases.
+%% md
+In 2023 a research team asked people and GPT-4 the same question many times: which of these two answers is better? They published every vote. Here you measure **how often the judge and the people agree**, the same way you would test a judge of your own.
+
+**Data:** [MT-Bench human judgments](https://huggingface.co/datasets/lmsys/mt_bench_human_judgments) by lmsys (Zheng and others, 2023, [paper](https://arxiv.org/abs/2306.05685)), licence CC BY 4.0. We use only the votes, not the texts; the judges are anonymous ids.
+
+**Predict first:** How often do two people agree on such a vote? And a person and GPT-4?
+%% code
+import collections
+import csv
+import io
+import pathlib
+import urllib.request
+
+import matplotlib.pyplot as plt
+import numpy as np
+
+FILE = "data/mt_bench_votes.csv"
+near = next((p / FILE for p in [pathlib.Path.cwd(), *pathlib.Path.cwd().parents] if (p / FILE).exists()), None)
+text = near.read_text(encoding="utf-8") if near else urllib.request.urlopen("https://raw.githubusercontent.com/NirajTarway/ai-engineering/main/" + FILE, timeout=60).read().decode("utf-8")
+VOTES = list(csv.DictReader(io.StringIO(text)))
+print(len(VOTES), "votes, for example", VOTES[0])
+%% code
+# one item = one question, one turn, one pair of models (in alphabetical order)
+items = collections.defaultdict(lambda: {"people": [], "gpt4": []})
+for v in VOTES:
+    a, b, vote = v["model_a"], v["model_b"], v["vote"]
+    if a > b:  # turn the pair around, and the vote with it
+        a, b, vote = b, a, {"a": "b", "b": "a"}.get(vote, vote)
+    items[v["question"], v["turn"], a, b]["gpt4" if v["judge"] == "gpt4" else "people"].append(vote)
+both = [i for i in items.values() if i["people"] and i["gpt4"]]
+print(len(items), "items;", len(both), "have votes from people and from GPT-4")
+%% md
+## Agreement of pairs of votes
+
+For every item, compare each vote with each other vote. Do it twice: with all votes, and only where both sides picked a winner.
+%% code
+def pairs(kind):
+    """(question, vote, vote) for every pair of votes on the same item."""
+    out = []
+    for (question, *_), i in items.items():
+        p = i["people"]
+        if kind == "person and person":
+            out += [(question, p[x], p[y]) for x in range(len(p)) for y in range(x + 1, len(p))]
+        else:
+            out += [(question, x, y) for x in p for y in i["gpt4"]]
+    return out
+
+
+def agreement(pair_list, ties):
+    use = [(q, x, y) for q, x, y in pair_list if ties or "tie" not in (x, y)]
+    return np.mean([x == y for _, x, y in use]), len(use)
+
+
+def interval(pair_list, ties, repeats=400):
+    """Resample whole questions, because votes about the same question belong together."""
+    by_q = collections.defaultdict(lambda: [0, 0])
+    for q, x, y in pair_list:
+        if ties or "tie" not in (x, y):
+            by_q[q][0] += x == y
+            by_q[q][1] += 1
+    m = np.array(list(by_q.values()))
+    rng = np.random.default_rng(0)
+    draws = [m[rng.integers(0, len(m), len(m))].sum(0) for _ in range(repeats)]
+    return np.quantile([a / n for a, n in draws], [0.025, 0.975])
+
+
+RESULT = {}
+print(f"{'':<20}{'ties':<9}{'agree':>7}   95% interval      pairs")
+for kind in ("person and person", "person and GPT-4"):
+    for ties in (True, False):
+        p = pairs(kind)
+        a, n = agreement(p, ties)
+        low, high = interval(p, ties)
+        RESULT[kind, ties] = a, low, high
+        print(f"{kind:<20}{'counted' if ties else 'left out':<9}{a:>7.1%}   {low:.1%} to {high:.1%}   {n:>5}")
+%% code
+fig, ax = plt.subplots(figsize=(7.4, 3.6), layout="constrained")
+for row, ((kind, ties), (a, low, high)) in enumerate(RESULT.items()):
+    color = "#257de0" if "GPT" in kind else "#8a8a8a"
+    ax.plot([low, high], [row, row], color=color, linewidth=6, alpha=0.4)
+    ax.plot(a, row, "o", color=color, markersize=10)
+    ax.annotate(f"{a:.0%}", (a, row), xytext=(0, 10), textcoords="offset points", ha="center")
+ax.set_yticks(range(4), [f"{k}, ties {'counted' if t else 'left out'}" for k, t in RESULT])
+ax.set_xlim(0.5, 1)
+ax.set_ylim(-0.6, 3.7)
+ax.xaxis.set_major_formatter(lambda v, _: f"{v:.0%}")
+ax.set_title("How often two votes agree", loc="left", fontweight="bold")
+ax.grid(axis="x", color="#ececec")
+ax.spines[["top", "right"]].set_visible(False)
+plt.show()
+%% code
+swapped = [v for v in VOTES if v["judge"] == "gpt4"]
+flips = sum(v["vote"] == "tie" and v["note"] == "inconsistent" for v in swapped)
+print(f"GPT-4 was asked in both orders. In {flips} of {len(swapped)} cases ({flips / len(swapped):.0%}) it changed its mind when the order was swapped.")
+%% md
+## What to notice
+
+- The number depends on what you do with ties. **Always say whether ties are counted** when you report agreement.
+- The judge agrees with a person about as often as a second person does. That does not make it right: it makes it *about as good as one more opinion* on this kind of question.
+- The judge changed its mind in a visible share of cases when only the order was swapped. That is how the position bias of this lesson shows up in real data: ask in both orders, and count a changed mind as a tie.
+- The interval resamples whole questions. With 80 questions it stays several points wide, although there are thousands of votes.
+
+## Where this is limited
+
+General questions, six models from 2023 and one judge. It tells you nothing about *your* product and *your* judge. Copy the method: the same items, votes from two people, votes from the judge in both orders.
+
+**Your turn:** split the result by turn (`"1"` and `"2"`). Is the judge worse at follow-up questions?

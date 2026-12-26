@@ -1,0 +1,104 @@
+TITLE: How many copies hide in a real dataset?
+FINDING: In the public [SMS Spam Collection](https://archive.ics.uci.edu/dataset/228/sms+spam+collection) (5,574 messages, CC BY 4.0), 20% of the spam rows are copies of another row once numbers are cleaned. With a random split, a program that learned nothing and only remembers the training rows "finds" 31% of the test spam. With a split by group of copies it finds 0%.
+%% md
+A well-known public dataset of text messages, used in countless spam tutorials. Before you train anything, **look for copies**.
+
+**Data:** [SMS Spam Collection](https://archive.ics.uci.edu/dataset/228/sms+spam+collection) (Almeida and Hidalgo, UCI), licence CC BY 4.0. The notebook downloads it (0.2 MB). It is not stored in this repository and the notebook prints no messages, because they contain telephone numbers.
+
+**Predict first:** What share of the 5,574 rows are exact copies of another row? Are the copies more often spam or normal messages?
+%% code
+import collections
+import io
+import re
+import urllib.request
+import zipfile
+
+import matplotlib.pyplot as plt
+import numpy as np
+
+URL = "https://archive.ics.uci.edu/static/public/228/sms+spam+collection.zip"
+raw = zipfile.ZipFile(io.BytesIO(urllib.request.urlopen(URL, timeout=120).read())).read("SMSSpamCollection").decode("utf-8")
+LABEL, TEXT = zip(*(line.split("\t", 1) for line in raw.splitlines()))
+SPAM = np.array(LABEL) == "spam"
+print(f"{len(TEXT):,} messages, {SPAM.mean():.1%} spam")
+%% code
+def template(text):
+    """Small letters, every number becomes 0: 'Call 0800 123' and 'call 0800 999' look alike."""
+    return " ".join(re.sub(r"\d+", "0", re.sub(r"[^\w\s]", " ", text.lower())).split())
+
+
+def extra_copies(keys, mask):
+    c = collections.Counter(k for k, m in zip(keys, mask) if m)
+    return sum(c.values()) - len(c)
+
+
+GROUP = [template(t) for t in TEXT]
+RESULT = {}
+print(f"{'':<10}{'rows':>6}{'exact copies':>15}{'same after cleaning':>22}")
+for name, mask in (("normal", ~SPAM), ("spam", SPAM)):
+    e, g = extra_copies(TEXT, mask) / mask.sum(), extra_copies(GROUP, mask) / mask.sum()
+    RESULT[name] = e, g
+    print(f"{name:<10}{mask.sum():>6}{e:>15.1%}{g:>22.1%}")
+%% md
+## What the copies do to your test
+
+Split the rows at random, 80% for training and 20% for testing, as most tutorials do. Then look at a "model" that has learned **nothing**: it says *spam* only if it has seen exactly this template as spam before.
+%% code
+def split_random(seed):
+    return np.random.default_rng(seed).random(len(TEXT)) < 0.2
+
+
+def split_by_group(seed):
+    """All copies of a message go to the same side."""
+    names = sorted(set(GROUP))
+    side = dict(zip(names, np.random.default_rng(seed).random(len(names)) < 0.2))
+    return np.array([side[g] for g in GROUP])
+
+
+def memoriser(test):
+    """(share of test rows with a copy in training, share of spam the memoriser finds)"""
+    known = {g for g, t in zip(GROUP, test) if not t}
+    known_spam = {g for g, t, s in zip(GROUP, test, SPAM) if not t and s}
+    rows = np.flatnonzero(test)
+    leak = np.mean([GROUP[i] in known for i in rows])
+    found = np.mean([GROUP[i] in known_spam for i in rows if SPAM[i]])
+    return leak, found
+
+
+print(f"{'split':<22}{'test rows with a copy in training':>35}{'spam found by pure memory':>28}")
+for name, split in (("random", split_random), ("by group of copies", split_by_group)):
+    leak, found = np.mean([memoriser(split(s)) for s in range(20)], axis=0)
+    RESULT[name] = leak, found
+    print(f"{name:<22}{leak:>35.1%}{found:>28.1%}")
+%% code
+fig, (a, b) = plt.subplots(1, 2, figsize=(9.6, 4), layout="constrained")
+x = np.arange(2)
+for j, (text, color) in enumerate((("exact copies", "#257de0"), ("same after cleaning", "#f47230"))):
+    v = [RESULT["normal"][j], RESULT["spam"][j]]
+    bars = a.bar(x + (j - 0.5) * 0.36, v, width=0.34, color=color, label=text)
+    a.bar_label(bars, [f"{t:.0%}" for t in v])
+a.set_xticks(x, ["normal", "spam"])
+a.set_title("Rows that are copies of another row", loc="left", fontweight="bold")
+a.legend(frameon=False, loc="upper left")
+v = [RESULT["random"][1], RESULT["by group of copies"][1]]
+bars = b.bar(["random split", "split by group"], v, color=["#f47230", "#257de0"], width=0.5)
+b.bar_label(bars, [f"{t:.0%}" for t in v])
+b.set_title("Spam found by a model that only remembers", loc="left", fontweight="bold")
+for ax in (a, b):
+    ax.margins(y=0.2)
+    ax.yaxis.set_major_formatter(lambda t, _: f"{t:.0%}")
+    ax.spines[["top", "right"]].set_visible(False)
+plt.show()
+%% md
+## What to notice
+
+- Copies are not spread evenly: spam is sent in bulk, so a spam message is about three times as likely to be a copy as a normal one (after cleaning).
+- With a random split, a program that learned nothing already "finds" about three in ten spam messages. Every model tested this way gets this present on top of its score.
+- Splitting by group brings the present down to zero. It costs three lines.
+- Cleaning the numbers finds many more copies among the spam than comparing the exact text; among normal messages it changes little.
+
+## Where this is limited
+
+Only copies that are identical after cleaning are found. Messages that differ in a few words stay, so the true number is higher.
+
+**Your turn:** use the word pieces of this lesson (Jaccard, threshold 0.8) on the spam messages only. How many more copies do you find? Predict first.

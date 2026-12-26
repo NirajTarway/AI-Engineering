@@ -1,0 +1,27 @@
+QUESTION: What does a leak do to your validation score?
+KIND: calculated
+CAPTION: Copies of training rows in the validation set are free points. With 20% copies, a model that is really at 0.70 seems to reach 0.76.
+PREDICT: A model is right 70% of the time on new questions and always on questions it was trained on. 20% of the validation set are copies. What do you measure? | Does a leak hurt weak or strong models more?
+NOTICE: The weaker the model, the larger the lie: leaks make bad models look good. | The leak also hides the comparison: all candidates move closer together. | The cure costs one line: split by group (same question, same customer) and check for overlap.
+LIMIT: The model knows every training row by heart here. Real models memorise part of them.
+%% model
+def measured(true_score, leaked):
+    """Leaked rows are answered from memory."""
+    return leaked * 1.0 + (1 - leaked) * true_score
+%% picture
+def picture(true_score=0.7, leaked=0.2):
+    ax = chart("What a leaky validation set shows", "share of validation rows that are copies of training rows", "measured score")
+    x = np.linspace(0, 0.6, 30)
+    for t, color in ((0.9, AQUA), (true_score, BLUE), (0.5, ORANGE)):
+        ax.plot(x, measured(t, x), color=color)
+        ax.annotate(f" true: {t:.2f}", (0.6, measured(t, 0.6)), va="center", fontsize=10)
+    ax.plot(leaked, measured(true_score, leaked), "o", color=BLUE, markersize=9)
+    ax.annotate(f"{measured(true_score, leaked):.2f}", (leaked, measured(true_score, leaked)), xytext=(-4, 9), textcoords="offset points", ha="right")
+    ax.set_xlim(0, 0.72)
+    ax.set_ylim(0.3, 1.02)
+    percent(ax, "x")
+%% results
+def results():
+    return ["Copies in the validation set", "True 0.50", "True 0.70", "True 0.90"], [[f"{x:.0%}"] + [f"{measured(t, x):.2f}" for t in (.5, .7, .9)] for x in (0, 0.05, 0.1, 0.2, 0.4)]
+%% controls
+true_score=FloatSlider(min=0.3, max=0.98, step=0.02, value=0.7), leaked=FloatSlider(min=0, max=0.6, step=0.05, value=0.2)

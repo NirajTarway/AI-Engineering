@@ -7,6 +7,16 @@
 >
 > **Prerequisites:** [E03-03](../../e03-prompts-and-context/03-defending-your-prompts/README.md), [E07-04](../../e07-inference-and-cost/04-a-cost-model-for-your-product/README.md) · **Time:** about 55 minutes · **Tools:** Python 3.11+ and a terminal. No API key, no GPU, no money: the lab uses `fakellm`, a deterministic stand-in for a model.
 
+<!-- picture: made by tools/build_playgrounds.py -->
+## The picture
+
+![What do you win with a router?](images/picture.png)
+
+A router that recognises hard questions beats a random split at every price. If its signal is worthless, it falls back onto the straight line.
+
+**Play with it:** [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NirajTarway/ai-engineering/blob/main/e08-architecture-and-feedback/01-the-gateway/playground.ipynb) or open [playground.ipynb](playground.ipynb) in your editor. Answer its "Predict first" questions, then move the sliders. *(Simulated, not measured on a real model.)*
+<!-- end picture -->
+
 ## Why it matters
 
 Calling a model straight from application code spreads rules everywhere: where is length checked, who retries, what happens when the provider is down? A gateway is one place where every request passes, so guards, routing, fallback and logging are written once and tested once.
@@ -33,6 +43,23 @@ Small model is cheap and fast, large is stronger. Limits: 200 tokens.
 3. The large model is overloaded (raises `TransientError`): the gateway falls back to **small**, and the result says `fell_back: True`.
 4. An empty request is blocked with reason `empty`; no model is called.
 5. The model's answer contains a fake key `sk-FAKE-abc12345`: the output guard replaces the answer with `[blocked]`.
+
+<!-- results: made by tools/build_playgrounds.py -->
+## Results from the playground
+
+| Sent to the small model | Random split | Signal 0.3 | Signal 0.5 | Perfect signal |
+| --- | --- | --- | --- | --- |
+| 25% | 85.4% | 87.3% | 88.9% | 90.4% |
+| 50% | 78.8% | 80.7% | 83.3% | 85.5% |
+| 75% | 72.2% | 74.2% | 75.8% | 77.3% |
+| 100% | 65.7% | 65.7% | 65.7% | 65.7% |
+
+- Compare a router with the random split at the same cost, not with "everything to the large model".
+- The first requests you move are the easy ones and cost almost no quality; the last ones cost a lot.
+- The signal can be simple (length, a word list): what counts is how well it separates easy from hard.
+
+**Where this picture is wrong:** Simulated difficulty. The small model fails on hard questions, the large one much less.
+<!-- end results -->
 
 ## In practice: the fallback nobody noticed
 
@@ -94,7 +121,7 @@ Checked on 2026-12-25 (links opened and returned a page; contents not re-read in
 - [Chip Huyen: AI Engineering (book page)](https://huyenchip.com/books/)
 - [OWASP Top 10 for LLM Applications](https://owasp.org/www-project-top-10-for-large-language-model-applications/)
 
-See also: [AI Odyssey: AI safety, guardrails and responsible AI](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/19-agents/07-ai-safety-guardrails-responsible) · [AI Odyssey: agent frameworks and MCP](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/19-agents/04-agent-frameworks-mcp)
+See also: [AI Odyssey: AI safety, guardrails and responsible AI](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/19-agents/07-ai-safety-guardrails-responsible) ([being written; read this until then](../../WHILE_YOU_WAIT.md#ai-safety-and-guardrails)) · [AI Odyssey: agent frameworks and MCP](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/19-agents/04-agent-frameworks-mcp) ([being written; read this until then](../../WHILE_YOU_WAIT.md#mcp))
 
 ---
 Previous: [E07-04 A cost model for your product](../../e07-inference-and-cost/04-a-cost-model-for-your-product/README.md) · Module: [E08 Architecture and feedback](../README.md) · Next: [E08-02 Observability for LLM apps](../02-observability-for-llm-apps/README.md)

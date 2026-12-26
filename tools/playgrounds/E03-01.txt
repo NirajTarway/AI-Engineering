@@ -1,0 +1,35 @@
+QUESTION: Which prompt caused the change?
+KIND: simulated
+CAPTION: The same daily scores twice. Without the version you see a noisy product; with the version on every call you see which prompt cost quality, and since when.
+PREDICT: Look only at the grey points. On which day did somebody change the prompt? | How much better is the older version?
+NOTICE: Both prompts run side by side during a rollout, so the daily average mixes them. | The version answers the question without any statistics. | A version in the log costs a few characters; finding the change afterwards costs days.
+LIMIT: One change and two versions. In real life the model, the index and the traffic change as well: log their versions too (E09-01).
+%% model
+def daily_scores(change_day=12, effect=-0.08, days=30, seed=7):
+    """Scores of two prompt versions; from change_day on, version 2 gets more traffic every day."""
+    rng = np.random.default_rng(seed)
+    day = np.arange(1, days + 1)
+    share_v2 = np.clip((day - change_day + 1) / 8, 0, 1)
+    v1, v2 = (0.86 + e + rng.normal(0, 0.012, days) for e in (0, effect))
+    return day, share_v2, v1, v2, (1 - share_v2) * v1 + share_v2 * v2
+%% picture
+def picture(change_day=12, effect=-0.08):
+    day, share, v1, v2, mixed = daily_scores(change_day, effect)
+    fig, (a, b) = plt.subplots(1, 2, figsize=(9.4, 4), sharey=True, layout="constrained")
+    a.plot(day, mixed, "o-", color=GREY)
+    a.set_title("Without a version in the log", loc="left")
+    b.plot(day[share < 1], v1[share < 1], "o-", color=BLUE, label="answer@1")
+    b.plot(day[share > 0], v2[share > 0], "o-", color=ORANGE, label="answer@2")
+    b.set_title("With the version on every call", loc="left")
+    b.legend(loc="lower left")
+    for ax in (a, b):
+        ax.set_xlabel("day")
+        ax.set_ylim(0.6, 1)
+        percent(ax)
+    a.set_ylabel("score")
+%% results
+def results():
+    day, share, v1, v2, mixed = daily_scores()
+    return ["What you look at", "First 11 days", "Last 11 days"], [["daily average, no version", f"{mixed[:11].mean():.3f}", f"{mixed[-11:].mean():.3f}"], ["answer@1 only", f"{v1[:11].mean():.3f}", "not used"], ["answer@2 only", "not used", f"{v2[-11:].mean():.3f}"]]
+%% controls
+change_day=IntSlider(min=2, max=25, value=12), effect=FloatSlider(min=-0.2, max=0.1, step=0.02, value=-0.08)

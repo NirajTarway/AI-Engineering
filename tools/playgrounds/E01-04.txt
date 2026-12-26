@@ -1,0 +1,32 @@
+QUESTION: How many retries are enough, and what do they cost in waiting?
+KIND: calculated
+CAPTION: Each extra attempt helps less, and the waiting time doubles. After three or four attempts there is little left to win.
+PREDICT: One call in five fails. How many attempts do you need for 99% success? | How long does a user wait in the worst case with 6 attempts, if the first wait is 1 second?
+NOTICE: Three attempts turn 80% into more than 99%, if failures are independent. | In a real outage they are not independent: every attempt fails, and retries only add load (E09-03). | The worst case is what the unlucky user feels, not the average.
+LIMIT: Independent failures and exact doubling. Real clients add a random part to the wait, so that not everybody comes back at the same moment.
+%% model
+def success(failure, attempts):
+    return 1 - failure**attempts
+
+
+def worst_wait(first_wait, attempts):
+    """1 + 2 + 4 + ... seconds between the attempts."""
+    return first_wait * (2 ** (attempts - 1) - 1)
+%% picture
+def picture(failure=0.2, first_wait=1.0):
+    fig, (a, b) = plt.subplots(1, 2, figsize=(9, 4), layout="constrained")
+    n = np.arange(1, 8)
+    a.plot(n, success(failure, n), "o-", color=BLUE)
+    a.set_title(f"Success ({failure:.0%} of calls fail)", loc="left")
+    a.set_ylim(0, 1.05)
+    percent(a)
+    bars = b.bar(n, worst_wait(first_wait, n), color=ORANGE, width=0.7)
+    b.bar_label(bars, fmt="%g", fontsize=9)
+    b.set_title("Longest wait in seconds", loc="left")
+    for ax in (a, b):
+        ax.set_xlabel("attempts")
+%% results
+def results():
+    return ["Attempts", "Success at 5% failures", "at 20%", "at 50%", "Longest wait (first wait 1 s)"], [[n] + [f"{success(p, n):.1%}" for p in (0.05, 0.2, 0.5)] + [f"{worst_wait(1, n):g} s"] for n in (1, 2, 3, 4, 6)]
+%% controls
+failure=FloatSlider(min=0.01, max=0.9, step=0.01, value=0.2), first_wait=FloatSlider(min=0.25, max=4, step=0.25, value=1.0)

@@ -1,0 +1,50 @@
+QUESTION: What does a token budget buy?
+KIND: calculated
+CAPTION: Twelve chunks, one budget. "Best score first" is simple, but one long chunk can push out several good short ones: at 70 tokens it packs half of what is possible.
+PREDICT: Does a larger budget always give a better selection with 'best first'? | Which is better at a small budget: best score first, or best score per token first?
+NOTICE: 'Best first' can get worse when the budget grows: at 40 tokens it packs 1.64, at 70 only 1.47, because the longest chunk now fits. | 'Best per token' is close to the optimum here, but it prefers short chunks, also when only the long one has the answer. | Chunks of similar length make the whole problem small.
+LIMIT: Values simply add up here. Real chunks repeat each other, so the second one about the same topic is worth less.
+%% model
+# (score, tokens) of twelve retrieved chunks
+CHUNKS = [(0.92, 60), (0.90, 25), (0.85, 30), (0.80, 55), (0.74, 15), (0.70, 40), (0.66, 20), (0.60, 35), (0.55, 10), (0.50, 45), (0.45, 25), (0.40, 15)]
+
+
+def pack(order, budget):
+    """Take chunks in this order whenever they still fit; return the sum of their scores."""
+    value = 0.0
+    for score, tokens in order:
+        if tokens <= budget:
+            value, budget = value + score, budget - tokens
+    return value
+
+
+def best_first(budget):
+    return pack(sorted(CHUNKS, key=lambda c: -c[0]), budget)
+
+
+def best_per_token(budget):
+    return pack(sorted(CHUNKS, key=lambda c: -c[0] / c[1]), budget)
+
+
+def optimum(budget):
+    """The best possible selection (dynamic programming over the budget)."""
+    best = [0.0] * (budget + 1)
+    for score, tokens in CHUNKS:
+        for b in range(budget, tokens - 1, -1):
+            best[b] = max(best[b], best[b - tokens] + score)
+    return best[budget]
+%% picture
+def picture(budget=70):
+    ax = chart("Value of the packed chunks", "budget in tokens", "sum of the scores")
+    b = np.arange(10, 381, 5)
+    ax.plot(b, [optimum(int(v)) for v in b], color=GREY, linewidth=5, alpha=0.45, label="best possible")
+    ax.plot(b, [best_first(v) for v in b], color=ORANGE, label="best score first")
+    ax.plot(b, [best_per_token(v) for v in b], color=BLUE, linewidth=1.5, label="best score per token first")
+    ax.axvline(budget, color="#333333", linewidth=1)
+    ax.text(budget + 4, 0.3, f"{budget} tokens: {best_first(budget):.2f}, {best_per_token(budget):.2f}, best {optimum(budget):.2f}")
+    ax.legend(loc="lower right")
+%% results
+def results():
+    return ["Budget", "Best score first", "Best per token first", "Best possible"], [[b, f"{best_first(b):.2f}", f"{best_per_token(b):.2f}", f"{optimum(b):.2f}"] for b in (40, 70, 100, 150, 250)]
+%% controls
+budget=IntSlider(min=10, max=380, step=5, value=70)

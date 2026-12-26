@@ -1,0 +1,29 @@
+QUESTION: Why do long agent tasks fail?
+KIND: calculated
+CAPTION: Every step works 95% of the time, which sounds good. Ten steps in a row work only 60% of the time.
+PREDICT: 95% per step and 10 steps: how many tasks finish? | What helps more: from 95% to 98% per step, or half as many steps?
+NOTICE: Reliability multiplies: small losses per step become large ones per task. | Noticing a failed step and trying it once more is worth more than a slightly better model. | Shorter plans are the cheapest improvement of all.
+LIMIT: Steps fail independently, and a failed step is always noticed in the repaired line. A silent error is worse than any of these curves.
+%% model
+def finishes(per_step, steps, repair=False):
+    """Chance that all steps work; with repair, a failed step is tried once more."""
+    p = 1 - (1 - per_step) ** 2 if repair else per_step
+    return p**steps
+%% picture
+def picture(per_step=0.95, steps=10):
+    ax = chart(f"Tasks that finish when each step works {per_step:.0%} of the time", "steps in the task", "finished tasks")
+    n = np.arange(1, 31)
+    ax.plot(n, finishes(per_step, n, True), color=AQUA, label="one repair per step")
+    ax.plot(n, finishes(per_step, n), color=BLUE, label="no repair")
+    for r, color in ((True, AQUA), (False, BLUE)):
+        y = finishes(per_step, steps, r)
+        ax.plot(steps, y, "o", color=color, markersize=9)
+        ax.annotate(f"{y:.0%}", (steps, y), xytext=(6, 6), textcoords="offset points")
+    ax.set_ylim(0, 1.08)
+    percent(ax)
+    ax.legend(loc="lower left")
+%% results
+def results():
+    return ["Per step", "5 steps", "10 steps", "20 steps", "20 steps, one repair each"], [[f"{p:.0%}"] + [f"{finishes(p, n):.0%}" for n in (5, 10, 20)] + [f"{finishes(p, 20, True):.0%}"] for p in (0.90, 0.95, 0.98, 0.99)]
+%% controls
+per_step=FloatSlider(min=0.5, max=0.99, step=0.01, value=0.95), steps=IntSlider(min=1, max=30, value=10)

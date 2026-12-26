@@ -1,0 +1,51 @@
+QUESTION: Which rule finds the spike and not the noise?
+KIND: simulated
+CAPTION: An old spike stretches the mean-based limits so far that the new problem at minute 45 stays inside. The median-based limits do not care about the old spike.
+PREDICT: There was a large spike at minute 12. Which method still sees the smaller problem at minute 45? | What happens to both if the old spike is even larger?
+NOTICE: Mean and standard deviation are pulled by exactly the points you want to find. | Median and MAD stay calm until nearly half of the data is strange. | A lower threshold finds more and wakes more people: count the alarms on a quiet day before you switch it on.
+LIMIT: One signal without a daily rhythm. Real traffic has mornings and weekends: compare with the same hour of other days.
+%% model
+def series(old_spike=400, new_problem=30, seed=14):
+    """Response times per minute: noise, one old spike, one new smaller problem."""
+    x = 50 + np.random.default_rng(seed).normal(0, 2, 60)
+    x[12] += old_spike
+    x[45:48] += new_problem
+    return x
+
+
+def limits(x, k, robust):
+    if robust:
+        middle = np.median(x)
+        width = 1.4826 * np.median(np.abs(x - middle))  # comparable with a standard deviation
+    else:
+        middle, width = x.mean(), x.std()
+    return middle - k * width, middle + k * width
+
+
+def found(x, k, robust):
+    low, high = limits(x, k, robust)
+    return [int(i) for i in np.flatnonzero((x < low) | (x > high))]
+%% picture
+def picture(k=3.5, old_spike=400, new_problem=30):
+    x = series(old_spike, new_problem)
+    fig, axes = plt.subplots(1, 2, figsize=(9.6, 4), sharey=True, layout="constrained")
+    for ax, robust, title in zip(axes, (False, True), ("Mean and standard deviation", "Median and MAD")):
+        low, high = limits(x, k, robust)
+        hit = found(x, k, robust)
+        ax.axhspan(low, high, color="#e4effb")
+        ax.plot(x, color=BLUE, linewidth=1.2)
+        ax.plot(hit, x[hit], "o", color=ORANGE, markersize=8)
+        ax.set_title(f"{title}: {len(hit)} found", loc="left")
+        ax.set_xlabel("minute")
+        ax.set_ylim(-60, 200)
+    axes[0].set_ylabel("ms (the old spike is cut off)")
+%% results
+def results():
+    rows = []
+    for spike in (0, 50, 400, 1000):
+        x = series(spike)
+        text = lambda r: ", ".join(map(str, found(x, 3.5, r))) or "nothing"
+        rows.append([spike, text(False), text(True)])
+    return ["Size of the old spike (ms)", "Mean and standard deviation find minute", "Median and MAD find minute"], rows
+%% controls
+k=FloatSlider(min=1.5, max=8, step=0.5, value=3.5), old_spike=IntSlider(min=0, max=1000, step=50, value=400), new_problem=IntSlider(min=0, max=100, step=5, value=30)

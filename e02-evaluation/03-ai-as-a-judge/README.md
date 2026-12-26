@@ -7,6 +7,16 @@
 >
 > **Prerequisites:** [E02-02](../02-exact-and-functional-checks/README.md) · **Time:** about 55 minutes · **Tools:** Python 3.11+ and a terminal. No API key, no GPU, no money: the lab uses `fakellm`, a deterministic stand-in for a model.
 
+<!-- picture: made by tools/build_playgrounds.py -->
+## The picture
+
+![What does a judge that likes the first answer do to your result?](images/picture.png)
+
+A judge that picks the first answer in 30% of cases, whatever it says. Always shown first, a product that wins half of the time seems to win 65%.
+
+**Play with it:** [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NirajTarway/ai-engineering/blob/main/e02-evaluation/03-ai-as-a-judge/playground.ipynb) or open [playground.ipynb](playground.ipynb) in your editor. Answer its "Predict first" questions, then move the sliders. *(Calculated, not measured on a real model.)*
+<!-- end picture -->
+
 ## Why it matters
 
 Summaries, explanations and advice have no single correct string. Humans can judge them but not at scale, so teams use a model as the judge. A judge is cheap and fast, and it has biases of its own. If you never measure the judge, you are measuring the judge's habits, not your product.
@@ -34,6 +44,31 @@ Two answers: A is short and right, B is long and padded. A biased judge always s
 3. The two verdicts name different underlying answers, so they **disagree**: result `tie`. A judge that is fair would say `A` then `B`, and both agree on the short right answer.
 4. Over 20 pairs, count how often the judge picks the same slot both times: that is its **position bias**.
 5. On 10 answers you scored yourself, compare the judge's scores: 8 of 10 within 1 point is an agreement of 0.8.
+
+<!-- results: made by tools/build_playgrounds.py -->
+## Results from the playground
+
+| Position bias | Measured for an equal product, always first | With both orders | Ties |
+| --- | --- | --- | --- |
+| 0% | 50% | 50% | 0% |
+| 10% | 55% | 50% | 10% |
+| 30% | 65% | 50% | 30% |
+| 50% | 75% | 50% | 50% |
+
+- The bias helps weak products most: the orange line is far too high on the left.
+- Asking twice with the order swapped takes the advantage away: an equal product gets 50% again.
+- The doubtful cases become ties, and many ties are a message: the judge cannot tell these answers apart.
+
+**Where this picture is wrong:** Bias is a fixed share here. With real judges it is larger when the two answers are similar.
+<!-- end results -->
+
+<!-- real data: made by tools/build_playgrounds.py -->
+## With real data
+
+A public set of 5,755 votes on pairs of answers ([MT-Bench human judgments](https://huggingface.co/datasets/lmsys/mt_bench_human_judgments), CC BY 4.0) lets you test a judge the way this lesson asks. GPT-4 agrees with a person in 66% of the pairs of votes, two people agree with each other in 66%; without ties it is 86% and 83%. When only the order of the two answers was swapped, the judge changed its mind in 16% of the cases.
+
+**Do it yourself:** [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NirajTarway/ai-engineering/blob/main/e02-evaluation/03-ai-as-a-judge/real_data.ipynb) or open [real_data.ipynb](real_data.ipynb).
+<!-- end real data -->
 
 ## In practice: the judge that always voted A
 
@@ -91,7 +126,7 @@ Checked on 2026-12-25 (links opened and returned a page; contents not re-read in
 - [Judging LLM-as-a-judge with MT-Bench and Chatbot Arena](https://arxiv.org/abs/2306.05685)
 - [Chip Huyen: AI Engineering (book page)](https://huyenchip.com/books/)
 
-See also: [AI Odyssey: evaluating LLM applications](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/16-prompt-rag/07-evaluating-llm-applications)
+See also: [AI Odyssey: evaluating LLM applications](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/16-prompt-rag/07-evaluating-llm-applications) ([being written; read this until then](../../WHILE_YOU_WAIT.md#evaluating-llm-applications))
 
 ---
 Previous: [E02-02 Exact and functional checks](../02-exact-and-functional-checks/README.md) · Module: [E02 Evaluation](../README.md) · Next: [E02-04 Golden sets and comparing models](../04-golden-sets-and-comparing-models/README.md)

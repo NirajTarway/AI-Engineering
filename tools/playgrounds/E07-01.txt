@@ -1,0 +1,38 @@
+QUESTION: Who feels the average?
+KIND: simulated
+CAPTION: 5% of requests are six times slower. The median does not notice, the average rises by a quarter, and the p95 doubles.
+PREDICT: 5% of requests take six times as long. What happens to the median? | Which number would you put into a promise to users?
+NOTICE: The mean describes nobody here: most users are faster, the unlucky ones far slower. | p95 jumps as soon as the slow share reaches 5%: a percentile sees only what lies on its side of the line. | A page that makes 10 calls is slow for four users in ten, if 5% of calls are slow.
+LIMIT: Simulated times in two groups. Real tails are often longer and come in bursts.
+%% model
+def latencies(slow_share=0.05, slow_factor=6.0, n=20_000, seed=9):
+    """Milliseconds: most requests around 900, some of them slower by a factor."""
+    rng = np.random.default_rng(seed)
+    ms = rng.lognormal(math.log(900), 0.25, n)
+    return np.where(rng.random(n) < slow_share, ms * slow_factor, ms)
+
+
+def percentile(ms, p):
+    """Nearest rank, as in the lab."""
+    return np.sort(ms)[math.ceil(p * len(ms) / 100) - 1]
+%% picture
+def picture(slow_share=0.05, slow_factor=6.0):
+    ms = latencies(slow_share, slow_factor)
+    ax = chart(f"{slow_share:.0%} of the requests are {slow_factor:g} times slower", "milliseconds", "share of requests")
+    ax.hist(ms, bins=np.linspace(0, 8000, 81), weights=np.ones(len(ms)) / len(ms), color=BLUE, alpha=0.8)
+    top = ax.get_ylim()[1]
+    marks = [("p50", percentile(ms, 50), "#333333"), ("mean", ms.mean(), AQUA), ("p95", percentile(ms, 95), ORANGE)]
+    for i, (text, v, color) in enumerate(marks):
+        ax.axvline(v, color=color)
+        ax.text(v + 60, top * (0.97 - 0.09 * i), f"{text}: {v:,.0f}", va="top")
+    ax.set_xlim(0, 8000)
+    percent(ax)
+%% results
+def results():
+    rows = []
+    for s in (0, 0.02, 0.05, 0.10):
+        ms = latencies(s)
+        rows.append([f"{s:.0%}"] + [f"{v:,.0f}" for v in (ms.mean(), percentile(ms, 50), percentile(ms, 95), percentile(ms, 99))] + [f"{1 - (1 - s) ** 10:.0%}"])
+    return ["Slow requests", "Mean (ms)", "p50", "p95", "p99", "Pages with 10 calls that hit a slow one"], rows
+%% controls
+slow_share=FloatSlider(min=0, max=0.3, step=0.01, value=0.05), slow_factor=FloatSlider(min=1, max=8, step=0.5, value=6.0)

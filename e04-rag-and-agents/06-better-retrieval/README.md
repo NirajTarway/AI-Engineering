@@ -7,6 +7,16 @@
 >
 > **Prerequisites:** [E04-01](../01-retrieval-basics/README.md), [E04-02](../02-evaluating-retrieval/README.md) · **Time:** about 60 minutes · **Tools:** Python 3.11+ and a terminal. No API key, no GPU, no money: the lab runs offline.
 
+<!-- picture: made by tools/build_playgrounds.py -->
+## The picture
+
+![What does fusing two rankings do?](images/picture.png)
+
+The example from the walkthrough. With k = 60, being in both lists counts more than being first in one; with a very small k, the first place wins almost everything.
+
+**Play with it:** [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NirajTarway/ai-engineering/blob/main/e04-rag-and-agents/06-better-retrieval/playground.ipynb) or open [playground.ipynb](playground.ipynb) in your editor. Answer its "Predict first" questions, then move the sliders. *(Calculated, not measured on a real model.)*
+<!-- end picture -->
+
 ## Why it matters
 
 Basic retrieval answers basic questions. Real users write "and for sale items?" and expect you to remember the topic. They use words that are not in your documents, and the right passage often sits at position 14 when your prompt holds 5. Three standard improvements deal with these three problems. Each adds cost, so each must prove itself on the metrics from E04-02.
@@ -34,6 +44,22 @@ Earlier the user asked about refunds. Now they write: "and for sale items?"
 4. The order is `c1, c3, c2, c4`. The two chunks that *both* searches liked come first, although vector search preferred c3.
 5. **Re-rank.** A careful scorer reads each pair and gives c3 the best score, because c3 contains the exception for sale items. The final order starts with c3.
 6. **You** measure on the labelled set: recall@1 before and after. If it does not move, remove the stage and keep the money.
+
+<!-- results: made by tools/build_playgrounds.py -->
+## Results from the playground
+
+| k | Fused order | Scores | In both lists beats one first place down to |
+| --- | --- | --- | --- |
+| 1 | c1, c3, c2, c4 | 0.8333, 0.7500, 0.3333, 0.2500 | rank 2 |
+| 10 | c1, c3, c2, c4 | 0.1742, 0.1678, 0.0833, 0.0769 | rank 11 |
+| 60 | c1, c3, c2, c4 | 0.0325, 0.0323, 0.0161, 0.0159 | rank 61 |
+
+- Fusion uses ranks, not scores, so it does not matter that two searches score on different scales.
+- A large k makes neighbouring ranks nearly equal: with k = 60, being in both lists beats one first place down to rank 61.
+- In this tiny example the order is the same for every k: test k on your own data before you argue about it.
+
+**Where this picture is wrong:** Four chunks. On your data, measure recall before and after: fusion helps only if the two searches make different mistakes.
+<!-- end results -->
 
 ## In practice: the rewrite that changed the question
 
@@ -92,7 +118,7 @@ Checked on 2026-12-25 (links opened and returned a page; contents not re-read in
 - [Okapi BM25 (Wikipedia)](https://en.wikipedia.org/wiki/Okapi_BM25)
 - [Lost in the Middle: How Language Models Use Long Contexts](https://arxiv.org/abs/2307.03172)
 
-See also: [AI Odyssey: advanced RAG](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/16-prompt-rag/06-advanced-rag)
+See also: [AI Odyssey: advanced RAG](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/16-prompt-rag/06-advanced-rag) ([being written; read this until then](../../WHILE_YOU_WAIT.md#rag))
 
 ---
 Previous: [E04-05 Evaluating and bounding agents](../05-evaluating-and-bounding-agents/README.md) · Module: [E04 RAG and agents as products](../README.md) · Next: [E04-07 Tools that are hard to misuse](../07-tools-that-are-hard-to-misuse/README.md)

@@ -7,6 +7,16 @@
 >
 > **Prerequisites:** [E03-02](../../e03-prompts-and-context/02-prompt-patterns-that-matter/README.md) · **Time:** about 55 minutes · **Tools:** Python 3.11+ and a terminal. No API key, no GPU, no money: the lab uses `fakellm`, a deterministic stand-in for a model.
 
+<!-- picture: made by tools/build_playgrounds.py -->
+## The picture
+
+![Why do long agent tasks fail?](images/picture.png)
+
+Every step works 95% of the time, which sounds good. Ten steps in a row work only 60% of the time.
+
+**Play with it:** [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NirajTarway/ai-engineering/blob/main/e04-rag-and-agents/04-agent-patterns-for-products/playground.ipynb) or open [playground.ipynb](playground.ipynb) in your editor. Answer its "Predict first" questions, then move the sliders. *(Calculated, not measured on a real model.)*
+<!-- end picture -->
+
 ## Why it matters
 
 An agent lets a model choose steps and call tools. In a product, the danger is not that the loop is clever but that it is unbounded: it may call tools you did not intend, loop forever or burn money. The product-engineering of an agent is mostly limits, allowlists and logs.
@@ -33,6 +43,23 @@ Task: `What is 6 times 7?` Tools: `calc`.
 3. Model replies `FINAL: 42`. The loop returns status `done`, answer `42` and a trace with one step.
 4. If instead the model says `ACTION: delete | everything`, `delete` is not in the allowlist: the observation is `error: unknown tool delete` and **nothing runs**.
 5. If the model keeps calling tools, after 5 steps the loop stops with `step_limit`.
+
+<!-- results: made by tools/build_playgrounds.py -->
+## Results from the playground
+
+| Per step | 5 steps | 10 steps | 20 steps | 20 steps, one repair each |
+| --- | --- | --- | --- | --- |
+| 90% | 59% | 35% | 12% | 82% |
+| 95% | 77% | 60% | 36% | 95% |
+| 98% | 90% | 82% | 67% | 99% |
+| 99% | 95% | 90% | 82% | 100% |
+
+- Reliability multiplies: small losses per step become large ones per task.
+- Noticing a failed step and trying it once more is worth more than a slightly better model.
+- Shorter plans are the cheapest improvement of all.
+
+**Where this picture is wrong:** Steps fail independently, and a failed step is always noticed in the repaired line. A silent error is worse than any of these curves.
+<!-- end results -->
 
 ## In practice: the agent that a script could replace
 
@@ -94,7 +121,7 @@ Checked on 2026-12-25 (links opened and returned a page; contents not re-read in
 - [Building effective agents (Anthropic engineering blog)](https://www.anthropic.com/engineering/building-effective-agents)
 - [ReAct: Synergizing Reasoning and Acting in Language Models](https://arxiv.org/abs/2210.03629)
 
-See also: [AI Odyssey: agent loops, ReAct and planning](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/19-agents/02-agent-loops-react-planning) · [AI Odyssey: tool use and function calling](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/19-agents/01-tool-use-function-calling)
+See also: [AI Odyssey: agent loops, ReAct and planning](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/19-agents/02-agent-loops-react-planning) ([being written; read this until then](../../WHILE_YOU_WAIT.md#tools-and-agent-loops)) · [AI Odyssey: tool use and function calling](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/19-agents/01-tool-use-function-calling) ([being written; read this until then](../../WHILE_YOU_WAIT.md#tools-and-agent-loops))
 
 ---
 Previous: [E04-03 RAG in production](../03-rag-in-production/README.md) · Module: [E04 RAG and agents as products](../README.md) · Next: [E04-05 Evaluating and bounding agents](../05-evaluating-and-bounding-agents/README.md)

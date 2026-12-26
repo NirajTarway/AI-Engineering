@@ -7,6 +7,16 @@
 >
 > **Prerequisites:** [E02-05](../../e02-evaluation/05-evaluating-a-whole-application/README.md) · **Time:** about 40 minutes · **Tools:** Python 3.11+ and a terminal. No API key, no GPU, no money: the lab uses `fakellm`, a deterministic stand-in for a model.
 
+<!-- picture: made by tools/build_playgrounds.py -->
+## The picture
+
+![Which prompt caused the change?](images/picture.png)
+
+The same daily scores twice. Without the version you see a noisy product; with the version on every call you see which prompt cost quality, and since when.
+
+**Play with it:** [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NirajTarway/ai-engineering/blob/main/e03-prompts-and-context/01-prompts-as-versioned-artifacts/playground.ipynb) or open [playground.ipynb](playground.ipynb) in your editor. Answer its "Predict first" questions, then move the sliders. *(Simulated, not measured on a real model.)*
+<!-- end picture -->
+
 ## Why it matters
 
 A one-word edit to a prompt can change every answer your product gives. If prompts live as unnamed strings, nobody can say which version produced yesterday's bad answer, and your evaluation results cannot be tied to what was running.
@@ -30,6 +40,22 @@ Treat a prompt like a database migration or a config file: it has a name, a vers
 3. Someone edits the wording. The registry refuses to overwrite version 1 with different text: you must add version 2.
 4. Rendering with `question` only raises a `KeyError` that names the missing value, `notes`. Rendering with an extra `tone=` raises `ValueError`.
 5. Every logged call carries `answer@2#c01d77aa`. When the metrics change, you know which prompt to compare with which.
+
+<!-- results: made by tools/build_playgrounds.py -->
+## Results from the playground
+
+| What you look at | First 11 days | Last 11 days |
+| --- | --- | --- |
+| daily average, no version | 0.858 | 0.784 |
+| answer@1 only | 0.858 | not used |
+| answer@2 only | not used | 0.784 |
+
+- Both prompts run side by side during a rollout, so the daily average mixes them.
+- The version answers the question without any statistics.
+- A version in the log costs a few characters; finding the change afterwards costs days.
+
+**Where this picture is wrong:** One change and two versions. In real life the model, the index and the traffic change as well: log their versions too (E09-01).
+<!-- end results -->
 
 ## In practice: the note that rewrote the prompt
 
@@ -87,7 +113,7 @@ Checked on 2026-12-25 (links opened and returned a page; contents not re-read in
 - [Chip Huyen: AI Engineering (book page)](https://huyenchip.com/books/)
 - [Semantic Versioning (a model for 'versions never change')](https://semver.org/)
 
-See also: [AI Odyssey: prompt engineering basics](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/16-prompt-rag/01-prompt-engineering-basics)
+See also: [AI Odyssey: prompt engineering basics](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/16-prompt-rag/01-prompt-engineering-basics) ([being written; read this until then](../../WHILE_YOU_WAIT.md#prompting))
 
 ---
 Previous: [E02-06 Error analysis and validating a judge](../../e02-evaluation/06-error-analysis/README.md) · Module: [E03 Prompts and context](../README.md) · Next: [E03-02 Prompt patterns that matter](../02-prompt-patterns-that-matter/README.md)

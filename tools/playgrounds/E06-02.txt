@@ -1,0 +1,41 @@
+QUESTION: Where is the line between a copy and a new example?
+KIND: calculated
+CAPTION: Twelve pairs of support questions, compared by shared three-word pieces. One changed word early in a sentence costs a lot of similarity, so copies and new questions overlap.
+PREDICT: "how do i reset my password" and "how can i reset my password": more or less than 0.5 similar? | Which threshold separates copies from new questions without a mistake?
+NOTICE: No threshold is perfect: "cancel" and "track" change one word and the whole meaning. | Low thresholds throw away good rows silently; you notice only when you read the pairs. | Read the pairs near your threshold before you delete anything.
+LIMIT: Short sentences are the hardest case, because one word touches many pieces. Longer texts separate better.
+%% model
+# (first, second, are they the same question? decided by a person)
+PAIRS = [("how do i reset my password", "how do i reset my password please", 1), ("how do i reset my password", "how can i reset my password", 1), ("where is my order number 5512 now", "where is my order number 7731 now", 1),
+         ("can i return an item that i bought on sale", "can i return an item that i bought in a sale", 1), ("what is the refund policy for sale items", "what is your refund policy for sale items", 1), ("do you ship to norway and sweden", "do you ship to norway", 1),
+         ("how do i cancel my order from yesterday", "how do i track my order from yesterday", 0), ("can i pay by card in the shop", "can i pay by invoice in the shop", 0), ("how do i delete my account", "how do i open my account", 0),
+         ("is the battery included with the camera", "is the battery safe on a plane", 0), ("what are your opening hours", "what are your prices", 0), ("i want to change my delivery address for this order", "i want to change my delivery date for this order", 0)]
+
+
+def similarity(a, b):
+    """Jaccard similarity of the three-word pieces."""
+    pieces = lambda t: {tuple(t.split()[i:i + 3]) for i in range(len(t.split()) - 2)}
+    x, y = pieces(a), pieces(b)
+    return len(x & y) / len(x | y)
+
+
+SIM = np.array([similarity(a, b) for a, b, _ in PAIRS])
+SAME = np.array([s for *_, s in PAIRS], dtype=bool)
+%% picture
+def picture(threshold=0.4):
+    ax = chart(f"Threshold {threshold:.2f}: {(SAME & (SIM >= threshold)).sum()} of {SAME.sum()} copies found, {(~SAME & (SIM >= threshold)).sum()} good rows lost", "similarity of the pair", "")
+    order = np.argsort(SIM, kind="stable")
+    for row, i in enumerate(order):
+        ax.plot(SIM[i], row, "o" if SAME[i] else "s", color=BLUE if SAME[i] else ORANGE, markersize=10)
+        ax.text(1.03, row, PAIRS[i][1], va="center", fontsize=8.5, transform=ax.get_yaxis_transform())
+    ax.axvline(threshold, color="#333333", linewidth=1)
+    ax.plot([], [], "o", color=BLUE, label="same question")
+    ax.plot([], [], "s", color=ORANGE, label="different question")
+    ax.set_yticks([])
+    ax.set_xlim(-0.05, 1.02)
+    ax.legend(loc="lower right")
+%% results
+def results():
+    return ["Threshold", "Copies found (of 6)", "Good rows lost (of 6)"], [[f"{t:.1f}", int((SAME & (SIM >= t)).sum()), int((~SAME & (SIM >= t)).sum())] for t in (0.2, 0.3, 0.4, 0.5, 0.6, 0.8)]
+%% controls
+threshold=FloatSlider(min=0, max=1, step=0.05, value=0.4)

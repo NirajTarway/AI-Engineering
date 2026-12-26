@@ -9,7 +9,7 @@ What changes when you build on a foundation model instead of training your own m
 | [E01-03](03-planning-an-ai-product/README.md) | Planning an AI product | 45 min |
 | [E01-04](04-calling-models-well/README.md) | Calling models well | 50 min |
 
-**AI Odyssey overlap (linked, not repeated):** [How LLMs work](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/15-nlp-llm/03-how-llms-work), [Using hosted LLM APIs](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/15-nlp-llm/06-using-hosted-llm-apis). AI Odyssey explains how the model works; here you treat it as a part to engineer around.
+**AI Odyssey overlap (linked, not repeated):** [How LLMs work](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/15-nlp-llm/03-how-llms-work) ([being written; read this until then](../WHILE_YOU_WAIT.md#how-llms-work)), [Using hosted LLM APIs](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/15-nlp-llm/06-using-hosted-llm-apis) ([being written; read this until then](../WHILE_YOU_WAIT.md#hosted-apis)). AI Odyssey explains how the model works; here you treat it as a part to engineer around.
 
 **Book companion:** [Chip Huyen, *AI Engineering*](https://huyenchip.com/books/) (reading companion; this course does not copy it). See also [REFERENCES.md](../REFERENCES.md).
 

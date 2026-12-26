@@ -9,7 +9,7 @@ Running a model costs time and money. You will learn to measure latency and thro
 | [E07-03](03-caching-exact-and-semantic/README.md) | Caching: exact and semantic | 50 min |
 | [E07-04](04-a-cost-model-for-your-product/README.md) | A cost model for your product | 45 min |
 
-**AI Odyssey overlap (linked, not repeated):** AI Odyssey covers [running LLMs locally](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/15-nlp-llm/05-running-llms-locally) and [deploying an LLM application](https://github.com/NirajTarway/ai-odyssey/tree/main/06-production/20-mlops/06-deploying-llm-application). Here you measure, estimate and budget. **The optimisation labs are arithmetic simulators with simplified models, not benchmarks of real hardware.**
+**AI Odyssey overlap (linked, not repeated):** AI Odyssey is the place for [running LLMs locally](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/15-nlp-llm/05-running-llms-locally) ([being written; read this until then](../WHILE_YOU_WAIT.md#running-a-model-yourself)) and [deploying an LLM application](https://github.com/NirajTarway/ai-odyssey/tree/main/06-production/20-mlops/06-deploying-llm-application) ([being written; read this until then](../WHILE_YOU_WAIT.md#deploying-an-application)). Here you measure, estimate and budget. **The optimisation labs are arithmetic simulators with simplified models, not benchmarks of real hardware.**
 
 **Book companion:** [Chip Huyen, *AI Engineering*](https://huyenchip.com/books/) (reading companion; this course does not copy it). See also [REFERENCES.md](../REFERENCES.md).
 

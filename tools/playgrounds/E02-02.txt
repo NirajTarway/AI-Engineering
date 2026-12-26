@@ -1,0 +1,47 @@
+QUESTION: Where do you draw the line between right and nearly right?
+KIND: calculated
+CAPTION: 24 invented answers that a person judged. A strict threshold rejects good answers, a loose one accepts bad ones, and no threshold gets all of them right.
+PREDICT: What does a strict threshold of 0.9 do more often: accept bad answers or reject good ones? | Is there a threshold without any mistake?
+NOTICE: At every threshold in the table the number of mistakes is the same, 10: only the kind of mistake changes. So ask which kind hurts more. | "Not refundable" and "refundable" share a word and mean the opposite: token F1 cannot see that. | Long correct answers get low scores because of the extra words, and "24 months" gets 0 although it is right.
+LIMIT: 24 short invented answers. Your own data will put the crossing point somewhere else.
+%% model
+# (reference, answer, is it right? decided by a person)
+ANSWERS = [("30 days", "30 days", 1), ("30 days", "within 30 days", 1), ("30 days", "you have 30 days to return it", 1), ("30 days", "14 days", 0),
+           ("30 days", "300 days", 0), ("not refundable", "refundable", 0), ("not refundable", "not refundable", 1), ("not refundable", "sale items are not refundable", 1),
+           ("free over 50 euros", "free over 50 euros", 1), ("free over 50 euros", "it is free if you order for over 50 euros", 1), ("free over 50 euros", "free over 15 euros", 0), ("free over 50 euros", "never free", 0),
+           ("reset it in settings", "open settings and reset it", 1), ("reset it in settings", "call support", 0), ("reset it in settings", "reset it in the app settings", 1), ("reset it in settings", "you cannot reset it in settings", 0),
+           ("monday to friday", "monday to friday", 1), ("monday to friday", "monday to sunday", 0), ("monday to friday", "on working days", 1), ("monday to friday", "from monday to friday 9 to 5", 1),
+           ("two years", "two years", 1), ("two years", "two weeks", 0), ("two years", "the warranty lasts two years", 1), ("two years", "24 months", 1)]
+
+
+def token_f1(reference, answer):
+    """Shared words, with precision and recall in one number."""
+    r, a = reference.split(), answer.split()
+    shared = sum(min(r.count(w), a.count(w)) for w in set(r))
+    return 0.0 if shared == 0 else 2 * shared / (len(r) + len(a))
+
+
+F1 = np.array([token_f1(r, a) for r, a, _ in ANSWERS])
+RIGHT = np.array([ok for *_, ok in ANSWERS], dtype=bool)
+
+
+def mistakes(threshold):
+    """(bad answers accepted, good answers rejected)"""
+    accepted = F1 >= threshold
+    return int((accepted & ~RIGHT).sum()), int((~accepted & RIGHT).sum())
+%% picture
+def picture(threshold=0.7):
+    t = np.arange(0.05, 1.01, 0.05)
+    m = np.array([mistakes(v) for v in t])
+    ax = chart(f"{RIGHT.sum()} right and {(~RIGHT).sum()} wrong answers, accepted from a minimum F1", "threshold for token F1", "number of mistakes")
+    ax.step(t, m[:, 0], color=ORANGE, where="mid", label="bad answers accepted")
+    ax.step(t, m[:, 1], color=BLUE, where="mid", label="good answers rejected")
+    ax.axvline(threshold, color="#333333", linewidth=1)
+    bad, good = mistakes(threshold)
+    ax.text(threshold, ax.get_ylim()[1], f" {bad} accepted wrongly, {good} rejected wrongly", va="top", ha="left" if threshold < 0.55 else "right", fontsize=10)
+    ax.legend(loc="center left")
+%% results
+def results():
+    return ["Threshold", "Bad answers accepted", "Good answers rejected", "All mistakes"], [[f"{t:.1f}", *mistakes(t), sum(mistakes(t))] for t in (0.3, 0.5, 0.7, 0.9, 1.0)]
+%% controls
+threshold=FloatSlider(min=0.05, max=1, step=0.05, value=0.7)

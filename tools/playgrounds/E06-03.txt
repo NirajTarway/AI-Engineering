@@ -1,0 +1,33 @@
+QUESTION: When do more synthetic examples stop helping?
+KIND: simulated
+CAPTION: Ten templates with three values can produce 30 different sentences and never more. After that, you only pay for copies.
+PREDICT: 10 templates with 3 values each: how many different sentences are there among 100 generated ones? | What helps more: more generated rows, or more templates?
+NOTICE: The curve becomes flat long before "1,000 examples" is reached: count different rows, not rows. | A model that writes the examples has templates too, you just cannot see them. | Variety comes from new kinds of questions, taken from real users.
+LIMIT: Different words are counted as different examples. Thirty sentences about one topic still teach only one topic.
+%% model
+def different(templates, values, generated, seed=8):
+    """How many different sentences are among the first n generated ones?"""
+    rng = np.random.default_rng(seed)
+    seen, count = set(), []
+    for x in rng.integers(0, templates * values, generated):
+        seen.add(int(x))
+        count.append(len(seen))
+    return np.array(count)
+%% picture
+def picture(templates=10, values=3, generated=1000):
+    ax = chart("Different examples among the generated ones", "generated examples", "different examples")
+    n = np.arange(1, generated + 1)
+    for t, v, color in ((40, 10, AQUA), (templates, values, BLUE), (5, 2, ORANGE)):
+        d = different(t, v, generated)
+        ax.plot(n, d, color=color)
+        ax.annotate(f" {t} x {v}: {d[-1]}", (generated, d[-1]), va="center", fontsize=10)
+    ax.set_xlim(0, generated * 1.22)
+%% results
+def results():
+    rows = []
+    for t, v in ((5, 2), (10, 3), (40, 10)):
+        d = different(t, v, 1000)
+        rows.append([f"{t} templates x {v} values", t * v] + [int(d[n - 1]) for n in (30, 100, 1000)] + [f"{d[-1] / 1000:.0%}"])
+    return ["Source", "Possible", "Different after 30", "after 100", "after 1,000", "Share that is new"], rows
+%% controls
+templates=IntSlider(min=1, max=60, value=10), values=IntSlider(min=1, max=12, value=3), generated=IntSlider(min=50, max=2000, step=50, value=1000)

@@ -1,0 +1,30 @@
+QUESTION: What does temperature do to the next token?
+KIND: calculated
+CAPTION: The same three scores at three temperatures. Low temperature nearly always takes the favourite; high temperature gives the others a real chance.
+PREDICT: At temperature 0.5, does the favourite get more or less than 80%? | What happens to the order of the three tokens when you raise the temperature?
+NOTICE: Temperature never changes the order, only the distances. | At temperature 1 one answer in three is not the favourite: that is where flaky tests come from (E02-01). | Low temperature makes answers repeatable, not correct: a wrong favourite stays the favourite.
+LIMIT: Three tokens instead of many thousands, and only one step. Over a long answer, small chances add up.
+%% model
+def softmax(scores, temperature):
+    """Turn scores into probabilities."""
+    z = np.array(scores, dtype=float) / temperature
+    e = np.exp(z - z.max())
+    return e / e.sum()
+%% picture
+def picture(temperature=1.0, gap=1.0):
+    scores = [2 * gap, gap, 0.0]
+    ax = chart("Chance of each token", "", "probability")
+    temps = [(0.5, AQUA), (temperature, BLUE), (2.0, ORANGE)]
+    for j, (t, color) in enumerate(temps):
+        p = softmax(scores, t)
+        bars = ax.bar(np.arange(3) + (j - 1) * 0.27, p, width=0.25, color=color, label=f"temperature {t:g}")
+        ax.bar_label(bars, [f"{v:.0%}" for v in p], fontsize=9, padding=2)
+    ax.set_xticks(range(3), [f"token {n}\nscore {s:g}" for n, s in zip("ABC", scores)])
+    ax.set_ylim(0, 1.08)
+    percent(ax)
+    ax.legend()
+%% results
+def results():
+    return ["Temperature", "Token A", "Token B", "Token C"], [[t] + [f"{p:.2f}" for p in softmax([2, 1, 0], t)] for t in (0.2, 0.5, 1.0, 2.0, 5.0)]
+%% controls
+temperature=FloatSlider(min=0.1, max=5, step=0.1, value=1.0), gap=FloatSlider(min=0, max=3, step=0.25, value=1.0)

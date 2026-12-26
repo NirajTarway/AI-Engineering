@@ -1,0 +1,41 @@
+QUESTION: What does fusing two rankings do?
+KIND: calculated
+CAPTION: The example from the walkthrough. With k = 60, being in both lists counts more than being first in one; with a very small k, the first place wins almost everything.
+PREDICT: c4 is third in one list and missing in the other. Can it beat c2, which is second in one list? | What changes if you set k to 1?
+NOTICE: Fusion uses ranks, not scores, so it does not matter that two searches score on different scales. | A large k makes neighbouring ranks nearly equal: with k = 60, being in both lists beats one first place down to rank 61. | In this tiny example the order is the same for every k: test k on your own data before you argue about it.
+LIMIT: Four chunks. On your data, measure recall before and after: fusion helps only if the two searches make different mistakes.
+%% model
+KEYWORD, VECTOR = ["c1", "c2", "c3"], ["c3", "c1", "c4"]
+
+
+def rrf(lists, k=60):
+    """Reciprocal rank fusion: the sum of 1 / (k + rank)."""
+    score = {}
+    for ranking in lists:
+        for rank, chunk in enumerate(ranking, start=1):
+            score[chunk] = score.get(chunk, 0) + 1 / (k + rank)
+    return sorted(score.items(), key=lambda x: (-x[1], x[0]))
+%% picture
+def picture(k=60, both=5):
+    fig, (a, b) = plt.subplots(1, 2, figsize=(9.6, 4), layout="constrained")
+    rank = np.arange(1, 21)
+    for v, color in ((1, ORANGE), (10, AQUA), (k, BLUE)):
+        a.plot(rank, (1 / (v + rank)) / (1 / (v + 1)), color=color, label=f"k = {v}")
+    a.set_title("What a rank is worth (first place = 1)", loc="left")
+    a.set_xlabel("rank in one list")
+    a.set_ylim(0, 1.05)
+    a.legend()
+    one, two = 1 / (k + 1), 2 / (k + both)
+    b.barh(["first in one list", f"rank {both} in both lists"], [one, two], color=[ORANGE, BLUE], height=0.5)
+    b.set_title(f"Which one comes out on top? (k = {k})", loc="left")
+    b.set_xlabel("score after the fusion")
+%% results
+def results():
+    rows = []
+    for k in (1, 10, 60):
+        fused = rrf([KEYWORD, VECTOR], k)
+        limit = max(r for r in range(1, 500) if 2 / (k + r) > 1 / (k + 1))
+        rows.append([k, ", ".join(c for c, _ in fused), ", ".join(f"{s:.4f}" for _, s in fused), f"rank {limit}"])
+    return ["k", "Fused order", "Scores", "In both lists beats one first place down to"], rows
+%% controls
+k=IntSlider(min=1, max=100, value=60), both=IntSlider(min=1, max=100, value=5)

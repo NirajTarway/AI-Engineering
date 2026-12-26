@@ -1,0 +1,27 @@
+QUESTION: Will your sample contain the rare case?
+KIND: calculated
+CAPTION: A case that makes up 1% of the traffic. In 200 random rows you probably have only one or two of them, which is not enough to test anything.
+PREDICT: 1% of messages are complaints about safety. How many rows must you label to have at least 5 of them, almost surely? | Is 500 rows enough?
+NOTICE: "We have 500 examples" says nothing about the rare case. | To test rare cases, look for them on purpose instead of waiting for luck, and write down that you did. | A classifier that never says "rare" is right 99% of the time: accuracy hides it.
+LIMIT: Random, independent rows. Rare cases often come in bursts, which makes a single day's sample even more misleading.
+%% model
+def at_least(k, rows, share):
+    """Chance of k or more rare rows in a random sample."""
+    return 1 - sum(math.comb(rows, i) * share**i * (1 - share) ** (rows - i) for i in range(k))
+%% picture
+def picture(share=0.01, rows=200):
+    ax = chart("Chance to have at least 5 examples of the rare case", "rows in the random sample", "chance")
+    n = np.arange(5, 2001, 15)
+    for s, color in ((0.05, AQUA), (share, BLUE), (0.003, ORANGE)):
+        ax.plot(n, [at_least(5, int(v), s) for v in n], color=color, label=f"{s:.1%} of the rows")
+    y = at_least(5, rows, share)
+    ax.plot(rows, y, "o", color=BLUE, markersize=9)
+    ax.annotate(f"{rows} rows: {y:.0%}", (rows, y), xytext=(10, 6), textcoords="offset points")
+    ax.set_ylim(0, 1.03)
+    percent(ax)
+    ax.legend(loc="lower right")
+%% results
+def results():
+    return ["Rows", "Expected rare rows (1%)", "Chance of at least 1", "Chance of at least 5"], [[f"{n:,}", f"{n * .01:g}", f"{at_least(1, n, .01):.0%}", f"{at_least(5, n, .01):.0%}"] for n in (100, 200, 500, 1000, 2000)]
+%% controls
+share=FloatSlider(min=0.002, max=0.1, step=0.002, value=0.01, readout_format=".3f"), rows=IntSlider(min=10, max=2000, step=10, value=200)

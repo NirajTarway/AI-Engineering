@@ -7,6 +7,16 @@
 >
 > **Prerequisites:** [E01-01](../01-from-ml-engineering-to-ai-engineering/README.md) · **Time:** about 45 minutes · **Tools:** Python 3.11+ and a terminal. No API key, no GPU, no money: the lab uses `fakellm`, a deterministic stand-in for a model.
 
+<!-- picture: made by tools/build_playgrounds.py -->
+## The picture
+
+![What does temperature do to the next token?](images/picture.png)
+
+The same three scores at three temperatures. Low temperature nearly always takes the favourite; high temperature gives the others a real chance.
+
+**Play with it:** [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NirajTarway/ai-engineering/blob/main/e01-foundations/02-foundation-models-for-builders/playground.ipynb) or open [playground.ipynb](playground.ipynb) in your editor. Answer its "Predict first" questions, then move the sliders. *(Calculated, not measured on a real model.)*
+<!-- end picture -->
+
 ## Why it matters
 
 Every product decision you make later (cost, latency, truncation, flaky answers) comes from three facts: a model reads and writes tokens, it has a limited context window, and it picks the next token from a probability distribution. If you only know the model as 'a box that answers', these surprises look like bugs.
@@ -34,6 +44,24 @@ You are building a prompt from a system message (20 tokens), three retrieved not
 4. For temperature, take scores `[2.0, 1.0, 0.0]`. At T=1 the probabilities are about 0.67, 0.24, 0.09. At T=0.5 they sharpen to about 0.87, 0.12, 0.02. Lower T, more repeatable.
 
 The lab builds `fits`, `truncate_to_budget` and `softmax_with_temperature`.
+
+<!-- results: made by tools/build_playgrounds.py -->
+## Results from the playground
+
+| Temperature | Token A | Token B | Token C |
+| --- | --- | --- | --- |
+| 0.2 | 0.99 | 0.01 | 0.00 |
+| 0.5 | 0.87 | 0.12 | 0.02 |
+| 1.0 | 0.67 | 0.24 | 0.09 |
+| 2.0 | 0.51 | 0.31 | 0.19 |
+| 5.0 | 0.40 | 0.33 | 0.27 |
+
+- Temperature never changes the order, only the distances.
+- At temperature 1 one answer in three is not the favourite: that is where flaky tests come from (E02-01).
+- Low temperature makes answers repeatable, not correct: a wrong favourite stays the favourite.
+
+**Where this picture is wrong:** Three tokens instead of many thousands, and only one step. Over a long answer, small chances add up.
+<!-- end results -->
 
 ## In practice: the answer that stopped mid-sentence
 
@@ -88,7 +116,7 @@ Checked on 2026-12-25 (links opened and returned a page; contents not re-read in
 - [Attention Is All You Need (the Transformer paper)](https://arxiv.org/abs/1706.03762)
 - [Chip Huyen: AI Engineering (book page)](https://huyenchip.com/books/)
 
-See also: [AI Odyssey: temperature, top-k, top-p](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/15-nlp-llm/04-temperature-top-k-top-p) · [AI Odyssey: subword tokenizers](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/15-nlp-llm/02-subword-tokenizers-bpe-wordpiece)
+See also: [AI Odyssey: temperature, top-k, top-p](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/15-nlp-llm/04-temperature-top-k-top-p) ([being written; read this until then](../../WHILE_YOU_WAIT.md#sampling)) · [AI Odyssey: subword tokenizers](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/15-nlp-llm/02-subword-tokenizers-bpe-wordpiece) ([being written; read this until then](../../WHILE_YOU_WAIT.md#tokenizers))
 
 ---
 Previous: [E01-01 From ML engineering to AI engineering](../01-from-ml-engineering-to-ai-engineering/README.md) · Module: [E01 Foundations of AI products](../README.md) · Next: [E01-03 Planning an AI product](../03-planning-an-ai-product/README.md)

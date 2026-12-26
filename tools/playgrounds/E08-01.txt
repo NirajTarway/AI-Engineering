@@ -1,0 +1,39 @@
+QUESTION: What do you win with a router?
+KIND: simulated
+CAPTION: A router that recognises hard questions beats a random split at every price. If its signal is worthless, it falls back onto the straight line.
+PREDICT: Half of the requests go to the small model. How much quality does a good router keep, compared with a random split? | What does a router with a useless signal achieve?
+NOTICE: Compare a router with the random split at the same cost, not with "everything to the large model". | The first requests you move are the easy ones and cost almost no quality; the last ones cost a lot. | The signal can be simple (length, a word list): what counts is how well it separates easy from hard.
+LIMIT: Simulated difficulty. The small model fails on hard questions, the large one much less.
+%% model
+def router_curve(signal=0.5, n=20_000, seed=11):
+    """(share sent to the small model, quality) while the threshold moves over all requests."""
+    rng = np.random.default_rng(seed)
+    hard = rng.random(n)
+    small_ok, large_ok = 0.98 - 0.65 * hard, 0.98 - 0.12 * hard  # chance of a right answer
+    seen = signal * hard + (1 - signal) * rng.random(n)  # what the router believes
+    order = np.argsort(seen)  # easiest first
+    share = np.arange(1, n + 1) / n
+    quality = (np.cumsum(small_ok[order]) + large_ok.sum() - np.cumsum(large_ok[order])) / n
+    return share, quality
+
+
+def at(share_small, signal):
+    s, q = router_curve(signal)
+    return q[max(0, round(share_small * len(q)) - 1)]
+%% picture
+def picture(share_small=0.5, signal=0.5):
+    ax = chart("What you keep when you send requests to the small model", "share sent to the small model (cheaper to the right)", "right answers")
+    for sig, color, text in ((1.0, AQUA, "perfect signal"), (signal, BLUE, f"signal {signal:.1f}"), (0.0, ORANGE, "random split")):
+        s, q = router_curve(sig)
+        ax.plot(s[::200], q[::200], color=color, label=text)
+    y, r = at(share_small, signal), at(share_small, 0)
+    ax.plot([share_small] * 2, [r, y], "o-", color="#333333", linewidth=1)
+    ax.annotate(f"{y:.0%} instead of {r:.0%}", (share_small, y), xytext=(8, 6), textcoords="offset points")
+    percent(ax)
+    percent(ax, "x")
+    ax.legend(loc="lower left")
+%% results
+def results():
+    return ["Sent to the small model", "Random split", "Signal 0.3", "Signal 0.5", "Perfect signal"], [[f"{s:.0%}"] + [f"{at(s, g):.1%}" for g in (0, .3, .5, 1)] for s in (0.25, 0.5, 0.75, 1.0)]
+%% controls
+share_small=FloatSlider(min=0.05, max=1, step=0.05, value=0.5), signal=FloatSlider(min=0, max=1, step=0.1, value=0.5)

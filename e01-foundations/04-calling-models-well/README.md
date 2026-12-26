@@ -7,6 +7,16 @@
 >
 > **Prerequisites:** [E01-02](../02-foundation-models-for-builders/README.md) · **Time:** about 50 minutes · **Tools:** Python 3.11+ and a terminal. No API key, no GPU, no money: the lab uses `fakellm`, a deterministic stand-in for a model.
 
+<!-- picture: made by tools/build_playgrounds.py -->
+## The picture
+
+![How many retries are enough, and what do they cost in waiting?](images/picture.png)
+
+Each extra attempt helps less, and the waiting time doubles. After three or four attempts there is little left to win.
+
+**Play with it:** [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NirajTarway/ai-engineering/blob/main/e01-foundations/04-calling-models-well/playground.ipynb) or open [playground.ipynb](playground.ipynb) in your editor. Answer its "Predict first" questions, then move the sliders. *(Calculated, not measured on a real model.)*
+<!-- end picture -->
+
 ## Why it matters
 
 A call to a model is a call over a network to a stochastic service. It will time out, return malformed text and sometimes refuse. Code that assumes success works in the demo and fails in week two. The habits here (retry, validate, fake) apply to every later lesson.
@@ -35,6 +45,24 @@ The model overloads twice, then answers.
 5. If parsing fails, you make *one* repair call that includes the error, then give up with a clear exception.
 
 In the lab, waiting is recorded in a list instead of really sleeping, so the check runs instantly.
+
+<!-- results: made by tools/build_playgrounds.py -->
+## Results from the playground
+
+| Attempts | Success at 5% failures | at 20% | at 50% | Longest wait (first wait 1 s) |
+| --- | --- | --- | --- | --- |
+| 1 | 95.0% | 80.0% | 50.0% | 0 s |
+| 2 | 99.8% | 96.0% | 75.0% | 1 s |
+| 3 | 100.0% | 99.2% | 87.5% | 3 s |
+| 4 | 100.0% | 99.8% | 93.8% | 7 s |
+| 6 | 100.0% | 100.0% | 98.4% | 31 s |
+
+- Three attempts turn 80% into more than 99%, if failures are independent.
+- In a real outage they are not independent: every attempt fails, and retries only add load (E09-03).
+- The worst case is what the unlucky user feels, not the average.
+
+**Where this picture is wrong:** Independent failures and exact doubling. Real clients add a random part to the wait, so that not everybody comes back at the same moment.
+<!-- end results -->
 
 ## In practice: the retry storm
 
@@ -99,7 +127,7 @@ Checked on 2026-12-25 (links opened and returned a page; contents not re-read in
 - [Exponential backoff and jitter (AWS Architecture Blog)](https://aws.amazon.com/blogs/architecture/exponential-backoff-and-jitter/)
 - [Chip Huyen: AI Engineering (book page)](https://huyenchip.com/books/)
 
-See also: [AI Odyssey: using hosted LLM APIs](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/15-nlp-llm/06-using-hosted-llm-apis) · [Agentic Engineering: M01-05 testing with pytest](https://github.com/NirajTarway/agentic-engineering/tree/main/m01-python/05-testing-with-pytest)
+See also: [AI Odyssey: using hosted LLM APIs](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/15-nlp-llm/06-using-hosted-llm-apis) ([being written; read this until then](../../WHILE_YOU_WAIT.md#hosted-apis)) · [Agentic Engineering: M01-05 testing with pytest](https://github.com/NirajTarway/agentic-engineering/tree/main/m01-python/05-testing-with-pytest)
 
 ---
 Previous: [E01-03 Planning an AI product](../03-planning-an-ai-product/README.md) · Module: [E01 Foundations of AI products](../README.md) · Next: [E02-01 Why evaluation is the hard part](../../e02-evaluation/01-why-evaluation-is-the-hard-part/README.md)

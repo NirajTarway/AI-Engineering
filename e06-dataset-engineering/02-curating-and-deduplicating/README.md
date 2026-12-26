@@ -7,6 +7,16 @@
 >
 > **Prerequisites:** [E06-01](../01-auditing-a-dataset/README.md) · **Time:** about 50 minutes · **Tools:** Python 3.11+ and a terminal. No API key, no GPU, no money: the lab uses `fakellm`, a deterministic stand-in for a model.
 
+<!-- picture: made by tools/build_playgrounds.py -->
+## The picture
+
+![Where is the line between a copy and a new example?](images/picture.png)
+
+Twelve pairs of support questions, compared by shared three-word pieces. One changed word early in a sentence costs a lot of similarity, so copies and new questions overlap.
+
+**Play with it:** [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NirajTarway/ai-engineering/blob/main/e06-dataset-engineering/02-curating-and-deduplicating/playground.ipynb) or open [playground.ipynb](playground.ipynb) in your editor. Answer its "Predict first" questions, then move the sliders. *(Calculated, not measured on a real model.)*
+<!-- end picture -->
+
 ## Why it matters
 
 Exact-match dedupe misses `Reset my password` and `how do I reset my password?`. Near-duplicates inflate scores, bias training toward common phrasings and leak between training and evaluation sets. Curation keeps the data you want and drops the rest.
@@ -33,6 +43,33 @@ Rows: (1) `how do I reset my password`, (2) `How do I reset my password?`, (3) `
 3. They share 2 shingles; the union has 7: Jaccard = 2/7 = 0.29: not near-duplicates at 0.8.
 4. Row 4 shares nothing. Result: rows 1, 3, 4 stay.
 5. At a threshold of 0.25 rows 1 and 3 would merge: the threshold is a choice, so inspect pairs near it.
+
+<!-- results: made by tools/build_playgrounds.py -->
+## Results from the playground
+
+| Threshold | Copies found (of 6) | Good rows lost (of 6) |
+| --- | --- | --- |
+| 0.2 | 6 | 4 |
+| 0.3 | 6 | 3 |
+| 0.4 | 4 | 1 |
+| 0.5 | 3 | 0 |
+| 0.6 | 2 | 0 |
+| 0.8 | 1 | 0 |
+
+- No threshold is perfect: "cancel" and "track" change one word and the whole meaning.
+- Low thresholds throw away good rows silently; you notice only when you read the pairs.
+- Read the pairs near your threshold before you delete anything.
+
+**Where this picture is wrong:** Short sentences are the hardest case, because one word touches many pieces. Longer texts separate better.
+<!-- end results -->
+
+<!-- real data: made by tools/build_playgrounds.py -->
+## With real data
+
+In the public [SMS Spam Collection](https://archive.ics.uci.edu/dataset/228/sms+spam+collection) (5,574 messages, CC BY 4.0), 20% of the spam rows are copies of another row once numbers are cleaned. With a random split, a program that learned nothing and only remembers the training rows "finds" 31% of the test spam. With a split by group of copies it finds 0%.
+
+**Do it yourself:** [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NirajTarway/ai-engineering/blob/main/e06-dataset-engineering/02-curating-and-deduplicating/real_data.ipynb) or open [real_data.ipynb](real_data.ipynb).
+<!-- end real data -->
 
 ## In practice: the duplicate that wore different words
 

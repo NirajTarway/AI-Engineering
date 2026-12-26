@@ -7,6 +7,16 @@
 >
 > **Prerequisites:** [E05-02](../02-what-finetuning-costs/README.md) · **Time:** about 50 minutes · **Tools:** Python 3.11+ and a terminal. No API key, no GPU, no money: the lab uses `fakellm`, a deterministic stand-in for a model.
 
+<!-- picture: made by tools/build_playgrounds.py -->
+## The picture
+
+![What does a leak do to your validation score?](images/picture.png)
+
+Copies of training rows in the validation set are free points. With 20% copies, a model that is really at 0.70 seems to reach 0.76.
+
+**Play with it:** [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NirajTarway/ai-engineering/blob/main/e05-finetuning-decisions/03-preparing-finetuning-data/playground.ipynb) or open [playground.ipynb](playground.ipynb) in your editor. Answer its "Predict first" questions, then move the sliders. *(Calculated, not measured on a real model.)*
+<!-- end picture -->
+
 ## Why it matters
 
 Finetuning learns exactly what you show it, including your mistakes and your duplicates. Most failed finetunes trace back to data: wrong format, repeated examples, labels that disagree, and a validation set that contains the training questions so the score looks better than the truth.
@@ -33,6 +43,24 @@ Raw examples: 6 pairs, two of them the same question with different capitalisati
 3. Dedupe: the repeated question keeps its first answer. 4 records remain.
 4. Split at 25% validation using a hash of the question: 3 train, 1 validation, the same on every run.
 5. Leakage check: no user message in both sets. Write `train.jsonl` and `val.jsonl` with sorted keys so file diffs are stable.
+
+<!-- results: made by tools/build_playgrounds.py -->
+## Results from the playground
+
+| Copies in the validation set | True 0.50 | True 0.70 | True 0.90 |
+| --- | --- | --- | --- |
+| 0% | 0.50 | 0.70 | 0.90 |
+| 5% | 0.53 | 0.71 | 0.91 |
+| 10% | 0.55 | 0.73 | 0.91 |
+| 20% | 0.60 | 0.76 | 0.92 |
+| 40% | 0.70 | 0.82 | 0.94 |
+
+- The weaker the model, the larger the lie: leaks make bad models look good.
+- The leak also hides the comparison: all candidates move closer together.
+- The cure costs one line: split by group (same question, same customer) and check for overlap.
+
+**Where this picture is wrong:** The model knows every training row by heart here. Real models memorise part of them.
+<!-- end results -->
 
 ## In practice: the validation set that already knew the answers
 
@@ -92,7 +120,7 @@ Checked on 2026-12-25 (links opened and returned a page; contents not re-read in
 - [Chip Huyen: AI Engineering (book page)](https://huyenchip.com/books/)
 - [Datasheets for Datasets](https://arxiv.org/abs/1803.09010)
 
-See also: [AI Odyssey: fine-tune a small model](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/18-fine-tuning/03-fine-tune-small-model)
+See also: [AI Odyssey: fine-tune a small model](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/18-fine-tuning/03-fine-tune-small-model) ([being written; read this until then](../../WHILE_YOU_WAIT.md#fine-tuning))
 
 ---
 Previous: [E05-02 What parameter-efficient finetuning costs and saves](../02-what-finetuning-costs/README.md) · Module: [E05 Finetuning decisions](../README.md) · Next: [E05-04 Evaluating a finetuned model](../04-evaluating-a-finetuned-model/README.md)

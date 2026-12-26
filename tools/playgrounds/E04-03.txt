@@ -1,0 +1,35 @@
+QUESTION: When should the product say 'I don't know'?
+KIND: simulated
+CAPTION: Raising the minimum score removes wrong answers, and right ones too. The curve shows the price of every step.
+PREDICT: With no minimum score, how many of 100 answers are wrong? | Can a minimum score remove all wrong answers without losing right ones?
+NOTICE: At the start you win a lot: many wrong answers go, few right ones. Later every step costs more right answers than it saves. | "I don't know" is only cheap if the user has another way to get help. | The right point depends on the price of a wrong answer, not on the curve.
+LIMIT: Simulated scores. The lesson's lab uses 0.5; your scores have another scale, so measure your own curve.
+%% model
+def outcomes(threshold, questions=5000, answerable=0.75, seed=6):
+    """Per 100 questions: (right, wrong, 'I don't know')."""
+    rng = np.random.default_rng(seed)
+    has_answer = rng.random(questions) < answerable
+    score = np.where(has_answer, rng.beta(6, 3, questions), rng.beta(3, 5, questions))  # best chunk's score
+    right = has_answer & (rng.random(questions) < 0.6 + 0.4 * score)
+    answered = score >= threshold
+    return 100 * (answered & right).mean(), 100 * (answered & ~right).mean(), 100 * (~answered).mean()
+%% picture
+def picture(threshold=0.5):
+    ax = chart("What happens to 100 questions", "minimum score of the best chunk", "questions")
+    t = np.linspace(0, 1, 51)
+    right, wrong, silent = np.array([outcomes(v) for v in t]).T
+    for y, color, text in ((right, BLUE, "right answers"), (wrong, ORANGE, "wrong answers"), (silent, GREY, "I don't know")):
+        ax.plot(t, y, color=color, label=text)
+    ax.axvline(threshold, color="#333333", linewidth=1)
+    r, w, s = outcomes(threshold)
+    ax.set_title(f"At {threshold:.2f}: {r:.0f} right, {w:.0f} wrong, {s:.0f} times 'I don't know'", loc="left")
+    ax.legend(loc="center left")
+%% results
+def results():
+    rows = []
+    for t in (0, 0.3, 0.4, 0.5, 0.6, 0.7):
+        r, w, s = outcomes(t)
+        rows.append([f"{t:.1f}", f"{r:.0f}", f"{w:.0f}", f"{s:.0f}", f"{w / (r + w):.0%}"])
+    return ["Minimum score", "Right", "Wrong", "I don't know", "Wrong among the answers given"], rows
+%% controls
+threshold=FloatSlider(min=0, max=1, step=0.05, value=0.5)

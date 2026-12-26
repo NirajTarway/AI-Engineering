@@ -7,12 +7,12 @@ Download or clone the repository and open a file in a browser. Arrow keys move, 
 | Module | Deck | Slides |
 |---|---|---|
 | Capstone: a document Q&A product, from brief to release gate | [capstone.html](capstone.html) | 11 |
-| E01: Foundations of AI products | [e01-foundations.html](e01-foundations.html) | 45 |
-| E02: Evaluation | [e02-evaluation.html](e02-evaluation.html) | 66 |
-| E03: Prompts and context | [e03-prompts-and-context.html](e03-prompts-and-context.html) | 44 |
-| E04: RAG and agents as products | [e04-rag-and-agents.html](e04-rag-and-agents.html) | 76 |
-| E05: Finetuning decisions | [e05-finetuning-decisions.html](e05-finetuning-decisions.html) | 44 |
-| E06: Dataset engineering | [e06-dataset-engineering.html](e06-dataset-engineering.html) | 46 |
-| E07: Inference and cost | [e07-inference-and-cost.html](e07-inference-and-cost.html) | 45 |
-| E08: Architecture and feedback | [e08-architecture-and-feedback.html](e08-architecture-and-feedback.html) | 46 |
-| E09: Deploy, operate, maintain | [e09-deploy-operate-maintain.html](e09-deploy-operate-maintain.html) | 79 |
+| E01: Foundations of AI products | [e01-foundations.html](e01-foundations.html) | 49 |
+| E02: Evaluation | [e02-evaluation.html](e02-evaluation.html) | 72 |
+| E03: Prompts and context | [e03-prompts-and-context.html](e03-prompts-and-context.html) | 48 |
+| E04: RAG and agents as products | [e04-rag-and-agents.html](e04-rag-and-agents.html) | 83 |
+| E05: Finetuning decisions | [e05-finetuning-decisions.html](e05-finetuning-decisions.html) | 48 |
+| E06: Dataset engineering | [e06-dataset-engineering.html](e06-dataset-engineering.html) | 50 |
+| E07: Inference and cost | [e07-inference-and-cost.html](e07-inference-and-cost.html) | 49 |
+| E08: Architecture and feedback | [e08-architecture-and-feedback.html](e08-architecture-and-feedback.html) | 50 |
+| E09: Deploy, operate, maintain | [e09-deploy-operate-maintain.html](e09-deploy-operate-maintain.html) | 86 |

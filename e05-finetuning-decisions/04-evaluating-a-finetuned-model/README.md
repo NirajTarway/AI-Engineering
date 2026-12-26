@@ -7,6 +7,16 @@
 >
 > **Prerequisites:** [E05-03](../03-preparing-finetuning-data/README.md), [E02-04](../../e02-evaluation/04-golden-sets-and-comparing-models/README.md) · **Time:** about 45 minutes · **Tools:** Python 3.11+ and a terminal. No API key, no GPU, no money: the lab uses `fakellm`, a deterministic stand-in for a model.
 
+<!-- picture: made by tools/build_playgrounds.py -->
+## The picture
+
+![When is the training paid back?](images/picture.png)
+
+Training costs money first and saves a little on every request. In the walkthrough's example the lines cross after 200,000 requests, in month 4.
+
+**Play with it:** [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NirajTarway/ai-engineering/blob/main/e05-finetuning-decisions/04-evaluating-a-finetuned-model/playground.ipynb) or open [playground.ipynb](playground.ipynb) in your editor. Answer its "Predict first" questions, then move the sliders. *(Calculated, not measured on a real model.)*
+<!-- end picture -->
+
 ## Why it matters
 
 A finetune that improves the task can quietly damage everything else, or just memorise its training set. Without a before-and-after comparison on held-out data you will adopt a model that looked good on a number you could not trust.
@@ -32,6 +42,22 @@ Baseline: task 0.70, general 0.90. Tuned: task 0.85, general 0.86. Train 0.99, v
 3. Overfit gap = 0.99 - 0.85 = 0.14: it is memorising a good deal.
 4. **You** try fewer training steps or more varied data and re-measure.
 5. Cost: training 400 units, saving 0.002 per request: break-even `ceil(400/0.002) = 200,000` requests. At 50,000 requests a month that is 4 months.
+
+<!-- results: made by tools/build_playgrounds.py -->
+## Results from the playground
+
+| Requests per month | Break-even in requests | In months | Paid back before a new training after 6 months? |
+| --- | --- | --- | --- |
+| 10,000 | 200,000 | 20 | no |
+| 50,000 | 200,000 | 4 | yes |
+| 200,000 | 200,000 | 1 | yes |
+
+- Break-even in requests does not depend on traffic; break-even in months does.
+- If you retrain more often than you break even, you never save anything.
+- The saving has to be real: measure the cost of both, on the same questions.
+
+**Where this picture is wrong:** Made-up money units. Labelling, evaluation and the people who maintain it are not in the picture, and they often cost more than the training.
+<!-- end results -->
 
 ## In practice: the specialist that forgot how to refuse
 
@@ -94,7 +120,7 @@ Checked on 2026-12-25 (links opened and returned a page; contents not re-read in
 - [Chip Huyen: AI Engineering (book page)](https://huyenchip.com/books/)
 - [QLoRA: Efficient Finetuning of Quantized LLMs](https://arxiv.org/abs/2305.14314)
 
-See also: [AI Odyssey: evaluating fine-tuned models](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/18-fine-tuning/05-evaluating-fine-tuned-models)
+See also: [AI Odyssey: evaluating fine-tuned models](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/18-fine-tuning/05-evaluating-fine-tuned-models) ([being written; read this until then](../../WHILE_YOU_WAIT.md#fine-tuning))
 
 ---
 Previous: [E05-03 Preparing finetuning data](../03-preparing-finetuning-data/README.md) · Module: [E05 Finetuning decisions](../README.md) · Next: [E06-01 Auditing a dataset](../../e06-dataset-engineering/01-auditing-a-dataset/README.md)

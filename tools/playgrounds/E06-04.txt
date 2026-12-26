@@ -1,0 +1,27 @@
+QUESTION: Why is 90% agreement sometimes worthless?
+KIND: calculated
+CAPTION: Two people agree on 90% of the items. If nearly everything has the same label, much of that is luck, and kappa falls.
+PREDICT: 95% of messages are "ok" and two people agree on 90% of them. Is that good? | What is kappa when both always say "ok"?
+NOTICE: Agreement alone rewards a boring dataset; kappa asks how much better than luck the pair is. | At 95% "ok", 90% agreement is worse than two people who guess with the same habits. | Always report both numbers and the share of the main label.
+LIMIT: Both people use the labels equally often. And a low kappa can be the fault of the guideline, not of the people.
+%% model
+def kappa(agreement, main_label):
+    """Cohen's kappa for two labels, when both people use the main label equally often."""
+    by_luck = main_label**2 + (1 - main_label) ** 2
+    return (agreement - by_luck) / (1 - by_luck)
+%% picture
+def picture(agreement=0.9, main_label=0.8):
+    ax = chart(f"The same {agreement:.0%} agreement, seen by kappa", "share of the most common label", "Cohen's kappa")
+    x = np.linspace(0.5, 0.97, 80)
+    ax.plot(x, kappa(agreement, x), color=BLUE)
+    ax.axhline(0, color="#333333", linewidth=1)
+    ax.text(0.5, 0.02, "no better than luck", fontsize=10, va="bottom")
+    ax.plot(main_label, kappa(agreement, main_label), "o", color=BLUE, markersize=9)
+    ax.annotate(f"kappa {kappa(agreement, main_label):.2f}", (main_label, kappa(agreement, main_label)), xytext=(8, 6), textcoords="offset points")
+    ax.set_ylim(min(-0.2, kappa(agreement, 0.97)), 1.02)
+    percent(ax, "x")
+%% results
+def results():
+    return ["Main label", "Agreement by luck", "Kappa at 90% agreement", "Kappa at 95% agreement"], [[f"{m:.0%}", f"{m*m + (1-m)**2:.2f}", f"{kappa(.9, m):.2f}", f"{kappa(.95, m):.2f}"] for m in (0.5, 0.7, 0.8, 0.9, 0.95)]
+%% controls
+agreement=FloatSlider(min=0.5, max=1, step=0.01, value=0.9), main_label=FloatSlider(min=0.5, max=0.97, step=0.01, value=0.8)

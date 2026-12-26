@@ -7,6 +7,16 @@
 >
 > **Prerequisites:** [E06-02](../02-curating-and-deduplicating/README.md) · **Time:** about 45 minutes · **Tools:** Python 3.11+ and a terminal. No API key, no GPU, no money: the lab uses `fakellm`, a deterministic stand-in for a model.
 
+<!-- picture: made by tools/build_playgrounds.py -->
+## The picture
+
+![When do more synthetic examples stop helping?](images/picture.png)
+
+Ten templates with three values can produce 30 different sentences and never more. After that, you only pay for copies.
+
+**Play with it:** [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NirajTarway/ai-engineering/blob/main/e06-dataset-engineering/03-synthetic-data-and-its-limits/playground.ipynb) or open [playground.ipynb](playground.ipynb) in your editor. Answer its "Predict first" questions, then move the sliders. *(Simulated, not measured on a real model.)*
+<!-- end picture -->
+
 ## Why it matters
 
 Real labelled data is slow and expensive, so teams generate more with templates or with models. Synthetic data can fill gaps (rare cases, new formats), and it can also hide problems: low diversity, mistakes copied at scale and contamination of the exam.
@@ -33,6 +43,22 @@ Templates: `Where is my {item}?` and `Cancel my {item} order`. Slots: item = par
 3. Paste in the first template's three texts a second time, as a careless export might: 9 texts, 6 distinct, so the ratio falls to 0.67. (The lab's `generate` removes exact repeats itself, so repeating a *template* changes nothing.)
 4. Real evaluation set contains `where is my parcel?`: normalised, one synthetic row equals it. **Contamination** found: remove it from the synthetic set.
 5. The check returns the reasons so **you** can decide.
+
+<!-- results: made by tools/build_playgrounds.py -->
+## Results from the playground
+
+| Source | Possible | Different after 30 | after 100 | after 1,000 | Share that is new |
+| --- | --- | --- | --- | --- | --- |
+| 5 templates x 2 values | 10 | 10 | 10 | 10 | 1% |
+| 10 templates x 3 values | 30 | 19 | 29 | 30 | 3% |
+| 40 templates x 10 values | 400 | 30 | 91 | 361 | 36% |
+
+- The curve becomes flat long before "1,000 examples" is reached: count different rows, not rows.
+- A model that writes the examples has templates too, you just cannot see them.
+- Variety comes from new kinds of questions, taken from real users.
+
+**Where this picture is wrong:** Different words are counted as different examples. Thirty sentences about one topic still teach only one topic.
+<!-- end results -->
 
 ## In practice: the ten thousand rows that were really six
 

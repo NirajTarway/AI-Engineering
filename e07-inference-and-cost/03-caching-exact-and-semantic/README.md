@@ -7,6 +7,16 @@
 >
 > **Prerequisites:** [E07-01](../01-measuring-latency-and-throughput/README.md), [E04-01](../../e04-rag-and-agents/01-retrieval-basics/README.md) · **Time:** about 50 minutes · **Tools:** Python 3.11+ and a terminal. No API key, no GPU, no money: the lab uses `fakellm`, a deterministic stand-in for a model.
 
+<!-- picture: made by tools/build_playgrounds.py -->
+## The picture
+
+![How similar is similar enough?](images/picture.png)
+
+Questions with the same meaning and questions that only look alike overlap. A low threshold saves more calls and serves more wrong answers.
+
+**Play with it:** [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NirajTarway/ai-engineering/blob/main/e07-inference-and-cost/03-caching-exact-and-semantic/playground.ipynb) or open [playground.ipynb](playground.ipynb) in your editor. Answer its "Predict first" questions, then move the sliders. *(Simulated, not measured on a real model.)*
+<!-- end picture -->
+
 ## Why it matters
 
 Many products see the same or similar questions repeatedly. A cache returns instantly and costs nothing. Done badly, it returns the wrong answer confidently, or serves stale information, or leaks one user's answer to another. Caching is where speed, cost and correctness meet.
@@ -34,6 +44,24 @@ TTL 100, clock at 0.
 3. At time 150: the entry expired: miss; the model is called again.
 
 Semantic: stored `what is the refund policy`. Lookup `refund policy what is the`: same words in another order, similarity 1.0: hit. Leave out `the` and it is 0.89: a miss at a threshold of 0.9. Lookup `how do I reset my password`: low similarity: miss. **You** pick the threshold by looking at real pairs.
+
+<!-- results: made by tools/build_playgrounds.py -->
+## Results from the playground
+
+| Threshold | Right hits per 1,000 requests | Wrong hits | Wrong among all hits |
+| --- | --- | --- | --- |
+| 0.70 | 297 | 128 | 30% |
+| 0.80 | 224 | 24 | 10% |
+| 0.85 | 130 | 8 | 6% |
+| 0.90 | 48 | 2 | 5% |
+| 0.95 | 10 | 1 | 5% |
+
+- A wrong hit is worse than a miss: the user gets a fluent answer to another question, and nothing in the log looks broken.
+- From about 0.9 the wrong hits are rare here, but most of the saving is gone too.
+- An exact cache has no wrong hits of this kind: try it first.
+
+**Where this picture is wrong:** Simulated similarities with invented averages. Collect 200 real pairs and draw your own two hills.
+<!-- end results -->
 
 ## In practice: the cache that answered the opposite question
 
@@ -95,7 +123,7 @@ Checked on 2026-12-25 (links opened and returned a page; contents not re-read in
 - [Chip Huyen: AI Engineering (book page)](https://huyenchip.com/books/)
 - [GPTCache: a semantic cache for LLM queries (open-source project)](https://github.com/zilliztech/GPTCache)
 
-See also: [AI Odyssey: deploying an LLM application](https://github.com/NirajTarway/ai-odyssey/tree/main/06-production/20-mlops/06-deploying-llm-application)
+See also: [AI Odyssey: deploying an LLM application](https://github.com/NirajTarway/ai-odyssey/tree/main/06-production/20-mlops/06-deploying-llm-application) ([being written; read this until then](../../WHILE_YOU_WAIT.md#deploying-an-application))
 
 ---
 Previous: [E07-02 Optimisation ideas, with a simulator](../02-optimisation-ideas-with-a-simulator/README.md) · Module: [E07 Inference and cost](../README.md) · Next: [E07-04 A cost model for your product](../04-a-cost-model-for-your-product/README.md)

@@ -7,6 +7,16 @@
 >
 > **Prerequisites:** [E09-04](../04-slos-alerts-and-error-budgets/README.md), [E04-05](../../e04-rag-and-agents/05-evaluating-and-bounding-agents/README.md), [E03-03](../../e03-prompts-and-context/03-defending-your-prompts/README.md) · **Time:** about 60 minutes · **Tools:** Python 3.11+ and a terminal. No API key, no GPU, no money: the lab runs offline.
 
+<!-- picture: made by tools/build_playgrounds.py -->
+## The picture
+
+![Which rule finds the spike and not the noise?](images/picture.png)
+
+An old spike stretches the mean-based limits so far that the new problem at minute 45 stays inside. The median-based limits do not care about the old spike.
+
+**Play with it:** [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NirajTarway/ai-engineering/blob/main/e09-deploy-operate-maintain/05-aiops-and-incidents/playground.ipynb) or open [playground.ipynb](playground.ipynb) in your editor. Answer its "Predict first" questions, then move the sliders. *(Simulated, not measured on a real model.)*
+<!-- end picture -->
+
 ## Why it matters
 
 One broken database can set off a hundred alerts in five minutes. The person on call needs three answers: what is broken, since when, and what to try first. AIOps is the use of statistics and AI for exactly that work. Done well, it saves the worst half hour of an incident. Done carelessly, it adds a confident voice that is wrong, with permission to restart things.
@@ -40,6 +50,23 @@ At 12:00 the database slows down. `shop` needs `api`, and `api` needs `db`.
 3. In the first group, only `db` depends on nothing else in the group: likely cause `["db"]`.
 4. The model writes: "Database latency rose first [a1], then the API [a2]." Both ids are in the evidence: accepted. "The network failed" cites nothing: rejected.
 5. It proposes `restart` for 1 copy: `auto`, maximum 1, so it runs. It proposes `restart` for 5: **ask**. It proposes `drop_table`: not in the runbook, **deny**.
+
+<!-- results: made by tools/build_playgrounds.py -->
+## Results from the playground
+
+| Size of the old spike (ms) | Mean and standard deviation find minute | Median and MAD find minute |
+| --- | --- | --- |
+| 0 | 45, 46, 47 | 45, 46, 47 |
+| 50 | 12 | 12, 45, 46, 47 |
+| 400 | 12 | 12, 45, 46, 47 |
+| 1000 | 12 | 12, 45, 46, 47 |
+
+- Mean and standard deviation are pulled by exactly the points you want to find.
+- Median and MAD stay calm until nearly half of the data is strange.
+- A lower threshold finds more and wakes more people: count the alarms on a quiet day before you switch it on.
+
+**Where this picture is wrong:** One signal without a daily rhythm. Real traffic has mornings and weekends: compare with the same hour of other days.
+<!-- end results -->
 
 ## In practice: the log line that gave an order
 

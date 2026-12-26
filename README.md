@@ -4,7 +4,7 @@ A free, self-paced, hands-on course on building, evaluating, optimising and oper
 
 | Course | Question it answers |
 |---|---|
-| [AI Odyssey](https://github.com/NirajTarway/ai-odyssey) | How do ML, deep learning, LLMs, RAG, fine-tuning and agents *work*? |
+| [AI Odyssey](https://github.com/NirajTarway/ai-odyssey) | How do ML, deep learning, LLMs, RAG, fine-tuning and agents *work*? (The lessons on LLMs, RAG, fine-tuning, agents and MLOps are still being written.) |
 | [Agentic Engineering](https://github.com/NirajTarway/agentic-engineering) | How do I build *software* with coding agents, safely and with evidence? |
 | **AI Engineering (this course)** | How do I build, evaluate, optimise and run an *AI product*? |
 
@@ -12,11 +12,20 @@ A free, self-paced, hands-on course on building, evaluating, optimising and oper
 
 ## Who it is for
 
-You have programmed in Python. You know roughly what an LLM, a token, an embedding and a prompt are (AI Odyssey modules 15 and 16 cover them). You do not need to have trained a model.
+You have programmed in Python. You know roughly what an LLM, a token, an embedding and a prompt are (if not, start with the [free lessons](WHILE_YOU_WAIT.md) we collected). You do not need to have trained a model.
 
 ## How a lesson works
 
-Each lesson has a `README.md` (the idea, a diagram, a worked example and an "In practice" story about what goes wrong in real products), a `lab/` (a small Python project with a `check.py` scorecard that starts red on purpose), `exercises.md`, `solutions.md` and a `solution/` folder with the reference solution of the lab. **The labs run offline**: `lab/fakellm.py` is a deterministic stand-in for a model. It shows engineering behaviour (retries, scoring, caching, cost), **not real model quality**. When you want a real model, do the four optional [live labs](live/README.md): the same code against a model on your own computer or an API.
+Every lesson has the same rhythm:
+
+1. **Look and play.** One picture opens the lesson. Its `playground.ipynb` asks you to predict something, then lets you move the sliders: in your editor, or in the browser with the *Open in Colab* badge.
+2. **Read.** The idea, a worked example with numbers, and what goes wrong in real products.
+3. **Build.** A lab that starts red and that you turn green.
+4. **Practise.** Exercises with worked solutions.
+
+Four lessons also have a `real_data.ipynb`, where you repeat the idea on public data made by real people: [an AI judge against 65 people](e02-evaluation/03-ai-as-a-judge/README.md), [keyword search on real questions](e04-rag-and-agents/02-evaluating-retrieval/README.md), [copies in a well-known dataset](e06-dataset-engineering/02-curating-and-deduplicating/README.md) and [how often people agree](e06-dataset-engineering/04-annotation-and-agreement/README.md).
+
+In files: each lesson has a `README.md` (the idea, a picture, a diagram, a worked example and an "In practice" story about what goes wrong in real products), a `lab/` (a small Python project with a `check.py` scorecard that starts red on purpose), `exercises.md`, `solutions.md` and a `solution/` folder with the reference solution of the lab. **The labs run offline**: `lab/fakellm.py` is a deterministic stand-in for a model. It shows engineering behaviour (retries, scoring, caching, cost), **not real model quality**. When you want a real model, do the four optional [live labs](live/README.md): the same code against a model on your own computer or an API.
 
 Teaching or revising? Every module has a [slide deck](slides/README.md) with speaker notes, built from the lessons.
 
@@ -25,7 +34,7 @@ cd e01-foundations/01-from-ml-engineering-to-ai-engineering/lab
 python check.py
 ```
 
-Python 3.11 or newer; no packages to install.
+Python 3.11 or newer; the labs need no packages. To run the playgrounds on your own computer: `pip install notebook -r tools/playgrounds/requirements.txt`, then `jupyter notebook`. In Colab there is nothing to install.
 
 ## Modules
 
@@ -50,6 +59,8 @@ All 9 modules (44 lessons) and the capstone are written and pass the validator (
 
 - **Tested by machine, not by learners.** Every push runs all labs on Linux and Windows with Python 3.11 and 3.14 (see the Actions tab). Not run on macOS. No learner has tried the course yet.
 - **The model is a fake.** `fakellm` shows engineering behaviour (retries, scoring, caching, cost) and says nothing about real model quality. The finetuning and inference-optimisation labs are arithmetic and data-preparation exercises with simplified formulas, not training runs or benchmarks.
+- **The playgrounds are calculations and simulations**, and each one says so and names what it leaves out. All 48 notebooks were run in Jupyter, and the workflow moves every slider to both ends on every push. They were not opened in Colab itself. The four real-data notebooks show what happened in *that* data, not in your product.
+- **Links to AI Odyssey:** its lessons on LLMs, prompting, RAG, fine-tuning, agents and MLOps are still being written. Such links are marked, and lead to [free lessons by others](WHILE_YOU_WAIT.md) for now.
 - **The live labs were tested against a stand-in server**, not against a real model.
 - **Operations are taught as decisions, not as a platform.** E09 runs on your computer: no Kubernetes, no infrastructure as code, no cloud account. The container in E09-01 is built and run by the course workflow on Linux. It gives no legal advice.
 - **Stories and labels are teaching examples.** The "In practice" stories are invented to show a kind of failure; they are not reports of real incidents.
@@ -61,6 +72,8 @@ All 9 modules (44 lessons) and the capstone are written and pass the validator (
 ## Maintainers
 
 `python tools/validate_course.py` checks every lab: the starter must fail with the documented score, the reference solution must pass, relative links must resolve and no key-like string may be committed. Add `--links` to open the external links too. `python live/test_live.py` tests the live labs without a model. After changing a lesson, run `python tools/build_slides.py`; CI fails if a deck is out of date.
+
+Pictures, playgrounds and real-data notebooks are built from `tools/playgrounds/*.txt` by `python tools/build_playgrounds.py` (first `pip install -r tools/playgrounds/requirements.txt`). Edit the sources, never the notebooks or the marked sections of a lesson; `--check` compares them. `python tools/odyssey_links.py` marks links to AI Odyssey lessons that are not written yet; when one is finished, delete its line from `tools/odyssey_in_progress.json` and run it again.
 
 ## Licence
 

@@ -12,7 +12,7 @@ Retrieval-augmented generation and agents are the two main ways to give a model 
 | [E04-06](06-better-retrieval/README.md) | Better retrieval: rewrite, fuse, re-rank | 60 min |
 | [E04-07](07-tools-that-are-hard-to-misuse/README.md) | Tools that are hard to misuse | 65 min |
 
-**AI Odyssey overlap (linked, not repeated):** AI Odyssey [16-prompt-rag](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/16-prompt-rag) (embeddings, vector databases, the RAG pipeline) and [19-agents](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/19-agents) (tool use, agent loops, frameworks) teach how these work. Here you evaluate and operate them.
+**AI Odyssey overlap (linked, not repeated):** AI Odyssey [16-prompt-rag](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/16-prompt-rag) ([being written; read this until then](../WHILE_YOU_WAIT.md#rag)) (embeddings, vector databases, the RAG pipeline) and [19-agents](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/19-agents) ([being written; read this until then](../WHILE_YOU_WAIT.md#tools-and-agent-loops)) (tool use, agent loops, frameworks) are about how these work. Here you evaluate and operate them.
 
 **Book companion:** [Chip Huyen, *AI Engineering*](https://huyenchip.com/books/) (reading companion; this course does not copy it). See also [REFERENCES.md](../REFERENCES.md).
 

@@ -1,0 +1,27 @@
+QUESTION: How often does a pilot give the right go or no-go?
+KIND: calculated
+CAPTION: A threshold of 0.85 and three pilot sizes. A pilot of 20 answers often says "go" to a product that is really at 0.80.
+PREDICT: Your product is truly right in 80% of cases. How often does a pilot of 20 answers still reach 0.85? | And how often does a good product (0.90) fail the same pilot?
+NOTICE: A small pilot makes both mistakes: it lets weak products through and stops good ones. | A product exactly at the threshold gets a coin toss, whatever the size of the pilot. | Decide the size of the pilot from the mistake you fear, before you see the result.
+LIMIT: It assumes that pilot questions are like real ones. If they are easier, no pilot size helps.
+%% model
+def chance_of_go(quality, answers, threshold):
+    """Chance that at least threshold x answers are right, if each is right with probability quality."""
+    need = math.ceil(threshold * answers - 1e-9)
+    return sum(math.comb(answers, k) * quality**k * (1 - quality) ** (answers - k) for k in range(need, answers + 1))
+%% picture
+def picture(threshold=0.85, pilot=20):
+    ax = chart(f"How often the pilot says 'go' (threshold {threshold:.2f})", "true quality", "chance of 'go'")
+    q = np.linspace(0.6, 0.999, 120)
+    for n, color in ((pilot, BLUE), (100, ORANGE), (400, AQUA)):
+        ax.plot(q, [chance_of_go(v, n, threshold) for v in q], color=color, label=f"{n} answers")
+    ax.axvline(threshold, color=GREY, linestyle="--", linewidth=1)
+    ax.set_ylim(0, 1.02)
+    percent(ax)
+    percent(ax, "x")
+    ax.legend(loc="upper left")
+%% results
+def results():
+    return ["True quality", "Pilot of 20", "Pilot of 100", "Pilot of 400"], [[f"{q:.2f}"] + [f"{chance_of_go(q, n, 0.85):.0%}" for n in (20, 100, 400)] for q in (0.75, 0.80, 0.85, 0.90, 0.95)]
+%% controls
+threshold=FloatSlider(min=0.7, max=0.95, step=0.05, value=0.85), pilot=IntSlider(min=10, max=200, step=10, value=20)

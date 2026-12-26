@@ -7,6 +7,16 @@
 >
 > **Prerequisites:** [E05-03](../../e05-finetuning-decisions/03-preparing-finetuning-data/README.md) · **Time:** about 45 minutes · **Tools:** Python 3.11+ and a terminal. No API key, no GPU, no money: the lab uses `fakellm`, a deterministic stand-in for a model.
 
+<!-- picture: made by tools/build_playgrounds.py -->
+## The picture
+
+![Will your sample contain the rare case?](images/picture.png)
+
+A case that makes up 1% of the traffic. In 200 random rows you probably have only one or two of them, which is not enough to test anything.
+
+**Play with it:** [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NirajTarway/ai-engineering/blob/main/e06-dataset-engineering/01-auditing-a-dataset/playground.ipynb) or open [playground.ipynb](playground.ipynb) in your editor. Answer its "Predict first" questions, then move the sliders. *(Calculated, not measured on a real model.)*
+<!-- end picture -->
+
 ## Why it matters
 
 Every later number (a pass rate, a finetune gain) is computed from a dataset. If 15% of it is duplicated and one label makes up 95% of it, the numbers look good and mean little. An audit takes minutes and prevents weeks of chasing phantom results.
@@ -33,6 +43,24 @@ Ten rows: two are blank, one text appears three times, labels are `ok` x 9 and `
 3. Balance: `ok` 0.9, `bad` 0.1. The smallest share is exactly 0.1, which is not below 0.1, so it is not flagged. (A single extra `ok` row would make `bad` rare.)
 4. Length: one row has 2,000 characters among rows of about 40: outlier.
 5. Issues list: `empty rows`, `duplicates`, `length outliers`. **You** fix these before anything else.
+
+<!-- results: made by tools/build_playgrounds.py -->
+## Results from the playground
+
+| Rows | Expected rare rows (1%) | Chance of at least 1 | Chance of at least 5 |
+| --- | --- | --- | --- |
+| 100 | 1 | 63% | 0% |
+| 200 | 2 | 87% | 5% |
+| 500 | 5 | 99% | 56% |
+| 1,000 | 10 | 100% | 97% |
+| 2,000 | 20 | 100% | 100% |
+
+- "We have 500 examples" says nothing about the rare case.
+- To test rare cases, look for them on purpose instead of waiting for luck, and write down that you did.
+- A classifier that never says "rare" is right 99% of the time: accuracy hides it.
+
+**Where this picture is wrong:** Random, independent rows. Rare cases often come in bursts, which makes a single day's sample even more misleading.
+<!-- end results -->
 
 ## In practice: the label that meant two things
 

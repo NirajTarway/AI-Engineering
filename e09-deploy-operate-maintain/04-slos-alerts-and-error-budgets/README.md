@@ -7,6 +7,16 @@
 >
 > **Prerequisites:** [E09-02](../02-safe-rollouts/README.md), [E08-02](../../e08-architecture-and-feedback/02-observability-for-llm-apps/README.md) · **Time:** about 50 minutes · **Tools:** Python 3.11+ and a terminal. No API key, no GPU, no money: the lab runs offline.
 
+<!-- picture: made by tools/build_playgrounds.py -->
+## The picture
+
+![How long until the error budget is gone?](images/picture.png)
+
+Four error rates, one budget of 1% for 30 days. The slope is the burn rate: 1 lasts the month, 20 is gone in a day and a half.
+
+**Play with it:** [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NirajTarway/ai-engineering/blob/main/e09-deploy-operate-maintain/04-slos-alerts-and-error-budgets/playground.ipynb) or open [playground.ipynb](playground.ipynb) in your editor. Answer its "Predict first" questions, then move the sliders. *(Calculated, not measured on a real model.)*
+<!-- end picture -->
+
 ## Why it matters
 
 Traces tell you what happened. Somebody still has to decide when it is bad enough to act, at three in the morning or on Monday. Teams that skip that decision get one of two results: silence during an outage, or so many alarms that everyone mutes them. An SLO is that decision, written down while everyone is calm.
@@ -35,6 +45,23 @@ The SLO is 0.99 over 30 days, with 100,000 requests in that time.
 3. Today 2% of the requests are bad. Burn rate `0.02 / 0.01 = 2`: at this speed a full budget lasts 15 days, and the remaining 35% lasts `0.35 x 30 / 2 = 5.25` days. A ticket, not a page.
 4. Tonight a bad release makes 20% fail. Burn rate 20 in the last hour and in the last 5 minutes: **page**.
 5. Ten minutes after the rollback the 5-minute window is clean. The hour still looks terrible, but the page stops by itself. **You** write the incident report (E09-05) in the morning.
+
+<!-- results: made by tools/build_playgrounds.py -->
+## Results from the playground
+
+| Bad requests | Burn rate (SLO 99%) | Full budget lasts | Two hours of it cost |
+| --- | --- | --- | --- |
+| 0.5% | 0.5 | 60.0 days | 0.1% |
+| 1.0% | 1 | 30.0 days | 0.3% |
+| 2.0% | 2 | 15.0 days | 0.6% |
+| 20.0% | 20 | 1.5 days | 5.6% |
+
+- The alarm should not ask "are there errors?" but "how fast do we use up what we may use?"
+- A short, violent incident can cost less than a small error nobody looks at for weeks.
+- A stricter SLO makes every line steeper: 99.9% leaves ten times less.
+
+**Where this picture is wrong:** The same traffic all day. A night incident costs less of a budget that counts requests.
+<!-- end results -->
 
 ## In practice: everything green, every answer wrong
 
@@ -96,7 +123,7 @@ Checked on 2026-12-26 (links opened and returned a page; contents not re-read in
 - [Google SRE Workbook: Error Budget Policy](https://sre.google/workbook/error-budget-policy/)
 - [Google SRE Book: Monitoring Distributed Systems](https://sre.google/sre-book/monitoring-distributed-systems/)
 
-See also: [AI Odyssey: monitoring, data drift and retraining](https://github.com/NirajTarway/ai-odyssey/tree/main/06-production/20-mlops/05-monitoring-data-drift-retraining) · [E08-04 The iteration loop](../../e08-architecture-and-feedback/04-the-iteration-loop/README.md)
+See also: [AI Odyssey: monitoring, data drift and retraining](https://github.com/NirajTarway/ai-odyssey/tree/main/06-production/20-mlops/05-monitoring-data-drift-retraining) ([being written; read this until then](../../WHILE_YOU_WAIT.md#monitoring-and-drift)) · [E08-04 The iteration loop](../../e08-architecture-and-feedback/04-the-iteration-loop/README.md)
 
 ---
 Previous: [E09-03 Capacity, rate limits and overload](../03-capacity-and-overload/README.md) · Module: [E09 Deploy, operate, maintain](../README.md) · Next: [E09-05 AIOps: AI that helps run systems](../05-aiops-and-incidents/README.md)

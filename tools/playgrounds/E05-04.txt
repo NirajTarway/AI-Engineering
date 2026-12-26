@@ -1,0 +1,35 @@
+QUESTION: When is the training paid back?
+KIND: calculated
+CAPTION: Training costs money first and saves a little on every request. In the walkthrough's example the lines cross after 200,000 requests, in month 4.
+PREDICT: Half as many requests per month: what happens to the break-even month? | You must train again every three months. Does it still pay?
+NOTICE: Break-even in requests does not depend on traffic; break-even in months does. | If you retrain more often than you break even, you never save anything. | The saving has to be real: measure the cost of both, on the same questions.
+LIMIT: Made-up money units. Labelling, evaluation and the people who maintain it are not in the picture, and they often cost more than the training.
+%% model
+def break_even(training, saving):
+    """Requests until the training is paid back."""
+    return math.ceil(training / saving - 1e-9)
+
+
+def total_cost(month, training, per_request, requests, retrain_every=0):
+    trainings = 1 + (month - 1) // retrain_every if retrain_every and month else 1
+    return training * trainings + per_request * requests * month
+%% picture
+def picture(training=400, saving=0.002, requests=50_000, retrain_every=0):
+    ax = chart("Total cost since the start", "months", "money units")
+    m = np.arange(0, 13)
+    ax.plot(m, 0.005 * requests * m, color=ORANGE, label="large model, no training")
+    ax.plot(m, [total_cost(int(v), training, max(0.005 - saving, 0), requests, retrain_every) for v in m], color=BLUE, label="finetuned small model")
+    month = break_even(training, saving) / requests
+    if month <= 12 and not retrain_every:
+        ax.axvline(month, color=GREY, linewidth=1, linestyle="--")
+        ax.text(month, ax.get_ylim()[1] * 0.02, f" paid back after {month:.1f} months", va="bottom")
+    ax.legend(loc="upper left")
+%% results
+def results():
+    rows = []
+    for r in (10_000, 50_000, 200_000):
+        m = break_even(400, 0.002) / r
+        rows.append([f"{r:,}", f"{break_even(400, 0.002):,}", f"{m:.0f}", "yes" if m < 6 else "no"])
+    return ["Requests per month", "Break-even in requests", "In months", "Paid back before a new training after 6 months?"], rows
+%% controls
+training=IntSlider(min=50, max=2000, step=50, value=400), saving=FloatSlider(min=0.0005, max=0.005, step=0.0005, value=0.002, readout_format=".4f"), requests=IntSlider(min=10_000, max=300_000, step=10_000, value=50_000), retrain_every=IntSlider(min=0, max=6, value=0)

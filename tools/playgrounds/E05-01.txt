@@ -1,0 +1,37 @@
+QUESTION: Prompt, RAG or finetune?
+KIND: calculated
+CAPTION: The lesson's rule as a map. Changing knowledge never leads to finetuning, however many examples you have.
+PREDICT: Knowledge changes every month and you have 20,000 examples: finetune? | Where on the map is "do nothing"?
+NOTICE: The first question is not "how do we train?" but "is the baseline good enough already?" | With changing knowledge the whole area below the target says RAG. | Below the minimum number of examples, the answer is to improve the prompt and collect data.
+LIMIT: A rule of thumb with sharp borders. Real decisions are softer near the lines, and RAG plus finetuning can be right together.
+%% model
+def decide(baseline, examples, changing, target=0.9, min_examples=1000):
+    """The lesson's order of questions."""
+    if baseline >= target:
+        return "keep the prompt"
+    if changing:
+        return "RAG"
+    return "finetune" if examples >= min_examples else "better prompt, collect data"
+%% picture
+def picture(target=0.9, min_examples=1000):
+    names = ["keep the prompt", "RAG", "finetune", "better prompt, collect data"]
+    colors = ["#cfe3fa", "#bfeee3", "#fcd5bf", "#ececec"]
+    fig, axes = plt.subplots(1, 2, figsize=(9.6, 4.1), sharey=True, layout="constrained")
+    base, ex = np.linspace(0.4, 1, 121), np.logspace(1.5, 4.5, 121)
+    for ax, changing in zip(axes, (False, True)):
+        grid = np.array([[names.index(decide(b, e, changing, target, min_examples)) for e in ex] for b in base])
+        ax.contourf(ex, base, grid, levels=[-0.5, 0.5, 1.5, 2.5, 3.5], colors=colors)
+        ax.set_xscale("log")
+        ax.grid(False)
+        ax.set_title("Knowledge changes" if changing else "Knowledge is stable", loc="left")
+        ax.set_xlabel("labelled examples")
+        for i in np.unique(grid):
+            y, x = np.argwhere(grid == i).mean(axis=0).astype(int)
+            ax.text(ex[x], base[y], names[i].replace(", ", ",\n"), ha="center", va="center", fontsize=10)
+    axes[0].set_ylabel("score of the baseline")
+%% results
+def results():
+    cases = [("Refund policy, changes monthly", .6, 200, True), ("Strict JSON classifier", .82, 5000, False), ("Prompt already good", .93, 5000, False), ("Rare language, few examples", .7, 150, False), ("Changing prices, many examples", .7, 20000, True)]
+    return ["Situation", "Baseline", "Examples", "Knowledge", "Decision"], [[n, b, e, "changes" if c else "stable", decide(b, e, c)] for n, b, e, c in cases]
+%% controls
+target=FloatSlider(min=0.5, max=0.98, step=0.02, value=0.9), min_examples=IntSlider(min=100, max=10000, step=100, value=1000)

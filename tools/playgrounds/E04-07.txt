@@ -1,0 +1,31 @@
+QUESTION: How often does a retry pay a refund twice?
+KIND: calculated
+CAPTION: A lost reply looks like a failure, so the agent tries again. Without a key, every lost reply is a refund paid twice.
+PREDICT: One reply in 100 gets lost. How many of 10,000 customers are refunded twice? | Do more retries make it better or worse?
+NOTICE: Without a key, retrying repairs the display and breaks the money. | With a key the number of double refunds is zero, whatever the network does. | "At least once" plus a key gives "exactly once" for the customer.
+LIMIT: Only replies get lost here, never requests, and the tool keeps the keys for ever. Real systems keep them for some days: retry within that time.
+%% model
+def extra_refunds(lost, retries, orders=10_000):
+    """Refunds paid too much without a key: each lost reply triggers another attempt that pays again."""
+    return orders * sum(lost**i for i in range(1, retries + 1))
+
+
+def unknown_result(lost, retries, orders=10_000):
+    """Orders for which no reply ever arrives."""
+    return orders * lost ** (retries + 1)
+%% picture
+def picture(lost=0.01, retries=3):
+    ax = chart(f"10,000 refunds, up to {retries} retries", "replies that get lost", "extra refunds paid")
+    x = np.linspace(0, 0.05, 40)
+    ax.plot(x, [extra_refunds(v, retries) for v in x], color=ORANGE, label="no key")
+    ax.plot(x, 0 * x, color=BLUE, label="with an idempotency key", linewidth=3)
+    y = extra_refunds(lost, retries)
+    ax.plot(min(lost, 0.05), min(y, extra_refunds(0.05, retries)), "o", color=ORANGE, markersize=9)
+    ax.annotate(f"{lost:.1%} lost: {y:,.0f} paid twice", (min(lost, 0.05), min(y, extra_refunds(0.05, retries))), xytext=(10, -14) if lost < 0.03 else (-10, 6), textcoords="offset points", ha="left" if lost < 0.03 else "right")
+    percent(ax, "x")
+    ax.legend(loc="upper left")
+%% results
+def results():
+    return ["Replies lost", "Extra refunds without a key", "With a key", "No reply at all after 3 retries"], [[f"{p:.1%}", f"{extra_refunds(p, 3):,.0f}", 0, f"{unknown_result(p, 3):.4f}"] for p in (0.001, 0.01, 0.05)]
+%% controls
+lost=FloatSlider(min=0, max=0.05, step=0.005, value=0.01, readout_format=".3f"), retries=IntSlider(min=0, max=5, value=3)

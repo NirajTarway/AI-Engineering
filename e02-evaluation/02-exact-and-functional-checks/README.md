@@ -7,6 +7,16 @@
 >
 > **Prerequisites:** [E02-01](../01-why-evaluation-is-the-hard-part/README.md) · **Time:** about 50 minutes · **Tools:** Python 3.11+ and a terminal. No API key, no GPU, no money: the lab uses `fakellm`, a deterministic stand-in for a model.
 
+<!-- picture: made by tools/build_playgrounds.py -->
+## The picture
+
+![Where do you draw the line between right and nearly right?](images/picture.png)
+
+24 invented answers that a person judged. A strict threshold rejects good answers, a loose one accepts bad ones, and no threshold gets all of them right.
+
+**Play with it:** [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NirajTarway/ai-engineering/blob/main/e02-evaluation/02-exact-and-functional-checks/playground.ipynb) or open [playground.ipynb](playground.ipynb) in your editor. Answer its "Predict first" questions, then move the sliders. *(Calculated, not measured on a real model.)*
+<!-- end picture -->
+
 ## Why it matters
 
 Where an answer can be checked by rule, a rule is cheaper, faster and more repeatable than any judge. Many real tasks (extraction, classification, structured output, maths) can be checked this way. Use the cheapest check that is honest, and save judgement for what rules cannot capture.
@@ -31,6 +41,24 @@ The reference answer is `The Eiffel Tower`. The model says `eiffel tower!`.
 2. **Normalise** both: lower-case, remove punctuation, drop `a/an/the`, collapse spaces: `eiffel tower` on both sides. Exact match passes.
 3. For `The tower in Paris called Eiffel` token F1 is: shared {eiffel, tower} = 2; predicted tokens 5 (after normalising: `tower in paris called eiffel`), reference 2: P = 2/5, R = 2/2, F1 = 0.57. Partial credit, not a pass.
 4. For a price, the model says `about 1,200 dollars` and the reference is `1200`: extract 1200, compare with tolerance 1%: pass.
+
+<!-- results: made by tools/build_playgrounds.py -->
+## Results from the playground
+
+| Threshold | Bad answers accepted | Good answers rejected | All mistakes |
+| --- | --- | --- | --- |
+| 0.3 | 8 | 2 | 10 |
+| 0.5 | 7 | 3 | 10 |
+| 0.7 | 2 | 8 | 10 |
+| 0.9 | 0 | 10 | 10 |
+| 1.0 | 0 | 10 | 10 |
+
+- At every threshold in the table the number of mistakes is the same, 10: only the kind of mistake changes. So ask which kind hurts more.
+- "Not refundable" and "refundable" share a word and mean the opposite: token F1 cannot see that.
+- Long correct answers get low scores because of the extra words, and "24 months" gets 0 although it is right.
+
+**Where this picture is wrong:** 24 short invented answers. Your own data will put the crossing point somewhere else.
+<!-- end results -->
 
 ## In practice: the check that passed the wrong answer
 
@@ -89,7 +117,7 @@ Checked on 2026-12-25 (links opened and returned a page; contents not re-read in
 - [SQuAD: 100,000+ questions (exact match and F1 explained)](https://arxiv.org/abs/1606.05250)
 - [F-score (Wikipedia)](https://en.wikipedia.org/wiki/F-score)
 
-See also: [AI Odyssey: evaluating LLM applications](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/16-prompt-rag/07-evaluating-llm-applications)
+See also: [AI Odyssey: evaluating LLM applications](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/16-prompt-rag/07-evaluating-llm-applications) ([being written; read this until then](../../WHILE_YOU_WAIT.md#evaluating-llm-applications))
 
 ---
 Previous: [E02-01 Why evaluation is the hard part](../01-why-evaluation-is-the-hard-part/README.md) · Module: [E02 Evaluation](../README.md) · Next: [E02-03 AI as a judge](../03-ai-as-a-judge/README.md)

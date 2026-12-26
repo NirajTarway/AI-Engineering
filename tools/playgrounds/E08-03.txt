@@ -1,0 +1,28 @@
+QUESTION: Who clicks on thumbs down?
+KIND: calculated
+CAPTION: Unhappy users vote five times as often as happy ones. A product that satisfies 80% of its users then shows 44% thumbs up.
+PREDICT: 80% of users are happy. 2% of the happy and 10% of the unhappy ones vote. What share of thumbs up do you see? | Does the dashboard still notice when the product gets better?
+NOTICE: The level of the vote share means little; you can only compare it with itself, under the same voting habits. | A new, more visible button changes the habits and so the number, without any change of the product. | Use votes to find cases to read, and a sampled review to measure quality.
+LIMIT: Two groups with fixed habits. Real habits differ by country, by device and by mood.
+%% model
+def thumbs_up(satisfied, happy_votes, unhappy_votes):
+    """Share of thumbs up among the votes."""
+    up, down = satisfied * happy_votes, (1 - satisfied) * unhappy_votes
+    return up / (up + down)
+%% picture
+def picture(happy_votes=0.02, unhappy_votes=0.10, satisfied=0.8):
+    ax = chart("What the dashboard shows", "users who are really satisfied", "thumbs up among the votes")
+    s = np.linspace(0.01, 0.99, 80)
+    ax.plot(s, s, color=GREY, linestyle="--", linewidth=1, label="everybody votes equally often")
+    ax.plot(s, thumbs_up(s, happy_votes, unhappy_votes), color=BLUE, label=f"{happy_votes:.0%} of happy, {unhappy_votes:.0%} of unhappy users vote")
+    y = thumbs_up(satisfied, happy_votes, unhappy_votes)
+    ax.plot(satisfied, y, "o", color=BLUE, markersize=9)
+    ax.annotate(f"really {satisfied:.0%}, shown {y:.0%}", (satisfied, y), xytext=(-10, 8), textcoords="offset points", ha="right", bbox={"facecolor": "white", "edgecolor": "none", "pad": 1})
+    percent(ax)
+    percent(ax, "x")
+    ax.legend(loc="upper left")
+%% results
+def results():
+    return ["Really satisfied", "Unhappy users vote 5 times as often", "Twice as often", "Equally often"], [[f"{s:.0%}"] + [f"{thumbs_up(s, .02, .02 * f):.0%}" for f in (5, 2, 1)] for s in (0.5, 0.7, 0.8, 0.9, 0.95)]
+%% controls
+happy_votes=FloatSlider(min=0.01, max=0.3, step=0.01, value=0.02), unhappy_votes=FloatSlider(min=0.01, max=0.3, step=0.01, value=0.10), satisfied=FloatSlider(min=0.05, max=0.95, step=0.05, value=0.8)

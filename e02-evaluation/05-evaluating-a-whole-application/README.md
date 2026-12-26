@@ -7,6 +7,16 @@
 >
 > **Prerequisites:** [E02-04](../04-golden-sets-and-comparing-models/README.md) · **Time:** about 50 minutes · **Tools:** Python 3.11+ and a terminal. No API key, no GPU, no money: the lab uses `fakellm`, a deterministic stand-in for a model.
 
+<!-- picture: made by tools/build_playgrounds.py -->
+## The picture
+
+![Can a good average hide a broken group?](images/picture.png)
+
+One group of users drops by 0.15. If the group is 10% of the test set, the overall score moves by only 0.015 and the release looks fine.
+
+**Play with it:** [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NirajTarway/ai-engineering/blob/main/e02-evaluation/05-evaluating-a-whole-application/playground.ipynb) or open [playground.ipynb](playground.ipynb) in your editor. Answer its "Predict first" questions, then move the sliders. *(Calculated, not measured on a real model.)*
+<!-- end picture -->
+
 ## Why it matters
 
 An application is more than one model call: retrieval, prompts, rules and the model change together. An overall score can hold steady while one important group of users gets worse. A gate that compares the new version with the old one, by slice, is what lets a team change things with confidence.
@@ -33,6 +43,23 @@ Baseline overall is 0.90; the candidate is 0.89. Overall drop 0.01 is under the 
 4. **You** read the reasons, decide whether to fix or to waive in writing.
 
 The overall score alone would have let this release through.
+
+<!-- results: made by tools/build_playgrounds.py -->
+## Results from the playground
+
+| Slice share | Overall drop | Overall gate (limit 0.02) | With +0.01 elsewhere |
+| --- | --- | --- | --- |
+| 5% | 0.007 | lets it pass | -0.002 |
+| 10% | 0.015 | lets it pass | +0.006 |
+| 20% | 0.030 | stops it | +0.022 |
+| 30% | 0.045 | stops it | +0.038 |
+
+- The overall score notices only when the group is large: small groups can collapse in silence.
+- Gains elsewhere hide the damage completely.
+- The remedy is not a stricter overall limit but a limit per slice.
+
+**Where this picture is wrong:** The other groups stay exactly equal here. A real change moves every slice a little, partly by luck, so thin slices need more cases.
+<!-- end results -->
 
 ## In practice: the average that hid a language
 
@@ -89,7 +116,7 @@ Checked on 2026-12-25 (links opened and returned a page; contents not re-read in
 - [Chip Huyen: AI Engineering (book page)](https://huyenchip.com/books/)
 - [Hidden Technical Debt in Machine Learning Systems](https://papers.nips.cc/paper_files/paper/2015/hash/86df7dcfd896fcaf2674f757a2463eba-Abstract.html)
 
-See also: [AI Odyssey: evaluating LLM applications](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/16-prompt-rag/07-evaluating-llm-applications) · [Agentic Engineering: M06-05 CI gates](https://github.com/NirajTarway/agentic-engineering/tree/main/m06-harnesses-loops/05-ci-gates)
+See also: [AI Odyssey: evaluating LLM applications](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/16-prompt-rag/07-evaluating-llm-applications) ([being written; read this until then](../../WHILE_YOU_WAIT.md#evaluating-llm-applications)) · [Agentic Engineering: M06-05 CI gates](https://github.com/NirajTarway/agentic-engineering/tree/main/m06-harnesses-loops/05-ci-gates)
 
 ---
 Previous: [E02-04 Golden sets and comparing models](../04-golden-sets-and-comparing-models/README.md) · Module: [E02 Evaluation](../README.md) · Next: [E02-06 Error analysis and validating a judge](../06-error-analysis/README.md)

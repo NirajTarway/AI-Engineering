@@ -7,6 +7,16 @@
 >
 > **Prerequisites:** [E09-02](../02-safe-rollouts/README.md), [E04-03](../../e04-rag-and-agents/03-rag-in-production/README.md), [E02-06](../../e02-evaluation/06-error-analysis/README.md) · **Time:** about 50 minutes · **Tools:** Python 3.11+ and a terminal. No API key, no GPU, no money: the lab runs offline.
 
+<!-- picture: made by tools/build_playgrounds.py -->
+## The picture
+
+![How old may the index be?](images/picture.png)
+
+The longer the index is not synchronised, the more answers come from outdated documents. How often you must sync depends on how fast your documents change.
+
+**Play with it:** [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NirajTarway/ai-engineering/blob/main/e09-deploy-operate-maintain/06-maintenance/playground.ipynb) or open [playground.ipynb](playground.ipynb) in your editor. Answer its "Predict first" questions, then move the sliders. *(Calculated, not measured on a real model.)*
+<!-- end picture -->
+
 ## Why it matters
 
 A finished AI product decays even if nobody touches it. The provider retires the model, documents change, users ask new questions, and the golden set slowly describes a product that no longer exists. Building takes weeks; keeping it true takes years. Most of that work is dull, predictable and easy to forget, so it belongs in a calendar.
@@ -34,6 +44,22 @@ Today is 2026-12-26.
 3. The index knows `policy`, `hours` and `old-offer`. The source has a changed `policy`, the same `hours` and a new `warranty`. Plan: add `warranty`, update `policy`, delete `old-offer`.
 4. 20% of last week's questions are about `delivery`, and the golden set has one such case: a gap.
 5. The task "restore a backup" was never done: it comes first. **You** put a name next to it.
+
+<!-- results: made by tools/build_playgrounds.py -->
+## Results from the playground
+
+| Changes per day | Sync every hour | Every day | Every week | Every month |
+| --- | --- | --- | --- | --- |
+| 0.2% | 0.00% | 0.10% | 0.70% | 2.94% |
+| 2.0% | 0.04% | 1.00% | 6.75% | 25.00% |
+| 10.0% | 0.22% | 5.09% | 29.26% | 69.66% |
+
+- Just before the sync is the worst moment, and on average half of that is outdated.
+- Slow documents need no hourly sync; prices and opening hours do: use different intervals.
+- Deleted documents are the dangerous ones: the product keeps quoting an offer that no longer exists.
+
+**Where this picture is wrong:** All documents are equally popular and change independently. In reality people ask about exactly what has just changed.
+<!-- end results -->
 
 ## In practice: the offer that would not die
 

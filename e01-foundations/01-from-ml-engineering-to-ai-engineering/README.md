@@ -7,6 +7,16 @@
 >
 > **Prerequisites:** You can write small Python programs · **Time:** about 40 minutes · **Tools:** Python 3.11+ and a terminal. No API key, no GPU, no money: the lab uses `fakellm`, a deterministic stand-in for a model.
 
+<!-- picture: made by tools/build_playgrounds.py -->
+## The picture
+
+![Is a measured gain real, or is it a small test set?](images/picture.png)
+
+The same model with the same true gain of 0.04. With 50 test cases you may measure anything from -0.12 to +0.20; with 1,000 you get close to the truth.
+
+**Play with it:** [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NirajTarway/ai-engineering/blob/main/e01-foundations/01-from-ml-engineering-to-ai-engineering/playground.ipynb) or open [playground.ipynb](playground.ipynb) in your editor. Answer its "Predict first" questions, then move the sliders. *(Simulated, not measured on a real model.)*
+<!-- end picture -->
+
 ## Why it matters
 
 Teams often start an AI product by calling a model and only later ask whether it was needed, or how good it is. Because a model is easy to call, the habit of measuring first gets skipped. This lesson sets the habit that the rest of the course builds on: baseline first, evidence always.
@@ -36,6 +46,23 @@ Imagine a product that tags support messages as `positive`, `negative` or `neutr
 5. **You** measure the model on the same set. Say 0.64. The gain is 0.04, below the margin: **keep the rule**, or improve the model and measure again.
 
 Notice what did *not* happen: nobody said 'the model is smart, so use it'. The lab asks you to build these steps as small functions.
+
+<!-- results: made by tools/build_playgrounds.py -->
+## Results from the playground
+
+| Test cases | Measured gain, middle 90% | Reaches the 0.05 margin | Looks no better than the rule |
+| --- | --- | --- | --- |
+| 10 | -0.30 to +0.40 | 50% | 50% |
+| 50 | -0.12 to +0.20 | 48% | 36% |
+| 200 | -0.04 to +0.12 | 44% | 22% |
+| 1000 | +0.01 to +0.08 | 33% | 3% |
+
+- With 10 cases the gain can only move in steps of 0.1, so 'plus 0.04' cannot even be seen.
+- A margin of 0.05 protects you from paying for nothing only if the test set is large enough to measure 0.05.
+- The spread shrinks slowly: four times as many cases make it half as wide.
+
+**Where this picture is wrong:** Rule and model are drawn independently here. In reality they are tested on the same cases, which makes the comparison sharper (E02-04 uses that).
+<!-- end results -->
 
 ## In practice: the model that lost to a keyword list
 
@@ -91,7 +118,7 @@ Checked on 2026-12-25 (links opened and returned a page; contents not re-read in
 - [Chip Huyen: AI Engineering (book page)](https://huyenchip.com/books/)
 - [Rules of Machine Learning (Google): start simple](https://developers.google.com/machine-learning/guides/rules-of-ml)
 
-See also: [AI Odyssey: how LLMs work](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/15-nlp-llm/03-how-llms-work)
+See also: [AI Odyssey: how LLMs work](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/15-nlp-llm/03-how-llms-work) ([being written; read this until then](../../WHILE_YOU_WAIT.md#how-llms-work))
 
 ---
 Previous: this is the first lesson · Module: [E01 Foundations of AI products](../README.md) · Next: [E01-02 Foundation models for builders](../02-foundation-models-for-builders/README.md)

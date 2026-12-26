@@ -1,0 +1,35 @@
+QUESTION: What does '0 of 50 attacks worked' prove?
+KIND: calculated
+CAPTION: No attack out of 50 worked. The true success rate can still be as high as 6%, and an attacker may try thousands of times.
+PREDICT: 0 of 50 attacks worked. What is the highest true success rate that still fits with this result? | How many attacks without a success do you need to claim "below 1%"?
+NOTICE: "0 of n" is not "0%": the rule of three gives about 3/n as the upper limit. | One success teaches more than 50 failures: keep every attack that worked in the suite. | Against somebody who tries thousands of times, 1% is not a small number: limit what a success can do.
+LIMIT: The attacks in your suite are a sample of what you thought of. A real attacker thinks of something else.
+%% model
+def upper_limit(tried, worked, sure=0.95):
+    """Highest true rate that still gives so few successes with 5% probability (exact, by halving)."""
+    low, high = worked / tried, 1.0
+    for _ in range(50):
+        p = (low + high) / 2
+        few = sum(math.comb(tried, k) * p**k * (1 - p) ** (tried - k) for k in range(worked + 1))
+        low, high = (p, high) if few > 1 - sure else (low, p)
+    return high
+%% picture
+def picture(tried=50, worked=0):
+    ax = chart("The true success rate may be as high as...", "attacks tried", "upper limit (95% sure)")
+    n = np.unique(np.logspace(1, 3, 40).astype(int))
+    for w, color in ((0, BLUE), (1, ORANGE), (5, AQUA)):
+        ax.plot(n, [upper_limit(int(v), w) for v in n], color=color, label=f"{w} worked")
+    worked = min(worked, tried)
+    y = upper_limit(tried, worked)
+    ax.plot(tried, y, "D", color="#333333", markersize=9)
+    ax.annotate(f"{worked} of {tried}: up to {y:.1%}", (tried, y), xytext=(-8, -14), textcoords="offset points", ha="right")
+    ax.set_xscale("log")
+    ax.set_xticks([10, 30, 100, 300, 1000], ["10", "30", "100", "300", "1,000"])
+    ax.set_ylim(0, 0.5)
+    percent(ax)
+    ax.legend()
+%% results
+def results():
+    return ["Attacks tried", "None worked: up to", "Rule of three (3/n)", "One worked: up to"], [[n, f"{upper_limit(n, 0):.1%}", f"{3 / n:.1%}", f"{upper_limit(n, 1):.1%}"] for n in (10, 50, 100, 300, 1000)]
+%% controls
+tried=IntSlider(min=10, max=1000, step=10, value=50), worked=IntSlider(min=0, max=10, value=0)

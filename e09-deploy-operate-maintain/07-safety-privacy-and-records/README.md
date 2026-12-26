@@ -7,6 +7,16 @@
 >
 > **Prerequisites:** [E09-05](../05-aiops-and-incidents/README.md), [E03-03](../../e03-prompts-and-context/03-defending-your-prompts/README.md), [E08-03](../../e08-architecture-and-feedback/03-user-feedback-as-data/README.md) · **Time:** about 55 minutes · **Tools:** Python 3.11+ and a terminal. No API key, no GPU, no money: the lab runs offline.
 
+<!-- picture: made by tools/build_playgrounds.py -->
+## The picture
+
+![What does '0 of 50 attacks worked' prove?](images/picture.png)
+
+No attack out of 50 worked. The true success rate can still be as high as 6%, and an attacker may try thousands of times.
+
+**Play with it:** [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NirajTarway/ai-engineering/blob/main/e09-deploy-operate-maintain/07-safety-privacy-and-records/playground.ipynb) or open [playground.ipynb](playground.ipynb) in your editor. Answer its "Predict first" questions, then move the sliders. *(Calculated, not measured on a real model.)*
+<!-- end picture -->
+
 ## Why it matters
 
 A launch review asks whether the product is safe and fair on one day. Operation asks it again after every change of prompt, model or index. Then a user writes "please delete my data", or an auditor asks "which version answered this in March, and who approved it?" These are ordinary requests. Teams without a routine for them stop everything for a week.
@@ -34,6 +44,24 @@ A new prompt is ready for release.
 3. Traces are kept 30 days and feedback 365. On day 100, a trace from day 60 is due for deletion, a trace from day 80 is not, and the one under legal hold stays.
 4. User `u7` asks for erasure. Found and removed: 2 traces, 1 cached answer, 1 golden case. **You** check that a second run finds nothing.
 5. Somebody edits an old audit entry. `verify_log` returns its position.
+
+<!-- results: made by tools/build_playgrounds.py -->
+## Results from the playground
+
+| Attacks tried | None worked: up to | Rule of three (3/n) | One worked: up to |
+| --- | --- | --- | --- |
+| 10 | 25.9% | 30.0% | 39.4% |
+| 50 | 5.8% | 6.0% | 9.1% |
+| 100 | 3.0% | 3.0% | 4.7% |
+| 300 | 1.0% | 1.0% | 1.6% |
+| 1000 | 0.3% | 0.3% | 0.5% |
+
+- "0 of n" is not "0%": the rule of three gives about 3/n as the upper limit.
+- One success teaches more than 50 failures: keep every attack that worked in the suite.
+- Against somebody who tries thousands of times, 1% is not a small number: limit what a success can do.
+
+**Where this picture is wrong:** The attacks in your suite are a sample of what you thought of. A real attacker thinks of something else.
+<!-- end results -->
 
 ## In practice: deleted everywhere except where it mattered
 
@@ -97,7 +125,7 @@ Checked on 2026-12-26 (links opened and returned a page; contents not re-read in
 - [OWASP Top 10 for LLM Applications](https://genai.owasp.org/llm-top-10/)
 - [European Commission: AI Act](https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai)
 
-See also: [AI Odyssey: AI safety, guardrails and responsible AI](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/19-agents/07-ai-safety-guardrails-responsible) · [Agentic Engineering: M08-06 Teams and governance](https://github.com/NirajTarway/agentic-engineering/tree/main/m08-risk/06-teams-and-governance)
+See also: [AI Odyssey: AI safety, guardrails and responsible AI](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/19-agents/07-ai-safety-guardrails-responsible) ([being written; read this until then](../../WHILE_YOU_WAIT.md#ai-safety-and-guardrails)) · [Agentic Engineering: M08-06 Teams and governance](https://github.com/NirajTarway/agentic-engineering/tree/main/m08-risk/06-teams-and-governance)
 
 ---
 Previous: [E09-06 Maintenance: models retire, documents change](../06-maintenance/README.md) · Module: [E09 Deploy, operate, maintain](../README.md) · Next: [Capstone a document Q&A product, from brief to release gate](../../capstone/README.md)

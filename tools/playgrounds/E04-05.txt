@@ -1,0 +1,30 @@
+QUESTION: How many runs until you see the rare loop?
+KIND: calculated
+CAPTION: A loop that happens in 2% of runs is probably invisible in 20 runs. You need about 150 to be 95% sure of seeing it.
+PREDICT: A failure happens in 1 of 50 runs. How likely is it that you see it in 20 runs? | You saw no loop in 100 runs. What may you claim?
+NOTICE: "We tested it and it never looped" means little without the number of runs. | Rule of three: no failure in n runs means the true rate is probably below 3/n. | Rare and expensive failures need a hard limit in code, because testing will not find them all.
+LIMIT: Every run is a fair sample of real use. If your test tasks are easier than reality, you see even less.
+%% model
+def seen_at_least_once(rate, runs):
+    return 1 - (1 - rate) ** runs
+
+
+def runs_needed(rate, sure=0.95):
+    return math.ceil(math.log(1 - sure) / math.log(1 - rate))
+%% picture
+def picture(rate=0.02, runs=20):
+    ax = chart("Chance to see the failure at least once", "test runs", "chance")
+    n = np.arange(0, 401)
+    for r, color in ((0.10, AQUA), (rate, BLUE), (0.005, ORANGE)):
+        ax.plot(n, seen_at_least_once(r, n), color=color, label=f"happens in {r:.1%} of runs")
+    ax.plot(runs, seen_at_least_once(rate, runs), "o", color=BLUE, markersize=9)
+    ax.annotate(f"{runs} runs: {seen_at_least_once(rate, runs):.0%}", (runs, seen_at_least_once(rate, runs)), xytext=(10, -4), textcoords="offset points", bbox={"facecolor": "white", "edgecolor": "none", "pad": 1})
+    ax.axhline(0.95, color=GREY, linestyle="--", linewidth=1)
+    ax.set_ylim(0, 1.03)
+    percent(ax)
+    ax.legend(loc="lower right")
+%% results
+def results():
+    return ["The failure happens in", "Seen in 20 runs", "Seen in 100 runs", "Runs to be 95% sure"], [[f"{r:.1%}", f"{seen_at_least_once(r, 20):.0%}", f"{seen_at_least_once(r, 100):.0%}", runs_needed(r)] for r in (0.1, 0.05, 0.02, 0.01, 0.005)]
+%% controls
+rate=FloatSlider(min=0.005, max=0.2, step=0.005, value=0.02, readout_format=".3f"), runs=IntSlider(min=1, max=400, value=20)

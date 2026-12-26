@@ -7,6 +7,16 @@
 >
 > **Prerequisites:** [E06-01](../01-auditing-a-dataset/README.md) · **Time:** about 50 minutes · **Tools:** Python 3.11+ and a terminal. No API key, no GPU, no money: the lab uses `fakellm`, a deterministic stand-in for a model.
 
+<!-- picture: made by tools/build_playgrounds.py -->
+## The picture
+
+![Why is 90% agreement sometimes worthless?](images/picture.png)
+
+Two people agree on 90% of the items. If nearly everything has the same label, much of that is luck, and kappa falls.
+
+**Play with it:** [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NirajTarway/ai-engineering/blob/main/e06-dataset-engineering/04-annotation-and-agreement/playground.ipynb) or open [playground.ipynb](playground.ipynb) in your editor. Answer its "Predict first" questions, then move the sliders. *(Calculated, not measured on a real model.)*
+<!-- end picture -->
+
 ## Why it matters
 
 Labels written by people disagree. If two careful annotators agree only 60% of the time, no model can score 95% against those labels, and a finetune on them learns the noise. Measuring agreement tells you whether the task is clear before you spend on more labels.
@@ -33,6 +43,32 @@ Two annotators label four items: A = [1, 1, 0, 0], B = [1, 0, 0, 0].
 3. Chance `pe = 0.5*0.25 + 0.5*0.75 = 0.5`.
 4. Kappa = `(0.75 - 0.5) / (1 - 0.5) = 0.5`: **moderate**.
 5. **You** read the one disagreement (item 2) and find the guideline did not cover that case. Fix the guideline, relabel, re-measure.
+
+<!-- results: made by tools/build_playgrounds.py -->
+## Results from the playground
+
+| Main label | Agreement by luck | Kappa at 90% agreement | Kappa at 95% agreement |
+| --- | --- | --- | --- |
+| 50% | 0.50 | 0.80 | 0.90 |
+| 70% | 0.58 | 0.76 | 0.88 |
+| 80% | 0.68 | 0.69 | 0.84 |
+| 90% | 0.82 | 0.44 | 0.72 |
+| 95% | 0.91 | -0.05 | 0.47 |
+
+- Agreement alone rewards a boring dataset; kappa asks how much better than luck the pair is.
+- At 95% "ok", 90% agreement is worse than two people who guess with the same habits.
+- Always report both numbers and the share of the main label.
+
+**Where this picture is wrong:** Both people use the labels equally often. And a low kappa can be the fault of the guideline, not of the people.
+<!-- end results -->
+
+<!-- real data: made by tools/build_playgrounds.py -->
+## With real data
+
+65 people voted on the same pairs of answers ([MT-Bench human judgments](https://huggingface.co/datasets/lmsys/mt_bench_human_judgments), CC BY 4.0). Two of them agree in 66% of the cases, which is a kappa of 0.47. Without ties it is 83% and 0.65. Nobody made a mistake: this is how much careful people differ on a question of taste.
+
+**Do it yourself:** [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NirajTarway/ai-engineering/blob/main/e06-dataset-engineering/04-annotation-and-agreement/real_data.ipynb) or open [real_data.ipynb](real_data.ipynb).
+<!-- end real data -->
 
 ## In practice: the guideline that lived in one person's head
 

@@ -7,6 +7,16 @@
 >
 > **Prerequisites:** [E04-02](../02-evaluating-retrieval/README.md) · **Time:** about 50 minutes · **Tools:** Python 3.11+ and a terminal. No API key, no GPU, no money: the lab uses `fakellm`, a deterministic stand-in for a model.
 
+<!-- picture: made by tools/build_playgrounds.py -->
+## The picture
+
+![When should the product say 'I don't know'?](images/picture.png)
+
+Raising the minimum score removes wrong answers, and right ones too. The curve shows the price of every step.
+
+**Play with it:** [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NirajTarway/ai-engineering/blob/main/e04-rag-and-agents/03-rag-in-production/playground.ipynb) or open [playground.ipynb](playground.ipynb) in your editor. Answer its "Predict first" questions, then move the sliders. *(Simulated, not measured on a real model.)*
+<!-- end picture -->
+
 ## Why it matters
 
 A demo answers every question. A product must know when not to. Users trust a cited answer and are harmed by a confident, wrong one. Citations, abstention and freshness are what turn a RAG demo into something a support team can rely on.
@@ -32,6 +42,25 @@ Question: `What is the refund window?` Retrieved: `[policy-4] Refunds within 30 
 3. The model replies `30 days [policy-4]`. Citations found: `policy-4` (it was in the context): fine.
 4. Another question retrieves nothing above 0.5: the product answers `I don't know based on the documents.` without calling the model.
 5. A reply citing `[policy-9]` is flagged: that id was never sent.
+
+<!-- results: made by tools/build_playgrounds.py -->
+## Results from the playground
+
+| Minimum score | Right | Wrong | I don't know | Wrong among the answers given |
+| --- | --- | --- | --- | --- |
+| 0.0 | 65 | 35 | 0 | 35% |
+| 0.3 | 65 | 25 | 10 | 28% |
+| 0.4 | 63 | 19 | 19 | 23% |
+| 0.5 | 57 | 12 | 31 | 18% |
+| 0.6 | 46 | 7 | 47 | 13% |
+| 0.7 | 31 | 3 | 65 | 10% |
+
+- At the start you win a lot: many wrong answers go, few right ones. Later every step costs more right answers than it saves.
+- "I don't know" is only cheap if the user has another way to get help.
+- The right point depends on the price of a wrong answer, not on the curve.
+
+**Where this picture is wrong:** Simulated scores. The lesson's lab uses 0.5; your scores have another scale, so measure your own curve.
+<!-- end results -->
 
 ## In practice: the citation that did not say so
 
@@ -91,7 +120,7 @@ Checked on 2026-12-25 (links opened and returned a page; contents not re-read in
 - [Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks](https://arxiv.org/abs/2005.11401)
 - [Chip Huyen: AI Engineering (book page)](https://huyenchip.com/books/)
 
-See also: [AI Odyssey: the RAG pipeline](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/16-prompt-rag/05-rag-pipeline)
+See also: [AI Odyssey: the RAG pipeline](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/16-prompt-rag/05-rag-pipeline) ([being written; read this until then](../../WHILE_YOU_WAIT.md#rag))
 
 ---
 Previous: [E04-02 Evaluating retrieval](../02-evaluating-retrieval/README.md) · Module: [E04 RAG and agents as products](../README.md) · Next: [E04-04 Agent patterns for products](../04-agent-patterns-for-products/README.md)

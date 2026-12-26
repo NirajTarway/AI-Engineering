@@ -1,0 +1,30 @@
+QUESTION: What does a successful answer cost?
+KIND: calculated
+CAPTION: The small model is cheap, but its failures cost too. As soon as every failure means extra work, the cheapest call is not the cheapest answer.
+PREDICT: The small model costs a fifth and is right in 70% of cases, the large one in 92%. Which one is cheaper per right answer? | What changes if every wrong answer costs a support ticket?
+NOTICE: Without follow-up costs the small model wins easily, although it fails more often. | With follow-up costs the line turns around: most of the money is spent after the call. | So put the cost of a failure into the model before you optimise tokens.
+LIMIT: Invented costs. The share sent to the small model is random here; a good router keeps the hard questions away from it (E08-01).
+%% model
+def per_success(small_share, small_ok=0.70, large_ok=0.92, failure_cost=0.0, small=0.002, large=0.0105):
+    """Money per right answer, including what a wrong answer costs afterwards."""
+    ok = small_share * small_ok + (1 - small_share) * large_ok
+    calls = small_share * small + (1 - small_share) * large
+    return (calls + (1 - ok) * failure_cost) / ok
+%% picture
+def picture(small_share=0.6, small_ok=0.70, failure_cost=0.05):
+    ax = chart("Cost of one right answer", "share of requests sent to the small model", "money units")
+    s = np.linspace(0, 1, 50)
+    ax.plot(s, per_success(s, small_ok), color=BLUE, label="only the calls")
+    ax.plot(s, per_success(s, small_ok, failure_cost=failure_cost), color=ORANGE, label=f"plus {failure_cost:g} for every wrong answer")
+    for c, color in ((0, BLUE), (failure_cost, ORANGE)):
+        y = per_success(small_share, small_ok, failure_cost=c)
+        ax.plot(small_share, y, "o", color=color, markersize=9)
+        ax.annotate(f"{y:.4f}", (small_share, y), xytext=(4, 8), textcoords="offset points")
+    ax.set_ylim(0, None)
+    percent(ax, "x")
+    ax.legend(loc="lower left")
+%% results
+def results():
+    return ["Sent to the small model", "Only the calls", "Plus 0.05 per wrong answer"], [[f"{s:.0%}", f"{per_success(s):.4f}", f"{per_success(s, failure_cost=0.05):.4f}"] for s in (0, 0.3, 0.6, 1)]
+%% controls
+small_share=FloatSlider(min=0, max=1, step=0.05, value=0.6), small_ok=FloatSlider(min=0.3, max=0.95, step=0.05, value=0.7), failure_cost=FloatSlider(min=0, max=0.2, step=0.01, value=0.05)

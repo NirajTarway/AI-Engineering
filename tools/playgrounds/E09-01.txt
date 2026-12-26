@@ -1,0 +1,30 @@
+QUESTION: What does a readiness check save?
+KIND: calculated
+CAPTION: Four copies are replaced one by one, and each new copy needs 20 seconds to load its index. Without a readiness check, users pay for the loading time.
+PREDICT: One of four copies is loading and receives traffic. What share of requests fails in that moment? | Does a faster start remove the problem?
+NOTICE: Without the check a quarter of all requests fails during every loading phase, in every release. | With the check there is no error, but one copy less to carry the load: replace copies one at a time. | "The process runs" and "it can answer" are different questions.
+LIMIT: Even load and exact times. If the remaining copies are already busy, taking one away makes everything slow (E09-03).
+%% model
+def failing(second, loading, copies, readiness, pause=10):
+    """Share of requests that fail at this moment of the release."""
+    step = loading + pause  # each copy: load, then a short pause before the next one
+    in_release = 0 <= second < step * copies
+    is_loading = in_release and second % step < loading
+    return 0.0 if readiness or not is_loading else 1 / copies
+
+
+def failed_requests(loading, copies, per_second, readiness):
+    return 0 if readiness else loading * copies * per_second / copies
+%% picture
+def picture(loading=20, copies=4, per_second=50):
+    ax = chart(f"Release of {copies} copies at {per_second} requests per second", "seconds since the release started", "failed requests per second")
+    t = np.arange(-10, (loading + 10) * copies + 20)
+    ax.step(t, [per_second * failing(s, loading, copies, False) for s in t], where="post", color=ORANGE, label=f"no readiness check: {failed_requests(loading, copies, per_second, False):,.0f} failed")
+    ax.step(t, [per_second * failing(s, loading, copies, True) for s in t], where="post", color=BLUE, linewidth=3, label="with /readyz: 0 failed")
+    ax.set_ylim(-0.5, per_second * 1.05 / copies + 4)
+    ax.legend(loc="upper right")
+%% results
+def results():
+    return ["Loading time", "Failed requests without the check", "With the check"], [[f"{s} s", f"{failed_requests(s, 4, 50, False):,.0f}", 0] for s in (1, 5, 20, 60)]
+%% controls
+loading=IntSlider(min=1, max=60, value=20), copies=IntSlider(min=1, max=10, value=4), per_second=IntSlider(min=5, max=200, step=5, value=50)

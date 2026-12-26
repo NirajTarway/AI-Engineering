@@ -23,6 +23,21 @@ jobs:
       - run: python tools/validate_course.py
       - run: python live/test_live.py
       - run: python tools/build_slides.py --check
+      - run: python tools/odyssey_links.py --check
+  playgrounds:  # run every notebook's code, move every slider to both ends, compare with the committed files
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: pip install -r tools/playgrounds/requirements.txt
+      - run: python tools/build_playgrounds.py --check
+      - run: python tools/build_playgrounds.py --online  # downloads two public datasets: a failure there is not ours
+        continue-on-error: true
   container:  # E09-01: the published solution must build, run, answer and stop cleanly
     runs-on: ubuntu-latest
     timeout-minutes: 10

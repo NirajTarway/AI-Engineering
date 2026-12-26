@@ -7,6 +7,16 @@
 >
 > **Prerequisites:** [E09-01](../01-from-code-to-a-running-service/README.md), [E07-01](../../e07-inference-and-cost/01-measuring-latency-and-throughput/README.md), [E01-04](../../e01-foundations/04-calling-models-well/README.md) · **Time:** about 55 minutes · **Tools:** Python 3.11+ and a terminal. No API key, no GPU, no money: the lab runs offline.
 
+<!-- picture: made by tools/build_playgrounds.py -->
+## The picture
+
+![Why does everything get slow at 90%?](images/picture.png)
+
+Waiting time stays invisible for a long time and then explodes. Several copies behind one queue move the explosion to the right, but do not remove it.
+
+**Play with it:** [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NirajTarway/ai-engineering/blob/main/e09-deploy-operate-maintain/03-capacity-and-overload/playground.ipynb) or open [playground.ipynb](playground.ipynb) in your editor. Answer its "Predict first" questions, then move the sliders. *(Simulated, not measured on a real model.)*
+<!-- end picture -->
+
 ## Why it matters
 
 A web page answers in 50 ms; a model answers in 5 seconds. The same traffic therefore keeps a hundred times more requests open. Add a provider that allows only so many tokens per minute, and a product that worked in the demo falls over on its first good day.
@@ -34,6 +44,23 @@ The product gets 4 requests per second and an answer takes 5 seconds.
 3. The provider slows down to 15 seconds per answer. The traffic is the same, but now 60 requests are in progress and you need 11 copies. **Slowness alone creates load.**
 4. The queue holds 40 requests and you finish 4 per second. A new request would wait `41 / 4 = 10.25` seconds. The limit is 10: refuse it now.
 5. In a full outage (`f = 1`) with 3 retries, every request becomes 4 calls. If your client library, your gateway and your job runner each do that, it becomes `4 x 4 x 4 = 64`.
+
+<!-- results: made by tools/build_playgrounds.py -->
+## Results from the playground
+
+| Load | 1 place, simulated | 1 place, formula | 8 places, simulated |
+| --- | --- | --- | --- |
+| 50% | 5.2 s | 5.0 s | 0.08 s |
+| 70% | 11.9 s | 11.7 s | 0.58 s |
+| 80% | 20.0 s | 20.0 s | 1.43 s |
+| 90% | 43.7 s | 45.0 s | 4.18 s |
+
+- With 8 places the wait is short up to 80% and then climbs steeply: that is why the target is 70% and not 95%.
+- Many places behind one queue are much better than many separate queues.
+- At 100% there is no stable state: the queue only grows, so refuse early.
+
+**Where this picture is wrong:** Random arrivals and answer times (a standard queue model). Real traffic comes in bursts, which makes it worse.
+<!-- end results -->
 
 ## In practice: the retries that kept the outage alive
 

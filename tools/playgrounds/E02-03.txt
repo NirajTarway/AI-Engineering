@@ -1,0 +1,40 @@
+QUESTION: What does a judge that likes the first answer do to your result?
+KIND: calculated
+CAPTION: A judge that picks the first answer in 30% of cases, whatever it says. Always shown first, a product that wins half of the time seems to win 65%.
+PREDICT: Two products are equally good and yours is always shown first. What does the judge report? | What does swapping do to the number of ties?
+NOTICE: The bias helps weak products most: the orange line is far too high on the left. | Asking twice with the order swapped takes the advantage away: an equal product gets 50% again. | The doubtful cases become ties, and many ties are a message: the judge cannot tell these answers apart.
+LIMIT: Bias is a fixed share here. With real judges it is larger when the two answers are similar.
+%% model
+def always_first(true_rate, bias):
+    """Measured win rate when our answer is always shown first."""
+    return bias + (1 - bias) * true_rate
+
+
+def with_swap(true_rate, bias):
+    """(win, tie, loss) when a win needs both orders. The judge's opinion is the same in both orders."""
+    # it picks position 1 blindly with probability bias, in each order independently
+    win = true_rate * (1 - bias)       # needs an honest look when our answer comes second
+    loss = (1 - true_rate) * (1 - bias)  # needs an honest look when our answer comes first
+    return win, 1 - win - loss, loss
+%% picture
+def picture(bias=0.3, true_rate=0.5):
+    ax = chart(f"A judge that takes the first answer blindly in {bias:.0%} of cases", "true win rate", "measured win rate")
+    q = np.linspace(0, 1, 50)
+    win, tie, loss = with_swap(q, bias)
+    ax.plot(q, q, color=GREY, linewidth=1, linestyle="--", label="a perfect judge")
+    ax.plot(q, always_first(q, bias), color=ORANGE, label="ours always first")
+    ax.plot(q, (win + tie / 2), color=BLUE, label="both orders, ties count half")
+    ax.plot(true_rate, always_first(true_rate, bias), "o", color=ORANGE, markersize=9)
+    ax.annotate(f"{always_first(true_rate, bias):.0%} instead of {true_rate:.0%}", (true_rate, always_first(true_rate, bias)), xytext=(-8, 8), textcoords="offset points", ha="right")
+    percent(ax)
+    percent(ax, "x")
+    ax.legend(loc="lower right")
+%% results
+def results():
+    rows = []
+    for b in (0, 0.1, 0.3, 0.5):
+        w, t, _ = with_swap(0.5, b)
+        rows.append([f"{b:.0%}", f"{always_first(0.5, b):.0%}", f"{w + t / 2:.0%}", f"{t:.0%}"])
+    return ["Position bias", "Measured for an equal product, always first", "With both orders", "Ties"], rows
+%% controls
+bias=FloatSlider(min=0, max=1, step=0.05, value=0.3), true_rate=FloatSlider(min=0, max=1, step=0.05, value=0.5)

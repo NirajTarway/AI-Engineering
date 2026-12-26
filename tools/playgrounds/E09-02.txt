@@ -1,0 +1,32 @@
+QUESTION: How bad may a release be before the canary sees it?
+KIND: calculated
+CAPTION: The old version is bad in 4% of requests, and the rule allows 6%. With 200 canary requests a release at 8% still passes about one time in five.
+PREDICT: A release is bad in 8% of requests. How often does a canary of 200 requests let it pass? | And a release that is exactly as good as the old one: how often is it stopped?
+NOTICE: Clear disasters are caught by any canary; the size matters for small damage. | A release at 5% is within the rule, and still a canary of 200 stops it one time in five. Close to the limit, the verdict is mostly luck. | Decide the size before the rollout. Looking again and again until it says "go" is cheating.
+LIMIT: One look at the end of the stage. The lab's rule can also stop early, when the allowed number of bad requests is used up.
+%% model
+def chance_of_rollback(bad_rate, requests, limit=0.06):
+    """Chance that the share of bad requests ends above the limit."""
+    allowed = math.floor(limit * requests + 1e-9)
+    # the binomial formula, added up in logarithms so that large numbers work
+    log = lambda k: math.lgamma(requests + 1) - math.lgamma(k + 1) - math.lgamma(requests - k + 1) + k * math.log(bad_rate) + (requests - k) * math.log(1 - bad_rate)
+    return 1 - min(1.0, sum(math.exp(log(k)) for k in range(allowed + 1)))
+%% picture
+def picture(bad_rate=0.08, requests=200, limit=0.06):
+    ax = chart(f"Rollback if more than {limit:.0%} of the canary requests are bad", "true share of bad requests in the new version", "chance of a rollback")
+    x = np.linspace(0.02, 0.14, 61)
+    for n, color in ((requests, BLUE), (1000, ORANGE), (5000, AQUA)):
+        ax.plot(x, [chance_of_rollback(v, n, limit) for v in x], color=color, label=f"{n:,} requests")
+    y = chance_of_rollback(bad_rate, requests, limit)
+    ax.plot(bad_rate, y, "o", color=BLUE, markersize=9)
+    ax.annotate(f"{y:.0%}", (bad_rate, y), xytext=(8, -12), textcoords="offset points")
+    ax.axvline(limit, color=GREY, linestyle="--", linewidth=1)
+    ax.set_ylim(-0.02, 1.03)
+    percent(ax)
+    percent(ax, "x")
+    ax.legend(loc="lower right")
+%% results
+def results():
+    return ["True bad rate", "200 requests", "1,000 requests", "5,000 requests"], [[f"{b:.0%}"] + [f"{chance_of_rollback(b, n):.0%}" for n in (200, 1000, 5000)] for b in (0.04, 0.05, 0.06, 0.07, 0.08, 0.12)]
+%% controls
+bad_rate=FloatSlider(min=0.02, max=0.14, step=0.01, value=0.08), requests=IntSlider(min=50, max=2000, step=50, value=200), limit=FloatSlider(min=0.03, max=0.1, step=0.01, value=0.06)

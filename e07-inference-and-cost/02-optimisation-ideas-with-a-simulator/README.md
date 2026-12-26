@@ -7,6 +7,16 @@
 >
 > **Prerequisites:** [E07-01](../01-measuring-latency-and-throughput/README.md), [E05-02](../../e05-finetuning-decisions/02-what-finetuning-costs/README.md) · **Time:** about 50 minutes · **Tools:** Python 3.11+ and a terminal. No API key, no GPU, no money: the lab uses `fakellm`, a deterministic stand-in for a model.
 
+<!-- picture: made by tools/build_playgrounds.py -->
+## The picture
+
+![What do you pay for a bigger batch?](images/picture.png)
+
+The lesson's batch formula. The machine produces more, every single user waits longer, and one of the two sets your limit.
+
+**Play with it:** [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NirajTarway/ai-engineering/blob/main/e07-inference-and-cost/02-optimisation-ideas-with-a-simulator/playground.ipynb) or open [playground.ipynb](playground.ipynb) in your editor. Answer its "Predict first" questions, then move the sliders. *(Calculated, not measured on a real model.)*
+<!-- end picture -->
+
 ## Why it matters
 
 Most teams use a hosted model and never tune these knobs, but the ideas explain price lists, why long contexts cost more and what a provider or an open-source server is doing. If you do host a model, these are your main levers. The lab uses deliberately simple formulas: real behaviour depends on hardware and software and must be measured.
@@ -31,6 +41,24 @@ A 7-billion-parameter model.
 2. KV cache for 32 layers, 8 KV heads, head dimension 128, 4,096 tokens, batch 1, 2 bytes: `2 * 32 * 8 * 128 * 4096 * 2 = 536,870,912` bytes (about 0.54 GB). With batch 8: about 4.3 GB. Long contexts and big batches are memory problems.
 3. Batching: single request 40 tokens/s, efficiency 0.7. Batch 4 gives `40 * (1 + 3*0.7) = 124` tokens/s total. If a request's base latency is 1,000 ms and the slowdown is 5% per extra item, batch 4 makes each request `1000 * (1 + 0.05*3) = 1,150` ms.
 4. Speculation: `a = 0.8, k = 4`: `(1 - 0.8^5) / 0.2 = 3.36` tokens per step.
+
+<!-- results: made by tools/build_playgrounds.py -->
+## Results from the playground
+
+| Batch | Total tokens/s | Compared with 1 | Latency of one request |
+| --- | --- | --- | --- |
+| 1 | 40 | 1.0 x | 1,000 ms |
+| 4 | 124 | 3.1 x | 1,150 ms |
+| 8 | 236 | 5.9 x | 1,350 ms |
+| 16 | 460 | 11.5 x | 1,750 ms |
+| 32 | 908 | 22.7 x | 2,550 ms |
+
+- Total output is what you pay for, latency is what the user feels: batching trades one for the other.
+- The gain per extra request is constant in this formula; on real hardware it fades and then stops when memory is full.
+- Start from the latency you promised and read off the largest allowed batch.
+
+**Where this picture is wrong:** A formula with two invented constants, not a benchmark. Measure your own model on your own hardware.
+<!-- end results -->
 
 ## In practice: the speed-up nobody could feel
 
@@ -89,7 +117,7 @@ Checked on 2026-12-25 (links opened and returned a page; contents not re-read in
 - [Fast Inference from Transformers via Speculative Decoding](https://arxiv.org/abs/2211.17192)
 - [Efficient Memory Management for LLM Serving with PagedAttention](https://arxiv.org/abs/2309.06180)
 
-See also: [AI Odyssey: running LLMs locally](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/15-nlp-llm/05-running-llms-locally)
+See also: [AI Odyssey: running LLMs locally](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/15-nlp-llm/05-running-llms-locally) ([being written; read this until then](../../WHILE_YOU_WAIT.md#running-a-model-yourself))
 
 ---
 Previous: [E07-01 Measuring latency and throughput](../01-measuring-latency-and-throughput/README.md) · Module: [E07 Inference and cost](../README.md) · Next: [E07-03 Caching: exact and semantic](../03-caching-exact-and-semantic/README.md)

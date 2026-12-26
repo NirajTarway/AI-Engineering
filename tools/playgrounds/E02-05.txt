@@ -1,0 +1,24 @@
+QUESTION: Can a good average hide a broken group?
+KIND: calculated
+CAPTION: One group of users drops by 0.15. If the group is 10% of the test set, the overall score moves by only 0.015 and the release looks fine.
+PREDICT: A group with 10% of the cases falls from 0.95 to 0.80. What does the overall score do? | How large must the group be before an overall limit of 0.02 notices?
+NOTICE: The overall score notices only when the group is large: small groups can collapse in silence. | Gains elsewhere hide the damage completely. | The remedy is not a stricter overall limit but a limit per slice.
+LIMIT: The other groups stay exactly equal here. A real change moves every slice a little, partly by luck, so thin slices need more cases.
+%% model
+def overall_drop(slice_share, slice_drop, gain_elsewhere=0.0):
+    """How far the overall score falls when one slice falls and the rest gains."""
+    return slice_share * slice_drop - (1 - slice_share) * gain_elsewhere
+%% picture
+def picture(slice_drop=0.15, gain_elsewhere=0.0):
+    ax = chart(f"One slice loses {slice_drop:.2f}: what does the average show?", "share of the test set in this slice", "drop of the overall score")
+    s = np.linspace(0, 0.5, 60)
+    ax.plot(s, overall_drop(s, slice_drop, gain_elsewhere), color=BLUE)
+    ax.axhline(0.02, color=ORANGE, linestyle="--")
+    ax.text(0.5, 0.0205, "limit of the overall gate: 0.02", ha="right", va="bottom")
+    ax.axhline(0, color="#b5b5b5", linewidth=1)
+    percent(ax, "x")
+%% results
+def results():
+    return ["Slice share", "Overall drop", "Overall gate (limit 0.02)", "With +0.01 elsewhere"], [[f"{s:.0%}", f"{overall_drop(s, .15):.3f}", "stops it" if overall_drop(s, .15) > 0.02 else "lets it pass", f"{overall_drop(s, .15, .01):+.3f}"] for s in (0.05, 0.10, 0.20, 0.30)]
+%% controls
+slice_drop=FloatSlider(min=0, max=0.5, step=0.01, value=0.15), gain_elsewhere=FloatSlider(min=0, max=0.05, step=0.005, value=0.0)

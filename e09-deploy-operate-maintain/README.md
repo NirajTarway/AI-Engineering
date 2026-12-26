@@ -12,7 +12,7 @@ Passing the release gate is the beginning of a product's life, not the end. You 
 | [E09-06](06-maintenance/README.md) | Maintenance: models retire, documents change | 50 min |
 | [E09-07](07-safety-privacy-and-records/README.md) | Safety, privacy and records in operation | 55 min |
 
-**AI Odyssey overlap (linked, not repeated):** AI Odyssey [20-mlops](https://github.com/NirajTarway/ai-odyssey/tree/main/06-production/20-mlops) teaches Docker, serving a model, monitoring drift and deploying an LLM application step by step. Here you build the decisions around them: ready or not, go or roll back, wake someone or not, run or ask.
+**AI Odyssey overlap (linked, not repeated):** AI Odyssey [20-mlops](https://github.com/NirajTarway/ai-odyssey/tree/main/06-production/20-mlops) ([being written; read this until then](../WHILE_YOU_WAIT.md#deploying-an-application)) is about Docker, serving a model, monitoring drift and deploying an LLM application. Here you build the decisions around them: ready or not, go or roll back, wake someone or not, run or ask.
 
 **No cloud account needed.** The labs run on your computer, so nothing here is tied to one provider. They do not cover infrastructure as code, Kubernetes or a cloud's own tools: learn those from your platform's documentation once you know which platform you will use.
 

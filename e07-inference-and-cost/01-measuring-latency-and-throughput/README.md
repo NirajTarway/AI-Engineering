@@ -7,6 +7,16 @@
 >
 > **Prerequisites:** [E01-04](../../e01-foundations/04-calling-models-well/README.md) · **Time:** about 45 minutes · **Tools:** Python 3.11+ and a terminal. No API key, no GPU, no money: the lab uses `fakellm`, a deterministic stand-in for a model.
 
+<!-- picture: made by tools/build_playgrounds.py -->
+## The picture
+
+![Who feels the average?](images/picture.png)
+
+5% of requests are six times slower. The median does not notice, the average rises by a quarter, and the p95 doubles.
+
+**Play with it:** [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NirajTarway/ai-engineering/blob/main/e07-inference-and-cost/01-measuring-latency-and-throughput/playground.ipynb) or open [playground.ipynb](playground.ipynb) in your editor. Answer its "Predict first" questions, then move the sliders. *(Simulated, not measured on a real model.)*
+<!-- end picture -->
+
 ## Why it matters
 
 Users do not feel the average. They feel the slow one in twenty. A model that answers in 1 second on average and 12 seconds one time in twenty feels broken. Percentiles show the tail, and streaming makes the first token matter more than the last.
@@ -34,6 +44,23 @@ Ten measured latencies (ms): 900, 950, 1000, 1000, 1100, 1150, 1200, 1300, 1400,
 3. p95 (rank ceil(9.5) = 10) = 9,000: the tail.
 4. SLO 'p95 <= 3,000 ms' fails, though the mean says 1.9 s.
 5. A streamed answer with TTFT 400 ms and 200 tokens in 4,400 ms total decodes at `200 / 4.0 = 50` tokens per second.
+
+<!-- results: made by tools/build_playgrounds.py -->
+## Results from the playground
+
+| Slow requests | Mean (ms) | p50 | p95 | p99 | Pages with 10 calls that hit a slow one |
+| --- | --- | --- | --- | --- | --- |
+| 0% | 929 | 900 | 1,360 | 1,614 | 0% |
+| 2% | 1,024 | 905 | 1,443 | 5,542 | 18% |
+| 5% | 1,163 | 916 | 2,821 | 6,714 | 40% |
+| 10% | 1,388 | 933 | 5,359 | 7,445 | 65% |
+
+- The mean describes nobody here: most users are faster, the unlucky ones far slower.
+- p95 jumps as soon as the slow share reaches 5%: a percentile sees only what lies on its side of the line.
+- A page that makes 10 calls is slow for four users in ten, if 5% of calls are slow.
+
+**Where this picture is wrong:** Simulated times in two groups. Real tails are often longer and come in bursts.
+<!-- end results -->
 
 ## In practice: the dashboard that said everything was fine
 
@@ -91,7 +118,7 @@ Checked on 2026-12-25 (links opened and returned a page; contents not re-read in
 - [Chip Huyen: AI Engineering (book page)](https://huyenchip.com/books/)
 - [The Tail at Scale (Dean and Barroso)](https://research.google/pubs/the-tail-at-scale/)
 
-See also: [AI Odyssey: deploying an LLM application](https://github.com/NirajTarway/ai-odyssey/tree/main/06-production/20-mlops/06-deploying-llm-application)
+See also: [AI Odyssey: deploying an LLM application](https://github.com/NirajTarway/ai-odyssey/tree/main/06-production/20-mlops/06-deploying-llm-application) ([being written; read this until then](../../WHILE_YOU_WAIT.md#deploying-an-application))
 
 ---
 Previous: [E06-04 Annotation and agreement](../../e06-dataset-engineering/04-annotation-and-agreement/README.md) · Module: [E07 Inference and cost](../README.md) · Next: [E07-02 Optimisation ideas, with a simulator](../02-optimisation-ideas-with-a-simulator/README.md)

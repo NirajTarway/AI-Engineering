@@ -7,6 +7,16 @@
 >
 > **Prerequisites:** [E01-04](../../e01-foundations/04-calling-models-well/README.md) · **Time:** about 45 minutes · **Tools:** Python 3.11+ and a terminal. No API key, no GPU, no money: the lab uses `fakellm`, a deterministic stand-in for a model.
 
+<!-- picture: made by tools/build_playgrounds.py -->
+## The picture
+
+![How far can one run be from the truth?](images/picture.png)
+
+Nothing changes between these runs. Still, single scores jump up and down; the average of five runs is much calmer.
+
+**Play with it:** [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NirajTarway/ai-engineering/blob/main/e02-evaluation/01-why-evaluation-is-the-hard-part/playground.ipynb) or open [playground.ipynb](playground.ipynb) in your editor. Answer its "Predict first" questions, then move the sliders. *(Simulated, not measured on a real model.)*
+<!-- end picture -->
+
 ## Why it matters
 
 Ordinary code returns the same output for the same input, so one test is enough. A model can answer the same question differently each time, there are many correct phrasings, and the cost of checking grows with the number of cases. Teams that skip evaluation ship on vibes, then cannot tell whether a change made things better.
@@ -34,6 +44,23 @@ You have 3 test cases and run each 4 times at temperature 0.7.
 4. **Flaky** = case B only. Case C is simply broken.
 
 A single run could have reported anything from 0.33 to 0.67. That spread is why you repeat runs before you believe a number.
+
+<!-- results: made by tools/build_playgrounds.py -->
+## Results from the playground
+
+| Runs averaged | Score, middle 90% | Standard deviation |
+| --- | --- | --- |
+| 1 | 0.50 to 0.80 | 0.080 |
+| 3 | 0.57 to 0.73 | 0.046 |
+| 5 | 0.59 to 0.71 | 0.036 |
+| 20 | 0.62 to 0.68 | 0.018 |
+
+- If you compare one run before a change with one run after it, you mostly measure luck.
+- More runs calm the score, but only more cases tell you about new questions.
+- Without flaky cases, one run is enough: look at the flaky cases first.
+
+**Where this picture is wrong:** Flaky cases pass half of the time here. Real ones are somewhere between always and never.
+<!-- end results -->
 
 ## In practice: the improvement that was only luck
 
@@ -90,7 +117,7 @@ Checked on 2026-12-25 (links opened and returned a page; contents not re-read in
 - [Chip Huyen: AI Engineering (book page)](https://huyenchip.com/books/)
 - [Holistic Evaluation of Language Models (HELM)](https://arxiv.org/abs/2211.09110)
 
-See also: [AI Odyssey: evaluating LLM applications](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/16-prompt-rag/07-evaluating-llm-applications)
+See also: [AI Odyssey: evaluating LLM applications](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/16-prompt-rag/07-evaluating-llm-applications) ([being written; read this until then](../../WHILE_YOU_WAIT.md#evaluating-llm-applications))
 
 ---
 Previous: [E01-04 Calling models well](../../e01-foundations/04-calling-models-well/README.md) · Module: [E02 Evaluation](../README.md) · Next: [E02-02 Exact and functional checks](../02-exact-and-functional-checks/README.md)

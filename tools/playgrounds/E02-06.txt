@@ -1,0 +1,34 @@
+QUESTION: What is the true failure rate behind a judge that makes mistakes?
+KIND: calculated
+CAPTION: What three imperfect judges report. When failures are rare, even a good judge reports far too many, unless you correct the number.
+PREDICT: The true failure rate is 2%. What does a judge with TPR 0.80 and TNR 0.90 report? | At which true rate is its number right by accident?
+NOTICE: At a true rate of 0 the judge still reports 1 - TNR: with rare failures you mostly see its false alarms. | The correction works backwards from the judge's known mistakes. | A judge near TPR + TNR = 1 is a coin: the line is flat and nothing can be corrected.
+LIMIT: TPR and TNR are treated as exact. They come from a small labelled set, so the corrected number has an error bar too.
+%% model
+def reported(true_rate, tpr, tnr):
+    """Share of answers the judge flags as failures."""
+    return true_rate * tpr + (1 - true_rate) * (1 - tnr)
+
+
+def corrected(report, tpr, tnr):
+    return (report + tnr - 1) / (tpr + tnr - 1)
+%% picture
+def picture(tpr=0.80, tnr=0.90, true_rate=0.05):
+    ax = chart("What the judge reports", "true failure rate", "reported failure rate")
+    q = np.linspace(0, 0.5, 50)
+    ax.plot(q, q, color=GREY, linestyle="--", linewidth=1, label="the truth")
+    for a, b, color in ((tpr, tnr, BLUE), (0.95, 0.98, AQUA), (0.60, 0.60, ORANGE)):
+        ax.plot(q, reported(q, a, b), color=color, label=f"TPR {a:.2f}, TNR {b:.2f}")
+    r = reported(true_rate, tpr, tnr)
+    ax.plot([true_rate, true_rate], [true_rate, r], color="#333333", linewidth=1)
+    ax.plot(true_rate, r, "o", color=BLUE, markersize=9)
+    ax.annotate(f"reports {r:.0%}, true {true_rate:.0%}", (true_rate, r), xytext=(10, -4), textcoords="offset points")
+    percent(ax)
+    percent(ax, "x")
+    ax.set_ylim(-0.02, 0.78)
+    ax.legend(loc="upper left", ncols=2)
+%% results
+def results():
+    return ["True rate", "Judge reports", "After the correction"], [[f"{q:.0%}", f"{reported(q, .8, .9):.1%}", f"{corrected(reported(q, .8, .9), .8, .9):.1%}"] for q in (0, 0.02, 0.05, 0.20, 0.50)]
+%% controls
+tpr=FloatSlider(min=0.55, max=1, step=0.05, value=0.8), tnr=FloatSlider(min=0.55, max=1, step=0.05, value=0.9), true_rate=FloatSlider(min=0, max=0.5, step=0.01, value=0.05)

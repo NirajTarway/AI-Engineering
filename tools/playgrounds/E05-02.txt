@@ -1,0 +1,34 @@
+QUESTION: How little does LoRA train, and what does it save?
+KIND: calculated
+CAPTION: Memory for training a model, by the lesson's rule of thumb. LoRA needs little more than the weights themselves.
+PREDICT: How many times more memory does full finetuning need than LoRA? | If you double the rank, what happens to the number of trained parameters?
+NOTICE: The weights cost the same in both cases; the difference is the training state for each trained parameter. | Rank 8 trains about 0.4% of a 4,096 x 4,096 matrix. | The trained share depends on the rank, the memory hardly does.
+LIMIT: Rules of thumb: 2 bytes per weight and 12 bytes of training state per trained parameter. Activations and overhead come on top.
+%% model
+def lora_share(rank, width=4096):
+    """Trained parameters of one square matrix, as a share of all."""
+    return rank * 2 * width / width**2
+
+
+def training_gb(billions, trained_share):
+    """Weights in 16 bit, plus 12 bytes for every trained parameter."""
+    return billions * 2 + billions * trained_share * 12
+%% picture
+def picture(billions=7, rank=8):
+    fig, (a, b) = plt.subplots(1, 2, figsize=(9.6, 4), layout="constrained")
+    r = np.array([1, 2, 4, 8, 16, 32, 64])
+    a.plot(r, lora_share(r), "o-", color=BLUE)
+    a.plot(rank, lora_share(rank), "D", color="#333333", markersize=9)
+    a.annotate(f"rank {rank}: {lora_share(rank):.2%}", (rank, lora_share(rank)), xytext=(8, -12), textcoords="offset points")
+    a.set_title("Share of a matrix that is trained", loc="left")
+    a.set_xlabel("rank")
+    a.yaxis.set_major_formatter(lambda v, _: f"{v:.1%}")
+    values = [training_gb(billions, 1), training_gb(billions, lora_share(rank)), billions * 2]
+    bars = b.bar(["full", "LoRA", "weights only"], values, color=[ORANGE, BLUE, GREY], width=0.6)
+    b.bar_label(bars, fmt="%.1f GB")
+    b.set_title(f"Training memory, {billions} billion parameters", loc="left")
+%% results
+def results():
+    return ["Model", "Full finetuning", "LoRA, rank 8", "LoRA, rank 64"], [[f"{b} billion", f"{training_gb(b, 1):.0f} GB", f"{training_gb(b, lora_share(8)):.1f} GB", f"{training_gb(b, lora_share(64)):.1f} GB"] for b in (1, 7, 13, 70)]
+%% controls
+billions=IntSlider(min=1, max=70, value=7), rank=IntSlider(min=1, max=64, value=8)

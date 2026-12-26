@@ -7,6 +7,16 @@
 >
 > **Prerequisites:** [E04-04](../04-agent-patterns-for-products/README.md), [E02-05](../../e02-evaluation/05-evaluating-a-whole-application/README.md) · **Time:** about 45 minutes · **Tools:** Python 3.11+ and a terminal. No API key, no GPU, no money: the lab uses `fakellm`, a deterministic stand-in for a model.
 
+<!-- picture: made by tools/build_playgrounds.py -->
+## The picture
+
+![How many runs until you see the rare loop?](images/picture.png)
+
+A loop that happens in 2% of runs is probably invisible in 20 runs. You need about 150 to be 95% sure of seeing it.
+
+**Play with it:** [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NirajTarway/ai-engineering/blob/main/e04-rag-and-agents/05-evaluating-and-bounding-agents/playground.ipynb) or open [playground.ipynb](playground.ipynb) in your editor. Answer its "Predict first" questions, then move the sliders. *(Calculated, not measured on a real model.)*
+<!-- end picture -->
+
 ## Why it matters
 
 An agent that works once is a demo. Because runs differ and a single failure can be expensive, you need numbers over many runs: how often it succeeds, how many steps it takes, how often tools fail and whether it loops. These feed the same release gates as the rest of the product.
@@ -33,6 +43,24 @@ Three runs of the task `6*7`.
 3. Run C: 5 steps all `calc | 1+1`, status `step_limit`: failure, **loop**.
 4. Summary: success 2/3; mean steps 3; loop rate 1/3; mean tool-error rate (0 + 0.33 + 0)/3 = 0.11.
 5. A gate rule such as `success >= 0.9 and loop rate == 0` blocks this release.
+
+<!-- results: made by tools/build_playgrounds.py -->
+## Results from the playground
+
+| The failure happens in | Seen in 20 runs | Seen in 100 runs | Runs to be 95% sure |
+| --- | --- | --- | --- |
+| 10.0% | 88% | 100% | 29 |
+| 5.0% | 64% | 99% | 59 |
+| 2.0% | 33% | 87% | 149 |
+| 1.0% | 18% | 63% | 299 |
+| 0.5% | 10% | 39% | 598 |
+
+- "We tested it and it never looped" means little without the number of runs.
+- Rule of three: no failure in n runs means the true rate is probably below 3/n.
+- Rare and expensive failures need a hard limit in code, because testing will not find them all.
+
+**Where this picture is wrong:** Every run is a fair sample of real use. If your test tasks are easier than reality, you see even less.
+<!-- end results -->
 
 ## In practice: the agent that said it was finished
 
@@ -89,7 +117,7 @@ Checked on 2026-12-25 (links opened and returned a page; contents not re-read in
 - [Building effective agents (Anthropic engineering blog)](https://www.anthropic.com/engineering/building-effective-agents)
 - [Chip Huyen: AI Engineering (book page)](https://huyenchip.com/books/)
 
-See also: [AI Odyssey: agent loops](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/19-agents/02-agent-loops-react-planning) · [Agentic Engineering: M06-06 loops and stop conditions](https://github.com/NirajTarway/agentic-engineering/tree/main/m06-harnesses-loops/06-loops-and-stop-conditions)
+See also: [AI Odyssey: agent loops](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/19-agents/02-agent-loops-react-planning) ([being written; read this until then](../../WHILE_YOU_WAIT.md#tools-and-agent-loops)) · [Agentic Engineering: M06-06 loops and stop conditions](https://github.com/NirajTarway/agentic-engineering/tree/main/m06-harnesses-loops/06-loops-and-stop-conditions)
 
 ---
 Previous: [E04-04 Agent patterns for products](../04-agent-patterns-for-products/README.md) · Module: [E04 RAG and agents as products](../README.md) · Next: [E04-06 Better retrieval: rewrite, fuse, re-rank](../06-better-retrieval/README.md)

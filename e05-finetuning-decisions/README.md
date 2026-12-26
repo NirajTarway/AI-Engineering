@@ -9,7 +9,7 @@ Finetuning is one tool among prompting, retrieval and training. This module is a
 | [E05-03](03-preparing-finetuning-data/README.md) | Preparing finetuning data | 50 min |
 | [E05-04](04-evaluating-a-finetuned-model/README.md) | Evaluating a finetuned model | 45 min |
 
-**AI Odyssey overlap (linked, not repeated):** AI Odyssey [18-fine-tuning](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/18-fine-tuning) teaches how finetuning, LoRA and RLHF work and has you tune a small model. Here you decide whether to, prepare the data, and evaluate the result. These labs are calculations and data exercises: **they do not train anything**.
+**AI Odyssey overlap (linked, not repeated):** AI Odyssey [18-fine-tuning](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/18-fine-tuning) ([being written; read this until then](../WHILE_YOU_WAIT.md#fine-tuning)) is about how finetuning, LoRA and RLHF work, with a small model to tune. Here you decide whether to, prepare the data, and evaluate the result. These labs are calculations and data exercises: **they do not train anything**.
 
 **Book companion:** [Chip Huyen, *AI Engineering*](https://huyenchip.com/books/) (reading companion; this course does not copy it). See also [REFERENCES.md](../REFERENCES.md).
 

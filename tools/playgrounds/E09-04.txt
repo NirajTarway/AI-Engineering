@@ -1,0 +1,37 @@
+QUESTION: How long until the error budget is gone?
+KIND: calculated
+CAPTION: Four error rates, one budget of 1% for 30 days. The slope is the burn rate: 1 lasts the month, 20 is gone in a day and a half.
+PREDICT: The SLO is 99% and 2% of the requests fail. On which day is the budget gone? | A bad release fails 20% of the requests for two hours. How much of the monthly budget is that?
+NOTICE: The alarm should not ask "are there errors?" but "how fast do we use up what we may use?" | A short, violent incident can cost less than a small error nobody looks at for weeks. | A stricter SLO makes every line steeper: 99.9% leaves ten times less.
+LIMIT: The same traffic all day. A night incident costs less of a budget that counts requests.
+%% model
+def budget_left(day, error_rate, slo=0.99, period=30):
+    """Share of the error budget that is left after some days."""
+    burn = error_rate / (1 - slo)
+    return np.maximum(0, 1 - burn * day / period)
+
+
+def days_until_empty(error_rate, slo=0.99, period=30):
+    return period * (1 - slo) / error_rate
+%% picture
+def picture(slo=0.99, error_rate=0.02):
+    ax = chart(f"Error budget of an SLO of {slo:.1%} over 30 days", "day", "budget left")
+    d = np.linspace(0, 30, 301)
+    for r, color in ((0.005, AQUA), (0.01, GREY), (error_rate, BLUE), (0.2, ORANGE)):
+        left = budget_left(d, r, slo)
+        ax.plot(d, left, color=color, label=f"{r:.1%} bad: burn rate {r / (1 - slo):.3g}")
+    e = days_until_empty(error_rate, slo)
+    if e < 30:
+        ax.annotate(f"empty after {e:.1f} days", (e, 0), xytext=(6, 12), textcoords="offset points")
+    ax.set_ylim(0, 1.35)
+    ax.set_yticks([0, 0.25, 0.5, 0.75, 1])
+    percent(ax)
+    ax.legend(loc="upper center", ncols=2, fontsize=9)
+%% results
+def results():
+    rows = []
+    for r in (0.005, 0.01, 0.02, 0.2):
+        rows.append([f"{r:.1%}", f"{r / 0.01:g}", f"{days_until_empty(r):.1f} days", f"{r / 0.01 * 2 / 720:.1%}"])
+    return ["Bad requests", "Burn rate (SLO 99%)", "Full budget lasts", "Two hours of it cost"], rows
+%% controls
+slo=FloatSlider(min=0.95, max=0.999, step=0.001, value=0.99, readout_format=".3f"), error_rate=FloatSlider(min=0.001, max=0.1, step=0.001, value=0.02, readout_format=".3f")

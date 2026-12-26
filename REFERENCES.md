@@ -25,6 +25,14 @@
 - [AI Odyssey](https://github.com/NirajTarway/ai-odyssey): how the techniques work.
 - [Agentic Engineering](https://github.com/NirajTarway/agentic-engineering): building software with coding agents. See its [COVERAGE.md](https://github.com/NirajTarway/agentic-engineering/blob/main/COVERAGE.md) for the overlap audit that led to this course.
 
+## Data used in the real-data notebooks
+
+| Data | Made by | Licence | Used in |
+|---|---|---|---|
+| [MT-Bench human judgments](https://huggingface.co/datasets/lmsys/mt_bench_human_judgments): votes only, stored in [data/](data/README.md) | Zheng and others, [Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena](https://arxiv.org/abs/2306.05685), 2023 | CC BY 4.0 | E02-03, E06-04 |
+| [SQuAD 1.1](https://rajpurkar.github.io/SQuAD-explorer/), development set, downloaded by the notebook | Rajpurkar and others, [SQuAD: 100,000+ Questions for Machine Comprehension of Text](https://arxiv.org/abs/1606.05250), 2016 | CC BY-SA 4.0 | E04-02 |
+| [SMS Spam Collection](https://archive.ics.uci.edu/dataset/228/sms+spam+collection), downloaded by the notebook | Almeida and Hidalgo, UCI Machine Learning Repository, 2011 | CC BY 4.0 | E06-02 |
+
 ## Operations sources (module E09)
 
 - Google's [SRE books](https://sre.google/books/), free to read online: canarying, overload, alerting on SLOs, error budgets, postmortems.

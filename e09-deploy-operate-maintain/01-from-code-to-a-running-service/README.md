@@ -7,6 +7,16 @@
 >
 > **Prerequisites:** [E08-04](../../e08-architecture-and-feedback/04-the-iteration-loop/README.md), [E08-02](../../e08-architecture-and-feedback/02-observability-for-llm-apps/README.md) · **Time:** about 60 minutes · **Tools:** Python 3.11+ and a terminal. No API key, no GPU, no money: the lab runs offline.
 
+<!-- picture: made by tools/build_playgrounds.py -->
+## The picture
+
+![What does a readiness check save?](images/picture.png)
+
+Four copies are replaced one by one, and each new copy needs 20 seconds to load its index. Without a readiness check, users pay for the loading time.
+
+**Play with it:** [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NirajTarway/ai-engineering/blob/main/e09-deploy-operate-maintain/01-from-code-to-a-running-service/playground.ipynb) or open [playground.ipynb](playground.ipynb) in your editor. Answer its "Predict first" questions, then move the sliders. *(Calculated, not measured on a real model.)*
+<!-- end picture -->
+
 ## Why it matters
 
 Everything so far ran when you typed a command. Users need something that is always on, starts by itself after a crash, can be replaced without them noticing, and says clearly when it is not well. Most first deployments of AI products fail on ordinary things: a missing setting, a key in a log, or nobody knowing which prompt is live.
@@ -36,6 +46,23 @@ You start the service without `LLM_API_KEY`.
 4. The index is still loading, so `/readyz` answers 503 while `/livez` answers 200: no traffic, and no restart.
 5. The smoke test asks two known questions and returns an empty list of failures. **You** decide to send users.
 
+<!-- results: made by tools/build_playgrounds.py -->
+## Results from the playground
+
+| Loading time | Failed requests without the check | With the check |
+| --- | --- | --- |
+| 1 s | 50 | 0 |
+| 5 s | 250 | 0 |
+| 20 s | 1,000 | 0 |
+| 60 s | 3,000 | 0 |
+
+- Without the check a quarter of all requests fails during every loading phase, in every release.
+- With the check there is no error, but one copy less to carry the load: replace copies one at a time.
+- "The process runs" and "it can answer" are different questions.
+
+**Where this picture is wrong:** Even load and exact times. If the remaining copies are already busy, taking one away makes everything slow (E09-03).
+<!-- end results -->
+
 ## In practice: the health check that made the outage worse
 
 ```mermaid
@@ -53,7 +80,7 @@ flowchart LR
 
 **A failure worth knowing (illustrative).** A team's liveness check asks the model a short question, "to be thorough". One evening the provider is slow. The checks time out, the platform decides that every copy of the service is dead and restarts them all, again and again. A slow provider has become a total outage, and the checks themselves were a noticeable share of the bill. **Liveness looks only at your own process.** Watch the provider with traces and alerts instead.
 
-**A container is a box, not a strategy.** The lab has a `Dockerfile` that packs the service with a fixed Python version and runs it as a user without administrator rights. It makes "works on my machine" travel. It does not choose settings, roll back or watch anything. AI Odyssey teaches Docker itself; the link is below.
+**A container is a box, not a strategy.** The lab has a `Dockerfile` that packs the service with a fixed Python version and runs it as a user without administrator rights. It makes "works on my machine" travel. It does not choose settings, roll back or watch anything. To learn Docker itself, follow the links below.
 
 **Stopping matters as much as starting.** Every release stops the old copy. On a stop signal, a service should refuse new requests, finish the ones in progress and then exit. Model calls are long, so allow more time than for an ordinary web service. In the lab, `serve.py` does this.
 
@@ -96,7 +123,7 @@ Checked on 2026-12-26 (links opened and returned a page; contents not re-read in
 - [Kubernetes: Liveness, Readiness, and Startup Probes](https://kubernetes.io/docs/concepts/workloads/pods/probes/)
 - [Docker: Building best practices](https://docs.docker.com/build/building/best-practices/)
 
-See also: [AI Odyssey: Docker basics](https://github.com/NirajTarway/ai-odyssey/tree/main/06-production/20-mlops/04-docker-basics) · [AI Odyssey: deploying an LLM application](https://github.com/NirajTarway/ai-odyssey/tree/main/06-production/20-mlops/06-deploying-llm-application)
+See also: [AI Odyssey: Docker basics](https://github.com/NirajTarway/ai-odyssey/tree/main/06-production/20-mlops/04-docker-basics) ([being written; read this until then](../../WHILE_YOU_WAIT.md#docker)) · [AI Odyssey: deploying an LLM application](https://github.com/NirajTarway/ai-odyssey/tree/main/06-production/20-mlops/06-deploying-llm-application) ([being written; read this until then](../../WHILE_YOU_WAIT.md#deploying-an-application))
 
 ---
 Previous: [E08-04 The iteration loop](../../e08-architecture-and-feedback/04-the-iteration-loop/README.md) · Module: [E09 Deploy, operate, maintain](../README.md) · Next: [E09-02 Safe rollouts: shadow, canary, rollback](../02-safe-rollouts/README.md)
