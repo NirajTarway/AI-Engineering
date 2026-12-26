@@ -10,6 +10,17 @@ A free, self-paced, hands-on course on building, evaluating, optimising and oper
 
 **Reading companion:** Chip Huyen, *AI Engineering* (O'Reilly, 2025). This course is original: it covers the same broad topic areas with its own lessons and labs and does not copy the book. See [REFERENCES.md](REFERENCES.md).
 
+## Start here
+
+| You want to | Open |
+|---|---|
+| choose a route and a first lesson | [Learning map](study/README.md) |
+| get a lab running, in the browser or on your computer | [Setup](SETUP.md) |
+| prepare for an interview | [Interview plan](study/README.md#the-interview-route), with [60 situations and their answers](study/interview/e01.md), module by module |
+| repeat what you learned | [Flashcards](study/cards.html) (download the file and open it), and [printable sheets](https://github.com/NirajTarway/ai-engineering/releases/latest) of one or two pages per module |
+| decide between two approaches | [Decision guides](study/decision-guides.md) |
+| find a word | [Glossary](GLOSSARY.md) |
+
 ## Who it is for
 
 You have programmed in Python. You know roughly what an LLM, a token, an embedding and a prompt are (if not, start with the [free lessons](WHILE_YOU_WAIT.md) we collected). You do not need to have trained a model, and no framework: module E10 introduces LangChain, LangGraph and the other tools.
@@ -20,8 +31,9 @@ Every lesson has the same rhythm:
 
 1. **Look and play.** One picture opens the lesson. Its `playground.ipynb` asks you to predict something, then lets you move the sliders (eight of them end with a 3D view that you can turn): in your editor, or in the browser with the *Open in Colab* badge.
 2. **Read.** The idea, a worked example with numbers, and what goes wrong in real products.
-3. **Build.** A lab that starts red and that you turn green.
+3. **Build.** A lab that starts red and that you turn green, on your computer or in the browser with the *Lab in the browser* badge.
 4. **Practise.** Exercises with worked solutions.
+5. **Prove it.** Say aloud, without looking, what you built and what surprised you. Then answer an interview question, and come back to it after a day, a week and a month.
 
 Four lessons also have a `real_data.ipynb`, where you repeat the idea on public data made by real people: [an AI judge against 65 people](e02-evaluation/03-ai-as-a-judge/README.md), [keyword search on real questions](e04-rag-and-agents/02-evaluating-retrieval/README.md), [copies in a well-known dataset](e06-dataset-engineering/02-curating-and-deduplicating/README.md) and [how often people agree](e06-dataset-engineering/04-annotation-and-agreement/README.md).
 
@@ -60,11 +72,12 @@ All 10 modules (53 lessons) and the capstone are written and pass the validator 
 
 - **Tested by machine, not by learners.** Every push runs all labs on Linux and Windows with Python 3.11 and 3.14 (E10-08 on Linux with 3.11 only; see the Actions tab). Not run on macOS. No learner has tried the course yet.
 - **In E01 to E09 the model is a fake.** `fakellm` shows engineering behaviour (retries, scoring, caching, cost) and says nothing about real model quality. The finetuning and inference-optimisation labs are arithmetic and data-preparation exercises with simplified formulas, not training runs or benchmarks. The real training run is in [E10-08](e10-frameworks-and-tools/08-finetune-with-lora/README.md).
-- **E10 was also run with a real model**, a small one (Qwen3-1.7B) on one laptop, and each lesson reports what happened, including the failures. Larger models will do better. E10-08 was trained once, on that laptop's graphics card; its notebook was not opened in Colab, and we did not run vLLM.
+- **E10 was also run with a real model**, a small one (Qwen3-1.7B) on one laptop and partly again in Ollama, and each lesson reports what happened, including the failures. Larger models will do better. E10-08 was trained once, on that laptop's graphics card; its notebook was not opened in Colab, and we did not run vLLM.
 - **E10 will age.** Its versions are pinned; a weekly workflow tries the newest ones, so that we see when something breaks.
+- **The lab notebooks** are run on every push, on Linux, also the way Colab starts them: alone, with the course cloned from GitHub. We did not open them in Colab itself. The Codespace is built and tested by the workflow, but not inside GitHub's own Codespaces. The answers to the interview questions are the author's, not those of a company.
 - **The playgrounds are calculations and simulations**, and each one says so and names what it leaves out. These 48 notebooks were run in Jupyter, and the workflow moves every slider to both ends on every push. They also ran with the versions that Colab had on 2026-12-26, but were not opened in Colab itself. The four real-data notebooks show what happened in *that* data, not in your product.
 - **Links to AI Odyssey:** its lessons on LLMs, prompting, RAG, fine-tuning, agents and MLOps are still being written. Such links are marked, and lead to [free lessons by others](WHILE_YOU_WAIT.md) for now.
-- **The live labs were tested against a stand-in server**, not against a real model.
+- **The live labs** run weekly against one small real model; [its results](live/README.md#what-one-small-model-did) are not flattering. They say nothing about larger models.
 - **Operations are taught as decisions, not as a platform.** E09 runs on your computer: no Kubernetes, no infrastructure as code, no cloud account. The container in E09-01 is built and run by the course workflow on Linux. It gives no legal advice.
 - **Stories and labels are teaching examples.** The "In practice" stories are invented to show a kind of failure; they are not reports of real incidents.
 - **Time estimates** are the author's guesses.
@@ -77,6 +90,8 @@ All 10 modules (53 lessons) and the capstone are written and pass the validator 
 `python tools/validate_course.py` checks every lab: the starter must fail with the documented score, the reference solution must pass, relative links must resolve and no key-like string may be committed. The labs of E10 need their packages and run with `--e10` (see the top of that file). Add `--links` to open the external links too. `python live/test_live.py` tests the live labs without a model. After changing a lesson, run `python tools/build_slides.py`; CI fails if a deck is out of date.
 
 Pictures, playgrounds and real-data notebooks are built from `tools/playgrounds/*.txt` by `python tools/build_playgrounds.py` (first `pip install -r tools/playgrounds/requirements.txt`; lessons with a 3D view also need `pip install kaleido` and Chrome or Edge for the still image). Edit the sources, never the notebooks or the marked sections of a lesson; `--check` compares them. `python tools/odyssey_links.py` marks links to AI Odyssey lessons that are not written yet; when one is finished, delete its line from `tools/odyssey_in_progress.json` and run it again.
+
+The study tools (`study/`, `GLOSSARY.md`, every `lab.ipynb` and the "Say it aloud" lines of the lessons) are built by `python tools/build_study.py` from the lessons, `study/src/` and `study/scenarios/*.json`; CI fails if they are out of date. `node study/src/test_cards.mjs` tests the flashcards, and `python tools/test_lab_notebooks.py` runs the lab notebooks. A tag `sheets-<date>` prints the sheets to PDF and publishes them.
 
 ## Licence
 

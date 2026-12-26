@@ -1,0 +1,86 @@
+[
+ {
+  "lesson": "E02-01",
+  "question": "Your bot passed all 30 test questions yesterday and fails 4 today. Nothing was changed. Explain, and act.",
+  "tests": "Do you expect variation, and do you measure it?",
+  "strong": [
+   "One run per question is one sample of a varying system.",
+   "Run each case several times; report the pass rate and how many cases pass always.",
+   "List the flaky cases by name: they show where the prompt is unclear.",
+   "Check what could have changed outside: model version, documents, limits.",
+   "Pin the model version if the provider allows it."
+  ],
+  "weak": "\"Run it again until it is green.\" This hides the problem you will meet in production.",
+  "follow": "How many runs per case do you need, and what does it cost?"
+ },
+ {
+  "lesson": "E02-02",
+  "question": "You check a model that extracts the total from invoices. Which checks do you build first?",
+  "tests": "Do you choose the cheapest honest check before an AI judge?",
+  "strong": [
+   "Normalise first: currency signs, separators, spaces.",
+   "Then compare the number exactly, or within a cent.",
+   "Check structure and values: is it a number, is it positive, does it equal the sum of the lines?",
+   "Keep an \"unreadable\" result as a valid answer.",
+   "Report separately by type of invoice."
+  ],
+  "weak": "\"I ask another model whether it looks right.\" It costs more and is less reliable than comparing two numbers.",
+  "follow": "The total is right, but the date is missing. Pass or fail?"
+ },
+ {
+  "lesson": "E02-03",
+  "question": "You use a model to judge which of two answers is better. Your lead does not trust it. Convince them, or agree with them.",
+  "tests": "Do you know the biases of a judge, and test the judge itself?",
+  "strong": [
+   "Let people label a sample first and measure how often the judge agrees with them.",
+   "Compare this with how often two people agree with each other.",
+   "Swap the order of the answers: a fair judge does not change its mind.",
+   "Watch for a preference for long answers and for its own style.",
+   "Give it a written rubric with examples, and repeat the test when the judge model changes."
+  ],
+  "weak": "\"It is a very strong model, so it is a fair judge.\" Strength does not remove bias, and nobody has measured it.",
+  "follow": "The judge agrees with people in 80% of cases. Is that good?"
+ },
+ {
+  "lesson": "E02-04",
+  "question": "Model A scores 84%, model B 87%, on 100 questions. Which one do you ship?",
+  "tests": "Do you see noise, and compare on the same cases?",
+  "strong": [
+   "Compare case by case: only the questions where they disagree carry information.",
+   "With 100 questions, three points can easily be chance; a sign test tells you.",
+   "Look at which kinds of question B loses.",
+   "Add cost, speed and risk to the decision.",
+   "If it matters, collect more cases of the kind where they differ."
+  ],
+  "weak": "\"B, it is higher.\" The same test on 100 other questions might turn it around.",
+  "follow": "They disagree on 9 questions, and B wins 6 of them. What do you conclude?"
+ },
+ {
+  "lesson": "E02-05",
+  "question": "Overall quality went from 80% to 85%, but support tickets doubled. What happened?",
+  "tests": "Do you look at slices, and not only at averages?",
+  "strong": [
+   "Split the score by customer type, language, topic and length.",
+   "An average can rise while a small, important group collapses.",
+   "Compare the test set with real traffic: it may be easier or older.",
+   "Read twenty of the new tickets before building anything.",
+   "Turn the worst slice into a rule of the release gate."
+  ],
+  "weak": "\"The tickets must have another reason; the metric went up.\" The metric is a model of reality. The customers are the reality.",
+  "follow": "A slice has only 8 cases. Can it block a release?"
+ },
+ {
+  "lesson": "E02-06",
+  "question": "You inherit an assistant with no evaluation at all. What do you do in the first week?",
+  "tests": "Do you read failures before you invent metrics?",
+  "strong": [
+   "Collect about 100 real traces and read them, writing one free note per failure.",
+   "Sort the notes into types and count them.",
+   "Stop when new traces bring no new type.",
+   "Fix the simple causes at once: a missing document, a bad date format.",
+   "Build a check only for the types that remain, and test this check against labels made by people."
+  ],
+  "weak": "\"I install an evaluation tool with twenty metrics.\" The numbers will be about somebody else's product.",
+  "follow": "Which two numbers tell you whether a yes/no judge can be trusted?"
+ }
+]

@@ -1,0 +1,86 @@
+[
+ {
+  "lesson": "E06-01",
+  "question": "You need 500 examples to evaluate a new assistant that has no users yet. Where do they come from?",
+  "tests": "Do you know the limits of invented data?",
+  "strong": [
+   "Real sources first: old emails, search logs, calls, people who know the job.",
+   "Then generate more by plan: topic, type of user, difficulty, language.",
+   "Let experts check a sample and throw out the unnatural ones.",
+   "Mark every example as real or generated, and report both separately.",
+   "Replace them with real questions as soon as there are users."
+  ],
+  "weak": "\"A model writes 500 questions.\" They sound alike, and they are easy for exactly this kind of model.",
+  "follow": "How do you measure whether your examples are too similar?"
+ },
+ {
+  "lesson": "E06-01",
+  "question": "What do you write down about a data set, so that a colleague can use it in two years?",
+  "tests": "Do you think of the people after you?",
+  "strong": [
+   "Where it comes from, when, and with which right to use it.",
+   "How it was cleaned and labelled, and by whom (roles, not names).",
+   "What it does not contain: languages, groups, times.",
+   "Version and fingerprint, so that results can be repeated.",
+   "Known faults, and what it must not be used for."
+  ],
+  "weak": "\"The code explains it.\" The code shows what was done, not why, nor whether you were allowed to.",
+  "follow": "A customer asks you to delete their data. Can you find it in there?"
+ },
+ {
+  "lesson": "E06-02",
+  "question": "After removing duplicates your model's test score fell from 95% to 88%. Your boss is unhappy. Explain.",
+  "tests": "Can you defend an honest number?",
+  "strong": [
+   "Copies of test cases were in the training data, so the 95% measured memory.",
+   "88% is what new customers will get.",
+   "Nothing got worse: the ruler was repaired.",
+   "Near copies count as well: other spaces, a changed name.",
+   "Remove copies before you split, from now on in the pipeline."
+  ],
+  "weak": "\"We can put them back, the score was better.\" The score would be better, and the product the same.",
+  "follow": "How similar must two texts be to count as copies?"
+ },
+ {
+  "lesson": "E06-02",
+  "question": "You must cut a data set of one million examples to 50,000 for training. How do you choose?",
+  "tests": "Can you choose data with a purpose?",
+  "strong": [
+   "First remove broken, duplicate and forbidden examples.",
+   "Then fix shares by topic, language and difficulty, following the real use.",
+   "Prefer good and varied examples to many similar ones.",
+   "Keep the rare, expensive cases on purpose.",
+   "Compare with a random 50,000: is your choice really better?"
+  ],
+  "weak": "\"A random sample is fair.\" It is a good comparison, but it keeps the junk and loses the rare cases.",
+  "follow": "Which shares would you change after the first training?"
+ },
+ {
+  "lesson": "E06-03",
+  "question": "You may use a strong model to write training data for a small one. What can go wrong?",
+  "tests": "Do you see the risks of synthetic data?",
+  "strong": [
+   "The small model inherits the mistakes and the tone of the big one.",
+   "Little variety: the same phrases again and again.",
+   "Check the terms of the model's provider: some forbid it.",
+   "Filter: rules, copies, a sample read by people.",
+   "Test only on real data."
+  ],
+  "weak": "\"Nothing, the strong model is almost perfect.\" Small mistakes, copied ten thousand times, are a pattern.",
+  "follow": "How much real data would you mix in?"
+ },
+ {
+  "lesson": "E06-04",
+  "question": "Two people label the same 200 tickets and agree on 70%. Is that good enough?",
+  "tests": "Do you ask how much agreement chance alone would give?",
+  "strong": [
+   "With two equally common classes, chance alone gives 50%. Use Cohen's kappa.",
+   "Read the cases they disagree on: often the instructions are unclear, not the people.",
+   "Improve the guideline with examples, and measure again on new tickets.",
+   "Some tickets really have two right answers: allow that.",
+   "No model can be judged more precisely than the labels."
+  ],
+  "weak": "\"70% is most of them, so it is fine.\" For a class that covers 70% of the tickets, always saying the same gives 70%, too.",
+  "follow": "What do you do with the cases that stay unclear?"
+ }
+]

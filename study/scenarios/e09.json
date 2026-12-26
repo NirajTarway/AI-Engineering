@@ -1,0 +1,86 @@
+[
+ {
+  "lesson": "E09-01",
+  "question": "Your notebook works. What is missing before it can run as a service?",
+  "tests": "Do you know the way from code to operation?",
+  "strong": [
+   "Settings and keys from outside, and a stop at the start if one is missing.",
+   "A health and a readiness answer, which are two different questions.",
+   "Logs without secrets, with an id per request.",
+   "A clean stop: finish the running requests.",
+   "Pinned packages and a container that does not run as administrator."
+  ],
+  "weak": "\"I put it on a server and start it.\" And who starts it again at three in the morning?",
+  "follow": "What is the difference between \"alive\" and \"ready\"?"
+ },
+ {
+  "lesson": "E09-02",
+  "question": "How do you release a new prompt and a new model without risking all customers?",
+  "tests": "Do you know staged releases and a way back?",
+  "strong": [
+   "Not both at once: you would not know which one caused what.",
+   "Shadow first: the new version answers, but nobody sees it.",
+   "Then a small share of users, fixed per user, with limits set in advance.",
+   "Compare quality, cost and complaints with the old version at the same time.",
+   "Rolling back is one switch, and has been practised."
+  ],
+  "weak": "\"We test well and release on Friday evening when it is quiet.\" Quiet also means that nobody notices.",
+  "follow": "After one day the numbers are slightly worse, but not clearly. What do you do?"
+ },
+ {
+  "lesson": "E09-03",
+  "question": "A newsletter sends ten times the usual traffic to your assistant. What should happen?",
+  "tests": "Do you plan for overload rather than only for size?",
+  "strong": [
+   "Limits per user, and a total limit that protects the system.",
+   "A short queue; above it a quick and honest \"try again later\".",
+   "Important requests first.",
+   "Simpler answers under pressure: a smaller model, cached answers.",
+   "Clients must not all retry at the same moment."
+  ],
+  "weak": "\"It scales automatically.\" The provider's rate limit and your budget do not.",
+  "follow": "Why is a long queue worse than a refusal?"
+ },
+ {
+  "lesson": "E09-04",
+  "question": "Define when this assistant wakes somebody at night.",
+  "tests": "Do you know service goals and error budgets?",
+  "strong": [
+   "Start with what users need: for example 99% of requests answered within 5 seconds, over 30 days.",
+   "The rest is the error budget; the alarm follows how fast it is being used up.",
+   "Fast burning wakes a person, slow burning makes a ticket.",
+   "Every alarm says what to do first.",
+   "If nobody had to act, change or delete the alarm."
+  ],
+  "weak": "\"An alarm on every error, to be safe.\" After a week everybody has muted it.",
+  "follow": "The budget is used up on the tenth of the month. What changes?"
+ },
+ {
+  "lesson": "E09-05",
+  "question": "Management wants an AI that repairs incidents on its own. How far would you go?",
+  "tests": "Do you give power in steps, with evidence?",
+  "strong": [
+   "First it reads and summarises: logs, changes, similar cases.",
+   "Then it suggests, and a person does it. Count how often the suggestion was right.",
+   "Only for harmless, reversible, well-known actions may it act, with limits.",
+   "Log lines are outside text: they can carry instructions.",
+   "A switch that stops it, and a record of everything it did."
+  ],
+  "weak": "\"It has the same rights as our engineers.\" It has none of their fear.",
+  "follow": "Which action would you never hand over?"
+ },
+ {
+  "lesson": "E09-06",
+  "question": "Your provider announces that your model will be switched off in three months. What is your plan?",
+  "tests": "Do you treat change as normal?",
+  "strong": [
+   "Where is it used? A list of all features, prompts and test sets.",
+   "Run the test sets with two or three candidates, also for cost and speed.",
+   "Adapt prompts for each model; do not expect the old ones to fit.",
+   "Release in stages, with the old one as the way back while it still exists.",
+   "Embedding model? Then the whole index must be built again."
+  ],
+  "weak": "\"We exchange the name in the settings.\" It may run without an error, and answer differently.",
+  "follow": "What could you have prepared a year ago?"
+ }
+]

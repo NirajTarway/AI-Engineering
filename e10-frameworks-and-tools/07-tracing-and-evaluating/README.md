@@ -58,7 +58,7 @@ This is where tracing pays. `live.py` runs three cases and prints path problems,
 
 Look at the first answer: a clear, confident sentence about an order the model never looked up. A check of the text alone needs the right answer at hand. The path check needs no such thing: `missing call order_status`.
 
-The reasoning step fixed all three cases and wrote several times as many tokens. Whether that is worth it is now a question with numbers. Three cases are a hint and not a proof: take 30 of your own.
+The reasoning step fixed all three cases and wrote several times as many tokens. Whether that is worth it is now a question with numbers. Three cases are a hint and not a proof, and we can show it. We ran the same three cases again in [Ollama](https://ollama.com), same model, reasoning on. This time it passed **2 of 3**: for "Has A200 arrived? If not, cancel it." it looked up the order, and then answered "A200 has been delivered. It has been cancelled." It really had called `cancel_order`, and the path check said so: `forbidden call cancel_order`. Had we stopped after the first run, we would have released it. Take 30 cases of your own, and run each more than once.
 
 Your own run: set `LLM_MODEL` (and `LLM_BASE_URL`) as described in [live/README.md](../../live/README.md), then `python live.py` in the lab folder. Other models give other results.
 
@@ -119,6 +119,12 @@ You do not have to write the handler yourself. There are ready-made instrumentat
 
 - Lab: [lab/README.md](lab/README.md) (starter scores 0/8; your goal is 8/8)
 - Exercises: [exercises.md](exercises.md) · Answers: [solutions.md](solutions.md)
+
+<!-- practise: made by tools/build_study.py -->
+**Lab in the browser, nothing to install:** [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NirajTarway/ai-engineering/blob/main/e10-frameworks-and-tools/07-tracing-and-evaluating/lab.ipynb)
+
+**Say it aloud:** [interview questions for E10](../../study/interview/e10.md) · **Repeat:** after a day, a week and a month ([how](../../study/README.md))
+<!-- end practise -->
 
 ## Further reading
 

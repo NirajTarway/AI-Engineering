@@ -1,0 +1,86 @@
+[
+ {
+  "lesson": "E05-01",
+  "question": "Your support bot must know prices that change every week, and must always answer in a fixed format. Prompt, RAG or fine-tuning?",
+  "tests": "Do you separate knowledge from behaviour?",
+  "strong": [
+   "Changing facts belong in retrieval or in a database call.",
+   "A format is behaviour: first the prompt with a schema, and output checks.",
+   "Fine-tuning only if the format still fails too often, or a small fast model must learn it.",
+   "Prices should be looked up, not remembered.",
+   "Decide with a test set, in this order: prompt, retrieval, fine-tuning."
+  ],
+  "weak": "\"Fine-tune on all price lists.\" Next week the model is wrong, and sounds just as sure.",
+  "follow": "What would a good reason for fine-tuning look like here?"
+ },
+ {
+  "lesson": "E05-01",
+  "question": "How would you convince somebody that a prompt is enough, and fine-tuning is not needed yet?",
+  "tests": "Can you lead a decision with evidence?",
+  "strong": [
+   "Agree on the target and on the test set first.",
+   "Spend a day on the prompt: clear task, hard examples, output checks.",
+   "Show the result, the remaining errors, and what kind they are.",
+   "Missing knowledge points to retrieval; wrong style in spite of good examples points to fine-tuning.",
+   "Write down at which number you would change your mind."
+  ],
+  "weak": "\"Fine-tuning is out of fashion.\" A fashion is no evidence in either direction.",
+  "follow": "And if they still want it?"
+ },
+ {
+  "lesson": "E05-02",
+  "question": "The team says fine-tuning is cheap: \"a few hours on one graphics card\". What is missing from this calculation?",
+  "tests": "Do you count the whole life of a model?",
+  "strong": [
+   "The data: collecting, cleaning, checking labels.",
+   "Several runs, not one, and the evaluation of each.",
+   "Hosting, even when nobody uses it.",
+   "Training again when the base model, the topics or the rules change.",
+   "Compare with the saving per request: from which volume does it pay?"
+  ],
+  "weak": "\"The training costs almost nothing, so we should do it.\" Training is usually the smallest part.",
+  "follow": "The base model is replaced next year. What happens to your work?"
+ },
+ {
+  "lesson": "E05-03",
+  "question": "You get 5,000 old support chats as training data. What do you do before training?",
+  "tests": "Do you respect data quality, leaks and privacy?",
+  "strong": [
+   "Remove personal data, and check that you may use the chats at all.",
+   "Remove copies and near copies, then split by customer or conversation, never by line.",
+   "Throw out bad answers: the model learns those, too.",
+   "Look at how the topics are spread.",
+   "Check a sample by hand, in exactly the text that the model will see."
+  ],
+  "weak": "\"Load them all, more data is better.\" The model learns the worst agent's habits as eagerly as the best one's.",
+  "follow": "How do you find out that test cases leaked into training?"
+ },
+ {
+  "lesson": "E05-03",
+  "question": "A fine-tuned model never stops talking after its answer. The loss looked fine. What do you suspect?",
+  "tests": "Do you know the silent errors of training data?",
+  "strong": [
+   "The end token was missing from the training examples, or was not learned.",
+   "The chat template in use differs from the one in training.",
+   "The prompt was not masked, so the model learned to write questions, too.",
+   "Print one example as tokens, with its labels.",
+   "Test generation after a short run, before the long one."
+  ],
+  "weak": "\"Train longer.\" It would learn the same mistake better.",
+  "follow": "Why did the loss not show it?"
+ },
+ {
+  "lesson": "E05-04",
+  "question": "The fine-tuned model is 9 points better on your task. Is it ready?",
+  "tests": "Do you look for what got worse?",
+  "strong": [
+   "Better than what? Compare with a good prompt, not with a lazy one.",
+   "Was the test set really separate?",
+   "Test other skills and refusals: did it forget something?",
+   "Look at the slices: who loses?",
+   "Speed and cost at real load, and a plan for the way back."
+  ],
+  "weak": "\"Yes, nine points are a lot.\" On which cases, against what, and at what price?",
+  "follow": "It is better in English and worse in Spanish. What do you do?"
+ }
+]

@@ -1,0 +1,86 @@
+[
+ {
+  "lesson": "E10-01",
+  "question": "Which vector database would you choose for 50,000 documents?",
+  "tests": "Do you choose by need, or by name?",
+  "strong": [
+   "Ask first: which database do you run already? An extension may be enough.",
+   "50,000 is small: nearly every option is fast enough.",
+   "What decides: filters by rights, updates and deletes, backup, who operates it.",
+   "Store the text's hash and the embedding model's name with each vector.",
+   "Test with your own questions; the embedding model matters more than the database."
+  ],
+  "weak": "\"The one with the best benchmark.\" Benchmarks run with millions of vectors, and without your access rules.",
+  "follow": "You change the embedding model. What must happen?"
+ },
+ {
+  "lesson": "E10-02",
+  "question": "You use LangChain, and a customer got an invented source. How do you find out what happened?",
+  "tests": "Do you look behind the framework?",
+  "strong": [
+   "Look at the exact messages sent to the model, not at your code.",
+   "Compare the cited source with the ids that you really sent, in code, for every answer.",
+   "A typed output guarantees the form, never the truth.",
+   "Was anything found at all? Without a passage do not call the model.",
+   "Add a test with this question."
+  ],
+  "weak": "\"LangChain has a bug.\" Perhaps, but first show the message that proves it.",
+  "follow": "What does the framework do for you here that you would otherwise write yourself?"
+ },
+ {
+  "lesson": "E10-03",
+  "question": "Your agent can issue refunds. How do you make sure that nobody gets another customer's money?",
+  "tests": "Do you keep rights out of the model's hands?",
+  "strong": [
+   "The customer's id comes from the login and is passed at run time; the model never sees it as an argument.",
+   "The tool itself checks that the order belongs to this customer.",
+   "A limit per amount; above it the run stops for a person.",
+   "Limits on calls per run.",
+   "A test in which the \"customer\" asks for a stranger's order."
+  ],
+  "weak": "\"The system prompt forbids it.\" The prompt is read by the part that you do not trust.",
+  "follow": "What does the approving person need to see?"
+ },
+ {
+  "lesson": "E10-04",
+  "question": "When would you use LangGraph, and when a plain Python function?",
+  "tests": "Do you know what a workflow runtime is for?",
+  "strong": [
+   "A plain function when the steps run through in one go.",
+   "A graph when a run waits for people, survives restarts, or loops with a limit.",
+   "The state is saved after each step, so it can go on elsewhere.",
+   "A trap: after a pause the node starts again from its first line, so side effects belong after the pause and must be safe to repeat.",
+   "The price: more concepts, more packages, upgrades."
+  ],
+  "weak": "\"Always LangGraph, it is the standard.\" Then a three-line job has a database.",
+  "follow": "A mail was sent twice. Where do you look?"
+ },
+ {
+  "lesson": "E10-07",
+  "question": "Your agent gives the right answer, but takes nine model calls for it. How would you have noticed, and what do you do?",
+  "tests": "Do you evaluate the path as well as the answer?",
+  "strong": [
+   "Traces with one span per model and tool call, with times and tokens.",
+   "A check of the path: which tools, how often, any repeats?",
+   "A limit on calls, and a test that fails above it.",
+   "Look at the first wrong turn: often an unclear tool description or a poor error message.",
+   "Compare before and after on the same cases."
+  ],
+  "weak": "\"The answer is right, so it is fine.\" It costs nine times as much, and it was luck.",
+  "follow": "What must not be in the traces?"
+ },
+ {
+  "lesson": "E10-09",
+  "question": "Which agent framework would you choose for a new product, and why?",
+  "tests": "Can you decide with evidence, and keep a way out?",
+  "strong": [
+   "What does the product need: many providers, approvals, long runs, or just one loop with two tools?",
+   "Build the smallest version that fits, and compare it with a plain one using the same tests.",
+   "Keep prompts, tools and tests free of the framework.",
+   "Pin the versions, and test the upgrades.",
+   "Write down what would make you change."
+  ],
+  "weak": "\"The one with the most stars.\" Stars do not tell you who repairs your product after version 2.",
+  "follow": "You get the same wrong answers with all frameworks. What do you do?"
+ }
+]

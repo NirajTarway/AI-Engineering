@@ -109,6 +109,12 @@ Temperature 0 is usually implemented as 'always pick the top token' (greedy), bu
 - Lab: [lab/README.md](lab/README.md) (starter scores 0/7; your goal is 7/7)
 - Exercises: [exercises.md](exercises.md) · Answers: [solutions.md](solutions.md)
 
+<!-- practise: made by tools/build_study.py -->
+**Lab in the browser, nothing to install:** [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NirajTarway/ai-engineering/blob/main/e01-foundations/02-foundation-models-for-builders/lab.ipynb)
+
+**Say it aloud:** [interview questions for E01](../../study/interview/e01.md) · **Repeat:** after a day, a week and a month ([how](../../study/README.md))
+<!-- end practise -->
+
 ## Further reading
 
 Checked on 2026-12-25 (links opened and returned a page; contents not re-read in full).

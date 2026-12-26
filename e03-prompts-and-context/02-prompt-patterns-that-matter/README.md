@@ -112,6 +112,12 @@ Reasoning prompts (asking the model to think step by step) can improve accuracy 
 - Lab: [lab/README.md](lab/README.md) (starter scores 0/8; your goal is 8/8)
 - Exercises: [exercises.md](exercises.md) · Answers: [solutions.md](solutions.md)
 
+<!-- practise: made by tools/build_study.py -->
+**Lab in the browser, nothing to install:** [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NirajTarway/ai-engineering/blob/main/e03-prompts-and-context/02-prompt-patterns-that-matter/lab.ipynb)
+
+**Say it aloud:** [interview questions for E03](../../study/interview/e03.md) · **Repeat:** after a day, a week and a month ([how](../../study/README.md))
+<!-- end practise -->
+
 ## Further reading
 
 Checked on 2026-12-25 (links opened and returned a page; contents not re-read in full).

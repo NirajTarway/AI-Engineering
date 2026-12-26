@@ -1,0 +1,86 @@
+[
+ {
+  "lesson": "E08-01",
+  "question": "Five teams each call model providers in their own way. What would a shared gateway give you, and what would it cost?",
+  "tests": "Do you see a gateway's use and its danger?",
+  "strong": [
+   "One place for keys, limits, logs, fallbacks and cost per team.",
+   "A provider can be exchanged without touching five products.",
+   "The price: one more piece that everything depends on, and that must not fall over.",
+   "Keep it thin: no product logic in it.",
+   "Start with the two teams that need it most."
+  ],
+  "weak": "\"Everybody should use the same framework instead.\" A framework in five products is five places to upgrade.",
+  "follow": "The gateway is down. What do the products do?"
+ },
+ {
+  "lesson": "E08-01",
+  "question": "Your main model provider has an outage. Walk me through what your product does.",
+  "tests": "Did you plan for failure before it came?",
+  "strong": [
+   "Timeouts and a breaker: after several failures stop asking for a while.",
+   "Fall back to a second model that you have tested with your prompts.",
+   "If that fails, too: cached answers, a search page, a person.",
+   "Tell the user plainly what does not work.",
+   "Practise it, for example with the provider blocked in a test system."
+  ],
+  "weak": "\"We switch to the other provider.\" With prompts nobody has ever tested there?",
+  "follow": "How do you know that the second model is good enough today?"
+ },
+ {
+  "lesson": "E08-02",
+  "question": "A customer complains about an answer from last Tuesday. What must you have recorded to explain it?",
+  "tests": "Do you know what a useful trace contains, and what it must not contain?",
+  "strong": [
+   "An id that connects the answer with all its steps.",
+   "Versions of model, prompt and documents, the passages used, the tool calls, times and tokens.",
+   "The outcome: answered, abstained, handed over.",
+   "Personal data only if needed, masked, with an end date.",
+   "A test: pick one answer every month and try to explain it."
+  ],
+  "weak": "\"We log everything, always.\" It is expensive, and one day it is a data leak.",
+  "follow": "How long do you keep it, and who may read it?"
+ },
+ {
+  "lesson": "E08-02",
+  "question": "Design the alarm for an AI assistant. It is up, fast, and gives bad answers. How would you notice?",
+  "tests": "Do you watch quality, and not only the servers?",
+  "strong": [
+   "Rates that move with quality: abstained, no source, handed to a person, asked again.",
+   "A small daily sample, judged by a checked judge or a person.",
+   "A fixed set of test questions against the live system.",
+   "Compare by slice and with last week.",
+   "Few alarms, each with a first step to take."
+  ],
+  "weak": "\"Users will tell us.\" Most of them simply leave.",
+  "follow": "The abstention rate doubles overnight. What do you check first?"
+ },
+ {
+  "lesson": "E08-03",
+  "question": "Only 1% of users press thumbs up or down. Can you use this feedback?",
+  "tests": "Do you see bias, and other signals?",
+  "strong": [
+   "Those who press are not typical: very happy or very angry.",
+   "Good for finding failures, bad as a score of overall quality.",
+   "Other signals: asked again, copied the answer, edited it, called support.",
+   "Look at a random sample as well, labelled by people.",
+   "Turn confirmed failures into test cases."
+  ],
+  "weak": "\"80% thumbs up means 80% quality.\" It means 80% of the few who pressed.",
+  "follow": "How could a change raise the thumbs and make the product worse?"
+ },
+ {
+  "lesson": "E08-04",
+  "question": "You have a list of 40 ideas to improve the assistant. How do you choose the next one?",
+  "tests": "Do you work from failures, in small provable steps?",
+  "strong": [
+   "Count the failures by type and by harm; begin at the top.",
+   "One change at a time, with a prediction: which cases should improve?",
+   "Measure on the test set, then on a small share of real users.",
+   "Keep or drop it, and write down which.",
+   "Leave out changes that you cannot measure."
+  ],
+  "weak": "\"The newest model first, that improves everything.\" It also changes everything, and you will not know why.",
+  "follow": "Three experiments in a row change nothing. What do you conclude?"
+ }
+]

@@ -54,9 +54,27 @@ By default the labs use the reference solutions. To run **your own** lab files, 
 - Never write a key in a file in this folder, and never paste one into a prompt or an issue.
 - The texts in these labs are made up. If you replace them with real ones, a hosted service receives them.
 
+## What one small model did
+
+**Make your own prediction first**, then open this. The model is `qwen2.5:1.5b` in Ollama, on 2026-12-26, run once per lab.
+
+<details>
+<summary>Results of the four labs</summary>
+
+| Lab | Result | What we learn from it |
+|---|---|---|
+| 1 flaky | pass rate 0.67 at temperature 0 **and** at 1.0. Four questions 4 of 4, two questions 0 of 4 (counting a letter, spelling backwards) | It was not flaky, it was steadily wrong at two things. More attempts do not help there |
+| 2 judge | **12 of 12 verdicts unusable.** It answered "Answer A is better. ..." instead of the form we asked for | Before you ask if a judge is fair, check that you can read its verdict |
+| 3 RAG | golden set 7 of 8; customers' own words **0 of 4**, each time "I don't know"; valid citations in 0 of 6 answers | The golden set used the words of the documents. Customers do not |
+| 4 agent | `17*23` solved after one malformed call; both price questions failed. For three lamps it named a tool that does not exist and then answered "9" | The limits held, and the final answer was still an invention |
+
+Lab 3 is the one to remember: 7 of 8 looks like a product, until the customers arrive.
+
+</details>
+
 ## Honest limits
 
-- The author tested these scripts against a **stand-in server** (`python live/test_live.py`, no network needed), **not against a real model**. The plumbing works; what your model will answer is unknown.
+- The scripts are tested against a stand-in server on every push (`python live/test_live.py`, no network needed), and once a week against one small real model. What *your* model will answer is unknown.
 - The questions and labels are few and written by the author. They show a method. They do not rank models.
 
 ## If it does not work

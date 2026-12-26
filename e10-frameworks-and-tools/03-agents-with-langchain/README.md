@@ -52,6 +52,8 @@ How many model calls one question causes, and what they contain. A question with
 
 Read the table twice. The model made mistakes in at least three of six cases, and not one of them cost money or showed a stranger's order. That is what the code around the model is for. The first row is the most common failure of small models, and the hardest to see, because the answer sounds fine. E10-07 shows how to catch it.
 
+We repeated the six messages with the model's reasoning step switched on (in Ollama). It looked up A100 and gave its status, and added up both orders correctly (130). For "refund 500" it asked for the 500 again, the shop refused, and it then asked for 90. That request waited for a person too, and nothing was paid. A better model needs the guard less often. It still needs it.
+
 Your own run: set `LLM_MODEL` (and `LLM_BASE_URL`) as described in [live/README.md](../../live/README.md), then `python live.py` in the lab folder. Other models give other results.
 
 ## In practice: the agent that refunded a stranger
@@ -104,6 +106,12 @@ The approval step can offer more than yes and no: `edit` lets the person change 
 
 - Lab: [lab/README.md](lab/README.md) (starter scores 0/8; your goal is 8/8)
 - Exercises: [exercises.md](exercises.md) · Answers: [solutions.md](solutions.md)
+
+<!-- practise: made by tools/build_study.py -->
+**Lab in the browser, nothing to install:** [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NirajTarway/ai-engineering/blob/main/e10-frameworks-and-tools/03-agents-with-langchain/lab.ipynb)
+
+**Say it aloud:** [interview questions for E10](../../study/interview/e10.md) · **Repeat:** after a day, a week and a month ([how](../../study/README.md))
+<!-- end practise -->
 
 ## Further reading
 

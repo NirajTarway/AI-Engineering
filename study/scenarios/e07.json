@@ -1,0 +1,86 @@
+[
+ {
+  "lesson": "E07-01",
+  "question": "Users say the assistant is slow. Your dashboard shows an average of 1.8 seconds. Who is right?",
+  "tests": "Do you know percentiles, and which time users feel?",
+  "strong": [
+   "Both: an average hides the slow requests. Look at p95 and p99.",
+   "With streaming, the time to the first token is what users feel.",
+   "Split the time: search, waiting in line, reading the prompt, writing the answer.",
+   "Measure at the user's side as well, not only in the server.",
+   "Look at the slowest requests: are they long, or at busy hours?"
+  ],
+  "weak": "\"1.8 seconds is fine, they are impatient.\" You have measured the wrong thing with great care.",
+  "follow": "Which part would you work on first if the answers are long?"
+ },
+ {
+  "lesson": "E07-01",
+  "question": "How do you test whether your service can handle the launch day?",
+  "tests": "Can you plan a realistic load test?",
+  "strong": [
+   "Estimate requests per second at the peak, not per day.",
+   "Use real lengths of questions and answers; short test prompts give wrong results.",
+   "Raise the load step by step until p95 passes your limit: that is your capacity.",
+   "Decide what happens above it: queue, refuse, simpler answer.",
+   "Check the provider's rate limits and your spending limit."
+  ],
+  "weak": "\"I send 1,000 requests and see whether it breaks.\" At what rate, of what length, and what counts as broken?",
+  "follow": "The test shows half the capacity you need, three days before launch. What now?"
+ },
+ {
+  "lesson": "E07-02",
+  "question": "You run your own model. More users arrive, and it gets slow, while the graphics card looks only half busy. What do you try?",
+  "tests": "Do you know batching and its price?",
+  "strong": [
+   "Are requests handled one by one? Batching uses the card better.",
+   "Continuous batching lets new requests join a running batch.",
+   "There is a price: a very large batch slows each single answer.",
+   "Check memory: long contexts fill it before the calculation is the limit.",
+   "Then a smaller or quantised model, tested for quality."
+  ],
+  "weak": "\"Buy a second card.\" Perhaps, but the first one is waiting most of the time.",
+  "follow": "How do you find the best batch size for a target of 2 seconds?"
+ },
+ {
+  "lesson": "E07-02",
+  "question": "Would you use a quantised model in production?",
+  "tests": "Can you weigh quality against memory and speed?",
+  "strong": [
+   "Fewer bits per weight: less memory, often faster, a small loss of quality.",
+   "The loss depends on the task, so measure it on yours.",
+   "8 bits usually costs little; 4 bits needs a careful look, especially for small models.",
+   "It may allow a larger model on the same card, which can be better overall.",
+   "Keep the original for comparison."
+  ],
+  "weak": "\"No, it makes models stupid\" or \"Yes, there is no difference.\" Neither has measured.",
+  "follow": "Which of your test slices would you look at first?"
+ },
+ {
+  "lesson": "E07-03",
+  "question": "Somebody caches answers to save money. A week later a customer sees another customer's data. What was wrong, and how do you cache safely?",
+  "tests": "Do you think about keys, rights and age?",
+  "strong": [
+   "The key lacked who is asking. Personal answers are cached per person, or not at all.",
+   "The key also needs the versions of model, prompt and documents.",
+   "An expiry time, and deletion when a source changes.",
+   "\"Similar question\" caches need a strict limit: \"cancel\" and \"do not cancel\" are similar.",
+   "Test with two users who ask the same question."
+  ],
+  "weak": "\"Caching is too dangerous for AI.\" For public, repeated questions it saves a lot, quite safely.",
+  "follow": "Which questions would you never answer from a cache?"
+ },
+ {
+  "lesson": "E07-04",
+  "question": "Costs must fall by half without customers noticing. What is your plan?",
+  "tests": "Do you find out where the money goes, and protect quality?",
+  "strong": [
+   "Break the bill down: by feature, by input and output tokens, by the largest requests.",
+   "Shorten what is sent each time: old history, unused instructions, too many passages.",
+   "Cache repeated questions and repeated prompt beginnings.",
+   "Send easy requests to a smaller model, with a check and a way up.",
+   "Run the test set after every step; stop where quality falls."
+  ],
+  "weak": "\"Switch everything to the cheapest model.\" Then you find out from the customers what it could not do.",
+  "follow": "How does the router know which requests are easy?"
+ }
+]

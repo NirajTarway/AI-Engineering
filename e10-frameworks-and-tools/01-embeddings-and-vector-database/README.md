@@ -107,6 +107,12 @@ Recall of an approximate index can be measured: for a sample of questions, compa
 - Lab: [lab/README.md](lab/README.md) (starter scores 0/8; your goal is 8/8)
 - Exercises: [exercises.md](exercises.md) · Answers: [solutions.md](solutions.md)
 
+<!-- practise: made by tools/build_study.py -->
+**Lab in the browser, nothing to install:** [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NirajTarway/ai-engineering/blob/main/e10-frameworks-and-tools/01-embeddings-and-vector-database/lab.ipynb)
+
+**Say it aloud:** [interview questions for E10](../../study/interview/e10.md) · **Repeat:** after a day, a week and a month ([how](../../study/README.md))
+<!-- end practise -->
+
 ## Further reading
 
 Checked on 2026-12-26 (links opened and returned a page). Frameworks change quickly: the pages may describe a newer version than this lab's `requirements.txt`.

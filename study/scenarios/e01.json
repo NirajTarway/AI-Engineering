@@ -1,0 +1,86 @@
+[
+ {
+  "lesson": "E01-01",
+  "question": "Your manager wants to replace a working rule-based email sorter with an LLM. How do you decide?",
+  "tests": "Do you start from the product and a baseline, or from the technology?",
+  "strong": [
+   "Measure the rules first, on a labelled test set: that is the baseline.",
+   "Agree before testing how much better the model must be to pay for its cost, delay and upkeep.",
+   "Test every candidate on the same cases, also a cheap classic classifier.",
+   "Look at which emails each one gets wrong, not only at the total.",
+   "A mix is allowed: rules for the clear cases, the model for the rest."
+  ],
+  "weak": "\"LLMs understand language better, so it will be better.\" There is no number in it, and nobody has agreed what better means.",
+  "follow": "The model wins by one point. What do you do?"
+ },
+ {
+  "lesson": "E01-02",
+  "question": "Your feature works in tests, but long customer histories give cut-off or strange answers. What do you check?",
+  "tests": "Do you know how tokens, the context window and the output limit act together?",
+  "strong": [
+   "Count the tokens of prompt plus history, for the failing requests.",
+   "The context window holds the input and the answer: a full prompt leaves no room.",
+   "Read the finish reason: \"length\" means that the answer was cut.",
+   "Set a budget per part (instructions, history, answer) and shorten the history on purpose, not by accident.",
+   "Add a long case to the test set."
+  ],
+  "weak": "\"Take a model with a larger window.\" It may help, but costs more, and you still do not know what is filling the prompt.",
+  "follow": "How would you shorten the history without losing an order number?"
+ },
+ {
+  "lesson": "E01-02",
+  "question": "A colleague sets the temperature to 0 and says the system is now deterministic and correct. Is it?",
+  "tests": "Do you know what sampling settings do, and what they cannot do?",
+  "strong": [
+   "Temperature changes how the next token is picked from the probabilities. It adds no knowledge.",
+   "At 0 a wrong answer is simply wrong in the same way each time.",
+   "Hosted models can still vary a little at 0.",
+   "Correctness comes from context, checks and evaluation.",
+   "Low values suit extraction and formats; higher ones suit variety."
+  ],
+  "weak": "\"Yes, 0 means no randomness, so no errors.\" It mixes up steady and right.",
+  "follow": "How would you measure how steady the answers really are?"
+ },
+ {
+  "lesson": "E01-03",
+  "question": "Write the success criteria for an assistant that answers questions about employment contracts.",
+  "tests": "Can you turn a wish into metrics with limits, and plan for failure?",
+  "strong": [
+   "Name the user, the job, and what happens today without the assistant.",
+   "Two to four metrics with a threshold each, for example correct with source, abstains when unsure, time to answer.",
+   "A failure budget: which mistake is tolerable, and which never.",
+   "A fallback: a person, a search page.",
+   "Only metrics that you can measure on real examples count."
+  ],
+  "weak": "\"It should be accurate and helpful.\" Nobody can fail this, so nobody can pass it.",
+  "follow": "Legal asks for 100% correct answers. What do you say?"
+ },
+ {
+  "lesson": "E01-03",
+  "question": "A founder asks: train our own model, buy an API, or skip AI for this feature? Walk me through it.",
+  "tests": "Can you argue with constraints rather than fashion?",
+  "strong": [
+   "Start with the need: what does a wrong answer cost, and how many requests are there?",
+   "Buying is the usual start: fast, and easy to throw away.",
+   "Reasons for running a model yourself: private data that may not leave, large steady volume, special needs.",
+   "Skip it if a form, a rule or a search solves the problem.",
+   "Write down what would change the decision."
+  ],
+  "weak": "\"Our own model, then we are independent.\" It hides the people, the data and the years of upkeep.",
+  "follow": "After a year the API costs three times as much. Which of your reasons change?"
+ },
+ {
+  "lesson": "E01-04",
+  "question": "Your service calls a model API. Sometimes it times out, sometimes the JSON is broken. Design the calling code.",
+  "tests": "Do you treat different errors differently, and put a limit on everything?",
+  "strong": [
+   "Retry only errors that can pass (timeouts, rate limits, server errors), with growing pauses and a maximum.",
+   "Do not retry a bad request: it fails again and costs again.",
+   "Check the output against a schema, repair at most once, then use a fallback.",
+   "Every call has a timeout, and the whole request has one, too.",
+   "Pass the model and the sleep function in, so that tests need neither network nor waiting."
+  ],
+  "weak": "\"I wrap it in a loop that tries until it works.\" During an outage this multiplies the load and the bill.",
+  "follow": "The provider is down for ten minutes. What does your user see?"
+ }
+]

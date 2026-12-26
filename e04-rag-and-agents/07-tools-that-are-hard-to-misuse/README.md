@@ -116,6 +116,12 @@ The lab stores results in memory. A real system stores the key in the same datab
 - Lab: [lab/README.md](lab/README.md) (starter scores 0/8; your goal is 8/8)
 - Exercises: [exercises.md](exercises.md) · Answers: [solutions.md](solutions.md)
 
+<!-- practise: made by tools/build_study.py -->
+**Lab in the browser, nothing to install:** [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NirajTarway/ai-engineering/blob/main/e04-rag-and-agents/07-tools-that-are-hard-to-misuse/lab.ipynb)
+
+**Say it aloud:** [interview questions for E04](../../study/interview/e04.md) · **Repeat:** after a day, a week and a month ([how](../../study/README.md))
+<!-- end practise -->
+
 ## Further reading
 
 Checked on 2026-12-25 (the first and third were read in part; the second was opened only).

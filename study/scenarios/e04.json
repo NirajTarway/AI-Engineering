@@ -1,0 +1,86 @@
+[
+ {
+  "lesson": "E04-01",
+  "question": "Customers ask for \"error E-4012\" and your vector search finds everything about errors except this one. Why, and what do you change?",
+  "tests": "Do you know where vector and keyword search fail?",
+  "strong": [
+   "Embeddings capture the subject, not exact codes or names.",
+   "Keyword search finds exact strings, and misses other wording.",
+   "Combine both and merge the rankings.",
+   "Check the chunks: is the code still beside its explanation?",
+   "Prove it with a set of questions with codes and without."
+  ],
+  "weak": "\"Take a better embedding model.\" It may still see all error codes as nearly the same thing.",
+  "follow": "How do you merge two lists whose scores are not comparable?"
+ },
+ {
+  "lesson": "E04-02",
+  "question": "The RAG bot gives wrong answers. How do you find out whether search or the model is to blame?",
+  "tests": "Do you test the parts separately?",
+  "strong": [
+   "For each question, write down which passage holds the answer.",
+   "Measure whether this passage is among the first k (recall at k).",
+   "If it is missing, the model had no chance: repair the search.",
+   "If it is there, give the model only the right passage: is it still wrong? Then it is the prompt or the model.",
+   "Repeat for a list of real failures and count."
+  ],
+  "weak": "\"I try another model.\" If the passage was never found, the best model can only guess.",
+  "follow": "Recall at 10 is 95%, at 3 it is 60%. What do you try?"
+ },
+ {
+  "lesson": "E04-03",
+  "question": "Your RAG bot promised a customer a refund that your policy does not allow. What do you check, and what do you change?",
+  "tests": "Can you trace a wrong answer back, and prevent the next one?",
+  "strong": [
+   "Look at the trace: question, passages, prompt, answer.",
+   "Was there an old version of the policy among the passages? Filter by validity.",
+   "Did it cite a source, and was this source really sent? Check it in code.",
+   "If the evidence is weak, it must say so and hand over.",
+   "Put this case into the test set, and look for others like it in the logs."
+  ],
+  "weak": "\"I add 'never promise refunds' to the prompt.\" It repairs one sentence, and the old document stays.",
+  "follow": "Which answers would you never let the bot give without a person?"
+ },
+ {
+  "lesson": "E04-04",
+  "question": "Somebody proposes an agent that plans its own steps for processing expense reports. What do you ask?",
+  "tests": "Do you choose the simplest design that works?",
+  "strong": [
+   "Are the steps always the same? Then a fixed workflow is cheaper and easier to test.",
+   "Where does the path really depend on the content? Only there does a model decide.",
+   "Which actions cannot be undone? They need a limit or a person.",
+   "What are the limits for steps, time and money?",
+   "How will we test it: the result, and the path to it?"
+  ],
+  "weak": "\"Agents are more flexible, so they are the safer choice for the future.\" Flexible also means more ways to fail.",
+  "follow": "What would make you change from a workflow to an agent later?"
+ },
+ {
+  "lesson": "E04-05",
+  "question": "An agent worked in the demo. Its bill for the first night was fifty times the plan. What went wrong, and what was missing?",
+  "tests": "Do you put limits outside the model?",
+  "strong": [
+   "Read the traces: most likely a loop, with the same tool and the same arguments again and again.",
+   "Limits in code: steps, tokens, time, money per task and per day.",
+   "Detect repetition and stop with a clear message.",
+   "An alarm on spending, not only a monthly bill.",
+   "Rare loops need many test runs: 20 good ones prove little."
+  ],
+  "weak": "\"I tell the agent to be efficient.\" The limit must hold when the agent does not.",
+  "follow": "A failure appears in 1 of 100 runs. How many runs do you need to see it?"
+ },
+ {
+  "lesson": "E04-07",
+  "question": "Your agent uses the wrong tool, or fills in wrong arguments. The model is good. What do you look at?",
+  "tests": "Do you design tools for the reader, which is a model?",
+  "strong": [
+   "Names and descriptions: could a new colleague choose correctly from them alone?",
+   "Fewer tools, with clear borders between them.",
+   "Arguments that cannot be wrong: fixed choices instead of free text, units in the name.",
+   "Error messages that say what to do next.",
+   "The customer's identity comes from the session, never from the model."
+  ],
+  "weak": "\"The model needs fine-tuning on our tools.\" Better descriptions are cheaper and often enough.",
+  "follow": "How do you make a retried \"create order\" call harmless?"
+ }
+]

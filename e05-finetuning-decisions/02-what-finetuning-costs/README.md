@@ -136,6 +136,12 @@ Quantised adapters (QLoRA-style) keep the base weights in 4-bit and train adapte
 - Lab: [lab/README.md](lab/README.md) (starter scores 0/8; your goal is 8/8)
 - Exercises: [exercises.md](exercises.md) · Answers: [solutions.md](solutions.md)
 
+<!-- practise: made by tools/build_study.py -->
+**Lab in the browser, nothing to install:** [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NirajTarway/ai-engineering/blob/main/e05-finetuning-decisions/02-what-finetuning-costs/lab.ipynb)
+
+**Say it aloud:** [interview questions for E05](../../study/interview/e05.md) · **Repeat:** after a day, a week and a month ([how](../../study/README.md))
+<!-- end practise -->
+
 ## Further reading
 
 Checked on 2026-12-25 (links opened and returned a page; contents not re-read in full).
