@@ -1,0 +1,7 @@
+# The versions in Google Colab on 2026-12-26 (github.com/googlecolab/backend-info, pip-freeze.txt).
+ipython==7.34.0
+ipywidgets==7.7.1
+matplotlib==3.10.0
+nbformat==5.11.1
+numpy==2.4.6
+plotly==5.24.1

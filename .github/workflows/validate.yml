@@ -25,6 +25,10 @@ jobs:
       - run: python tools/build_slides.py --check
       - run: python tools/odyssey_links.py --check
   playgrounds:  # run every notebook's code, move every slider to both ends, compare with the committed files
+    strategy:
+      fail-fast: false
+      matrix:
+        versions: [requirements.txt, requirements-colab.txt]  # the newest, and those of Google Colab
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
@@ -34,7 +38,7 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.13"
-      - run: pip install -r tools/playgrounds/requirements.txt
+      - run: pip install setuptools -r tools/playgrounds/${{ matrix.versions }}
       - run: python tools/build_playgrounds.py --check
       - run: python tools/build_playgrounds.py --online  # downloads two public datasets: a failure there is not ours
         continue-on-error: true

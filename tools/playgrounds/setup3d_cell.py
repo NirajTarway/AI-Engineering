@@ -1,4 +1,4 @@
-import plotly.graph_objects as go  # missing? pip install "plotly>=6"
+import plotly.graph_objects as go  # missing? pip install plotly nbformat
 
 BLUES = [[0, "#dbe9fb"], [0.5, "#5b9be6"], [1, "#123f73"]]
 

@@ -52,10 +52,10 @@ Notice what did *not* happen: nobody said 'the model is smart, so use it'. The l
 
 | Test cases | Measured gain, middle 90% | Reaches the 0.05 margin | Looks no better than the rule |
 | --- | --- | --- | --- |
-| 10 | -0.30 to +0.40 | 50% | 50% |
-| 50 | -0.12 to +0.20 | 48% | 36% |
+| 10 | -0.30 to +0.40 | 49% | 51% |
+| 50 | -0.12 to +0.20 | 46% | 37% |
 | 200 | -0.04 to +0.12 | 44% | 22% |
-| 1000 | +0.01 to +0.08 | 33% | 3% |
+| 1000 | +0.00 to +0.08 | 33% | 4% |
 
 - With 10 cases the gain can only move in steps of 0.1, so 'plus 0.04' cannot even be seen.
 - A margin of 0.05 protects you from paying for nothing only if the test set is large enough to measure 0.05.

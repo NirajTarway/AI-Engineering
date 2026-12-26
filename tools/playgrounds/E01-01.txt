@@ -8,7 +8,8 @@ LIMIT: Rule and model are drawn independently here. In reality they are tested o
 def measured_gains(true_gain, cases, rule=0.60, repeats=4000, seed=1):
     """What you would measure if you repeated the whole comparison many times."""
     rng = np.random.default_rng(seed)
-    return (rng.binomial(cases, rule + true_gain, repeats) - rng.binomial(cases, rule, repeats)) / cases
+    right = lambda p: (rng.random((repeats, cases)) < p).sum(axis=1)  # one row per comparison
+    return (right(rule + true_gain) - right(rule)) / cases
 %% picture
 def picture(true_gain=0.04, cases=50, margin=0.05):
     ax = chart(f"Measured gain when the true gain is {true_gain:.2f}", "test cases", "measured gain (middle 90% of tries)")

@@ -59,13 +59,13 @@ All 9 modules (44 lessons) and the capstone are written and pass the validator (
 
 - **Tested by machine, not by learners.** Every push runs all labs on Linux and Windows with Python 3.11 and 3.14 (see the Actions tab). Not run on macOS. No learner has tried the course yet.
 - **The model is a fake.** `fakellm` shows engineering behaviour (retries, scoring, caching, cost) and says nothing about real model quality. The finetuning and inference-optimisation labs are arithmetic and data-preparation exercises with simplified formulas, not training runs or benchmarks.
-- **The playgrounds are calculations and simulations**, and each one says so and names what it leaves out. All 48 notebooks were run in Jupyter, and the workflow moves every slider to both ends on every push. They were not opened in Colab itself. The four real-data notebooks show what happened in *that* data, not in your product.
+- **The playgrounds are calculations and simulations**, and each one says so and names what it leaves out. All 48 notebooks were run in Jupyter, and the workflow moves every slider to both ends on every push. They also ran with the versions that Colab had on 2026-12-26, but were not opened in Colab itself. The four real-data notebooks show what happened in *that* data, not in your product.
 - **Links to AI Odyssey:** its lessons on LLMs, prompting, RAG, fine-tuning, agents and MLOps are still being written. Such links are marked, and lead to [free lessons by others](WHILE_YOU_WAIT.md) for now.
 - **The live labs were tested against a stand-in server**, not against a real model.
 - **Operations are taught as decisions, not as a platform.** E09 runs on your computer: no Kubernetes, no infrastructure as code, no cloud account. The container in E09-01 is built and run by the course workflow on Linux. It gives no legal advice.
 - **Stories and labels are teaching examples.** The "In practice" stories are invented to show a kind of failure; they are not reports of real incidents.
 - **Time estimates** are the author's guesses.
-- **Further-reading links** returned a page on 2026-12-25; their contents were not re-read in full. No vendor documentation was used, and no prices are quoted.
+- **Further-reading links** all returned a page on 2026-12-26; their contents were not re-read in full. No vendor documentation was used, and no prices are quoted.
 - **The reading companion** (Chip Huyen's book) is matched to modules by its public table of contents; its text was not read for this course. See [REFERENCES.md](REFERENCES.md).
 - Walkthrough numbers were recomputed against the lab checks, but the walkthroughs themselves are illustrative.
 
