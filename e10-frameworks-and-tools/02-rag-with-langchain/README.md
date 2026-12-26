@@ -52,6 +52,15 @@ One answer in six. The small model often ignored the form and wrote plain text, 
 
 **What we changed because of this.** LangChain's default way to get structured output for OpenAI-compatible servers sends a `json_schema` request. The server ignored it, the model answered in plain text, and the program **crashed with a `ValidationError` in spite of `include_raw=True`**: the error is raised earlier, in the client library. That is why the lab uses `method="function_calling"`, where the same reply ends as `bad_reply`. A scripted model would never have shown this. If your server supports `json_schema` (many do), try it: it can force the form.
 
+**One word, measured.** We ran the same six questions with the same model in [Ollama](https://ollama.com) (2026-12-27, once each), which supports `json_schema`. Only the `method` in `build_chain` was changed:
+
+| `method=` | Kept to the form | Outcome |
+|---|---|---|
+| `"function_calling"` | **0 of 5** | `bad_reply`, five times |
+| `"json_schema"` | **5 of 5** | four answers with the right source, and `not_found` for the delivery costs, which the documents do not mention |
+
+The sixth question never reached the model. So if you use Ollama and see only `bad_reply`, change this word before you change the model. And read the answers all the same: to "How long does delivery to an island take?" the model said "two more days". The passage says two days *more than usual*, not how long it takes. The form was perfect, and the source was right.
+
 Your own run: set `LLM_MODEL` (and `LLM_BASE_URL`) as described in [live/README.md](../../live/README.md), then `python live.py` in the lab folder. Other models give other results.
 
 ## In practice: the citation nobody had retrieved
